@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <!-- Bootstrap CDN -->
+    <link
+            href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+            rel="stylesheet"
+    >
+    <!-- Google Fonts: Roboto -->
+    <link
+            href="https://fonts.googleapis.com/css2?family=Roboto:wght@400&display=swap"
+            rel="stylesheet"
+    >
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+</head>
+<body>
+<div class="container d-flex vh-100">
+    <div class="row justify-content-center align-self-center w-100">
+        <div class="col-md-4">
+            <h2 class="text-center mb-4">eVALeBike</h2>
+            <p class="text-center mb-4">Please log in to continue</p>
+            <form>
+                <div class="form-group">
+                    <label for="username">Email Address</label>
+                    <input
+                            type="text"
+                            class="form-control"
+                            id="username"
+                            placeholder="enter email"
+                            required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                            type="password"
+                            class="form-control"
+                            id="password"
+                            placeholder="enter password"
+                            required
+                    >
+                </div>
+
+                <!-- Remember Me and Forgot Password side by side -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <label for="remember_me" class="mb-0">
+                        <input id="remember_me" type="checkbox"> Remember Me
+                    </label>
+                    <a href="#" class="text-right">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
