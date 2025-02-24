@@ -1,0 +1,71 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f0f0;
+}
+
+.card-custom {
+    background-color: #ffffff;
+    border-radius: 0;
+    padding: 30px;
+}
+
+.form-control {
+    background-color: #F2F4F8;
+    border: none;
+    border-bottom: 2px solid #C1C7CD;
+    border-radius: 0;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.form-control:focus {
+    background-color: #F2F4F8;
+    border-bottom: 3px solid #005a99;
+    box-shadow: none;
+}
+
+.btn-custom {
+    background-color: #0070C0;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 0;
+    font-size: 16px;
+}
+
+.btn-custom:hover {
+    background-color: #005a99;
+    cursor: pointer;
+}
+
+.card-custom .form-group {
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 250%;
+    font-weight: 700;
+}
+
+h2.text-center.mb-4 {
+    margin-bottom: 5px !important;
+}
+
+p.text-center.mb-4 {
+    margin-top: 0 !important;
+    margin-bottom: 25px !important;
+}
+
+#remember_me {
+    border-radius: 0;
+    width: 15px;
+    height: 15px;
+    border: 2px solid #000;
+}
+
+/* Adjust styles specifically for Password and Confirm Password fields */
+#password, #confirm_password {
+    padding: 8px; /* Smaller padding */
+    margin-bottom: 12px; /* Less space between fields */
+    font-size: 14px; /* Smaller text size */
+}

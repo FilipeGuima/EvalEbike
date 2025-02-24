@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+    <!-- Bootstrap CDN -->
+    <link
+            href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+            rel="stylesheet"
+    >
+    <!-- Google Fonts: Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/register.css">
+</head>
+<body>
+<div class="container d-flex vh-100">
+    <div class="row justify-content-center align-self-center w-100">
+        <div class="col-md-6">
+            <div class="card card-custom">
+                <div class="card-body">
+                    <h2 class="text-center mb-4">Register</h2>
+                    <p class="text-center mb-4">You will need to be approved before you can access your account.</p>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group col-md-6 mb-2">
+                                <label for="first_name">First Name</label>
+                                <input
+                                        type="text"
+                                        class="form-control"
+                                        id="first_name"
+                                        placeholder="Enter first name"
+                                        required
+                                        style="font-size: 14px; padding: 8px;"
+                                >
+                            </div>
+                            <div class="form-group col-md-6 mb-2">
+                                <label for="second_name">Second Name</label>
+                                <input
+                                        type="text"
+                                        class="form-control"
+                                        id="second_name"
+                                        placeholder="Enter second name"
+                                        required
+                                        style="font-size: 14px; padding: 8px;"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-2">
+                            <label for="email">Email Address</label>
+                            <input
+                                    type="email"
+                                    class="form-control"
+                                    id="email"
+                                    placeholder="Enter email"
+                                    required
+                                    style="font-size: 14px; padding: 8px;"
+                            >
+                        </div>
+
+                        <!-- Row for Password and Confirm Password side by side -->
+                        <div class="form-row">
+                            <div class="form-group col-md-6 mb-2">
+                                <label for="password">Password</label>
+                                <input
+                                        type="password"
+                                        class="form-control"
+                                        id="password"
+                                        placeholder="Enter password"
+                                        required
+                                        style="font-size: 14px; padding: 8px;"
+                                >
+                            </div>
+
+                            <div class="form-group col-md-6 mb-2">
+                                <label for="confirm_password">Confirm Password</label>
+                                <input
+                                        type="password"
+                                        class="form-control"
+                                        id="confirm_password"
+                                        placeholder="Confirm password"
+                                        required
+                                        style="font-size: 14px; padding: 8px;"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-2">
+                            <label for="role">Role</label>
+                            <select id="role" class="form-control" required style="font-size: 14px; padding: 8px;">
+                                <option selected>Choose a role</option>
+                                <option>Admin</option>
+                                <option>User</option>
+                                <option>Manager</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group mb-2">
+                            <label for="workshop">Workshop</label>
+                            <input
+                                    type="text"
+                                    class="form-control"
+                                    id="workshop"
+                                    placeholder="Enter workshop name"
+                                    required
+                                    style="font-size: 14px; padding: 8px;"
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-custom btn-block" style="font-size: 14px; padding: 8px 15px;">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
