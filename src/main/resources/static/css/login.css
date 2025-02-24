@@ -1,0 +1,71 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f0f0; /* Gray background for the whole page */
+}
+
+.card-custom {
+    background-color: #ffffff; /* White background for the card */
+    border-radius: 0; /* Square corners for the card */
+    padding: 30px;
+}
+
+.form-control {
+    background-color: #F2F4F8; /* Light background for input fields */
+    border: none;
+    border-bottom: 2px solid #C1C7CD; /* Thicker underline */
+    border-radius: 0; /* Square corners for input fields */
+    padding: 10px;
+    margin-bottom: 15px; /* Adds some space between input fields */
+}
+
+.form-control:focus {
+    background-color: #F2F4F8;
+    border-bottom: 3px solid #005a99; /* Darker underline on focus */
+    box-shadow: none; /* Remove default Bootstrap focus shadow */
+}
+
+.btn-custom {
+    background-color: #0070C0;
+    color: #fff;
+    border: none;
+    padding: 10px 20px; /* Adds padding for a more prominent button */
+    border-radius: 0; /* Square corners for the button */
+    font-size: 16px; /* Makes the text larger for better visibility */
+}
+
+.btn-custom:hover {
+    background-color: #005a99;
+    cursor: pointer; /* Changes the cursor to indicate it's clickable */
+}
+
+/* Optional: Adds spacing between the form and the card */
+.card-custom .form-group {
+    margin-bottom: 20px;
+}
+
+/* Keep the eVALeBike text bold and large */
+h2 {
+    font-size: 250%;
+    font-weight: 700;
+}
+
+/* Reduce space specifically between eVALeBike and "Please log in to continue" */
+h2.text-center.mb-4 {
+    margin-bottom: 5px !important; /* Reduce space below the title */
+}
+
+p.text-center.mb-4 {
+    margin-top: 0 !important; /* Remove top margin for the paragraph */
+    margin-bottom: 25px !important; /* Adjust space if needed */
+}
+
+
+/* Target the specific Remember Me checkbox */
+#remember_me {
+    border-radius: 0; /* Square corners */
+    width: 15px;  /* Size of the checkbox */
+    height: 15px; /* Size of the checkbox */
+    border: 2px solid #000; /* Thicker black border */
+}
+
+
