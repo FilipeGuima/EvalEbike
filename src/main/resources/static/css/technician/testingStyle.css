@@ -46,3 +46,25 @@ button[disabled] {
     vertical-align: middle;
     margin-top: 1px;
 }
+
+.test-list {
+    width: 50%;
+    margin-top: 20px;
+}
+
+.test-item {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.completed {
+    color: green;
+    font-weight: bold;
+}
+
+.in-progress {
+    background-color: #f8f9fa;
+    padding: 5px;
+    border-radius: 5px;
+}
