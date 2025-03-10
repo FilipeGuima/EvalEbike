@@ -3,45 +3,48 @@ package be.kdg.evalebike.domain;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "ADMIN")
+@Table(name = "admins")
 public class Admin implements Report {
+
     @Id
-    private long id;
+    private int userId;
 
     @MapsId
     @OneToOne
+    @JoinColumn(name = "user_Id")
     private UserCredentials userCredentials;
+    
+    public Admin() {
+    }
 
-    // Constructors
-    public Admin() {}
-
-    public Admin(UserCredentials userCredentials) {
+    public Admin(int userId, UserCredentials userCredentials) {
+        this.userId = userId;
         this.userCredentials = userCredentials;
     }
 
-
-    public long getId() {
-        return id;
+    public int getUserId() {
+        return userId;
     }
 
-    public void setId(long id) {
-        this.id = id;
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
+    public UserCredentials getUserCredentials() {
+        return userCredentials;
+    }
+
+    public void setUserCredentials(UserCredentials userCredentials) {
+        this.userCredentials = userCredentials;
     }
 
     @Override
     public void testReport() {
-        
+
     }
 
     @Override
     public void downloadReport() {
 
-    }
-
-    @Override
-    public String toString() {
-        return "Admin{" +
-                "userId=" + getId() +
-                '}';
     }
 }

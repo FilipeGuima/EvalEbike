@@ -5,33 +5,35 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name = "WORKSHOP_OWNER")
+@Table(name = "workshopOwner")
 public class WorkShopOwner implements Report {
-    
     @Id
-    private long id;
-
+    private int userId;
+    
     @OneToMany(mappedBy = "owner", orphanRemoval = true)
     private List<WorkShop> workShops;
 
+    @MapsId
     @OneToOne
+    @JoinColumn(name = "user_Id")
     private UserCredentials userCredentials;
 
-    public WorkShopOwner(long id, List<WorkShop> workShops, UserCredentials userCredentials) {
-        this.id = id;
-        this.workShops = workShops;
-        this.userCredentials = userCredentials;
-    }
 
     public WorkShopOwner() {
     }
 
-    public UserCredentials getUserCredentials() {
-        return userCredentials;
+    public WorkShopOwner(int userId, List<WorkShop> workShops, UserCredentials userCredentials) {
+        this.userId = userId;
+        this.workShops = workShops;
+        this.userCredentials = userCredentials;
     }
 
-    public void setUserCredentials(UserCredentials userCredentials) {
-        this.userCredentials = userCredentials;
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
 
     public List<WorkShop> getWorkShops() {
@@ -42,12 +44,23 @@ public class WorkShopOwner implements Report {
         this.workShops = workShops;
     }
 
+    public UserCredentials getUserCredentials() {
+        return userCredentials;
+    }
+
+    public void setUserCredentials(UserCredentials userCredentials) {
+        this.userCredentials = userCredentials;
+    }
+
     @Override
     public void testReport() {
-        
+
     }
 
     @Override
     public void downloadReport() {
+
     }
+
+
 }

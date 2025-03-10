@@ -1,14 +1,14 @@
 package be.kdg.evalebike.domain;
-
 import jakarta.persistence.*;
+
 import java.util.List;
 
-@Entity
-@Table(name = "CUSTOMER")
-public class Customer implements Report{
 
+@Entity
+@Table(name = "customer")
+public class Customer implements Report{
     @Id
-    private Long id;
+    private int userId;
 
     @Column(nullable = false)
     private String address;
@@ -16,37 +16,32 @@ public class Customer implements Report{
     @Column(nullable = false, unique = true)
     private String phone;
 
-    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "customer", orphanRemoval = true)
     private List<Ebike> ebikes;
 
     @MapsId
     @OneToOne
+    @JoinColumn(name = "user_Id")
     private UserCredentials userCredentials;
-
+    
+    
     public Customer() {
     }
 
-    public Customer(UserCredentials userCredentials, String address, String phone, List<Ebike> ebikes) {
-        this.userCredentials = userCredentials;
+    public Customer(int userId, String address, String phone, List<Ebike> ebikes, UserCredentials userCredentials) {
+        this.userId = userId;
         this.address = address;
         this.phone = phone;
         this.ebikes = ebikes;
-    }
-
-    public UserCredentials getUserCredentials() {
-        return userCredentials;
-    }
-
-    public void setUserCredentials(UserCredentials userCredentials) {
         this.userCredentials = userCredentials;
     }
 
-    public Long getId() {
-        return id;
+    public int getUserId() {
+        return userId;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
 
     public String getAddress() {
@@ -73,25 +68,21 @@ public class Customer implements Report{
         this.ebikes = ebikes;
     }
 
+    public UserCredentials getUserCredentials() {
+        return userCredentials;
+    }
+
+    public void setUserCredentials(UserCredentials userCredentials) {
+        this.userCredentials = userCredentials;
+    }
+
     @Override
     public void testReport() {
-        
+
     }
 
     @Override
     public void downloadReport() {
 
-    }
-
-
-    @Override
-    public String toString() {
-        return "Customer{" +
-                "id=" + id +
-                ", address='" + address + '\'' +
-                ", phone='" + phone + '\'' +
-                ", ebikes=" + ebikes +
-                ", userCredentials=" + userCredentials +
-                '}';
     }
 }

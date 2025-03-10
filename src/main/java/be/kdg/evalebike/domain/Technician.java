@@ -1,38 +1,44 @@
 package be.kdg.evalebike.domain;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "TECHNICIAN")
-public class Technician implements Report {
-    @Id
-    private long id;
+@Table(name = "technician")
+public class Technician implements Report{
 
+    @Id
+    private int userId;
+    
     @Column(nullable = false)
     private LocalDate trainingDate;
-
+    
     @ManyToOne
     private WorkShop workshop;
-
+    
     @MapsId
     @OneToOne
+    @JoinColumn(name = "user_Id")
     private UserCredentials userCredentials;
+    
 
-    public Technician() {}
+    public Technician() {
+    }
 
-    public Technician(UserCredentials userCredentials, LocalDate trainingDate, WorkShop workshop) {
-        this.userCredentials = userCredentials;
+    public Technician(int userId, LocalDate trainingDate, WorkShop workshop, UserCredentials userCredentials) {
+        this.userId = userId;
         this.trainingDate = trainingDate;
         this.workshop = workshop;
+        this.userCredentials = userCredentials;
     }
 
-    public long getId() {
-        return id;
+    public int getUserId() {
+        return userId;
     }
 
-    public void setId(long id) {
-        this.id = id;
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
 
     public LocalDate getTrainingDate() {
@@ -66,14 +72,6 @@ public class Technician implements Report {
 
     @Override
     public void downloadReport() {
-    }
 
-    @Override
-    public String toString() {
-        return "Technician{" +
-                "userId=" + getId() +
-                ", trainingDate=" + trainingDate +
-                ", workshop=" + workshop +
-                '}';
     }
 }
