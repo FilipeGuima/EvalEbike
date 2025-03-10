@@ -1,17 +1,28 @@
 package be.kdg.evalebike.domain;
 
+import jakarta.persistence.*;
+
 import java.util.List;
 
+@Entity
+@Table(name = "TestBench")
 public class TestBench {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long serialNumber;
+    @ManyToOne
     private WorkShop workShop;
     private BenchStatus benchStatus;
+    @OneToMany
     private List<TestReport> testReports;
 
     public TestBench(long serialNumber, WorkShop workShop, BenchStatus benchStatus) {
         this.serialNumber = serialNumber;
         this.workShop = workShop;
         this.benchStatus = benchStatus;
+    }
+
+    public TestBench() {
     }
 
     public long getSerialNumber() {

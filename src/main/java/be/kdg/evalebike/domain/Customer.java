@@ -1,10 +1,17 @@
 package be.kdg.evalebike.domain;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
 import java.util.List;
 
 
+@Entity
+@Table(name = "customer")
 public class Customer extends User{
     private String address;
     private String phone;
+    @OneToMany
     private List<Ebike> ebikes;
 
     public Customer(String password, String email, String lastName, String firstName, long userId, String address, String phone, List<Ebike> ebikes) {
@@ -12,6 +19,10 @@ public class Customer extends User{
         this.address = address;
         this.phone = phone;
         this.ebikes = ebikes;
+    }
+
+    public Customer() {
+        super();
     }
 
     @Override

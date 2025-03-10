@@ -1,7 +1,7 @@
 # Team Members
 - Philipe Souza
 - Michael Lukyanov
-- Anna Mestres
+- Anna Mestres Casadesus
 - Pamela Barbosa de Almeida
 - Filipe Kososki Guimarães
 

@@ -1,16 +1,25 @@
 package be.kdg.evalebike.domain;
 
+import jakarta.persistence.*;
+
 import java.util.List;
 
+@Entity
+@Table(name = "workshop")
 public class WorkShop {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long workshopId;
     private String name;
-    private User owner;
+    @ManyToOne
+    private WorkShopOwner owner;
+    @OneToMany
     private List<TestBench> testBenches;
+    @OneToMany
     private List<Technician> Technicians;
     private String location;
 
-    public WorkShop(String location, List<Technician> technicians, List<TestBench> testBenches, User owner, String name) {
+    public WorkShop(String location, List<Technician> technicians, List<TestBench> testBenches, WorkShopOwner owner, String name) {
         this.location = location;
         Technicians = technicians;
         this.testBenches = testBenches;
@@ -34,11 +43,11 @@ public class WorkShop {
         this.name = name;
     }
 
-    public User getOwner() {
+    public WorkShopOwner getOwner() {
         return owner;
     }
 
-    public void setOwner(User owner) {
+    public void setOwner(WorkShopOwner owner) {
         this.owner = owner;
     }
 
