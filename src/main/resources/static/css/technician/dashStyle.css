@@ -1,0 +1,38 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+.nav-tabs .nav-link.active {
+    font-weight: bold;
+}
+
+.bike-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.badge {
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+.badge.bg-success {
+    background-color: #28a745;
+}
+
+.badge.bg-danger {
+    background-color: #dc3545;
+}
+
+.report-card {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 5px;
+    font-size: 14px;
+}
