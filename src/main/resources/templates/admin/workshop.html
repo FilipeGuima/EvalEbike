@@ -5,6 +5,7 @@
 <head>
   <title>Add Workshop</title>
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+  <script src="/js/admin/workshop.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin})}"></header>
@@ -12,6 +13,28 @@
 
 <div class="container mt-5">
   <h1 class="mb-4">All Workshop</h1>
+
+  <div class="table-responsive mt-3">
+    <table class="table table-hover">
+      <thead>
+      <tr>
+        <th>Workshop</th>
+        <th>Location</th>
+        <th>Owner</th>
+        <th></th>
+      </tr>
+      </thead>
+      <tbody id="workshopTable">
+      <tr th:each="workshop: ${workshops}">
+        <td th:text="${workshop.getName()}"></td>
+        <td th:text="${workshop.getLocation()}"></td>
+        <td th:text="${workshop.getOwner().getFirstName()}"></td>
+        <td>⋮</td>
+      </tr>
+
+      </tbody>
+    </table>
+  </div>
 
   <h1 class="mb-4">Add Workshop</h1>
   <div class="card p-4">
@@ -32,7 +55,7 @@
         <input type="text" class="form-control" id="location" placeholder="Location" required>
       </div>
 
-      <button type="submit" class="btn btn-primary">Add Workshop</button>
+      <button type="submit" class="btn btn-primary" id="addWorkshopButton">Add Workshop</button>
     </form>
   </div>
 </div>

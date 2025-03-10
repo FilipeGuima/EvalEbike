@@ -1,7 +1,7 @@
 package be.kdg.evalebike.controllers.api;
 
-import be.kdg.evalebike.controllers.api.dto.NewWorkshopDto;
-import be.kdg.evalebike.controllers.api.dto.WorkshopDto;
+import be.kdg.evalebike.controllers.api.dtos.NewWorkshopDto;
+import be.kdg.evalebike.controllers.api.dtos.WorkshopDto;
 import be.kdg.evalebike.domain.Admin;
 import be.kdg.evalebike.domain.WorkShop;
 import be.kdg.evalebike.domain.WorkShopOwner;

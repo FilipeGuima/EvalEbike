@@ -1,4 +1,4 @@
-package be.kdg.evalebike.controllers.api.dto;
+package be.kdg.evalebike.controllers.api.dtos;
 
 public record NewWorkshopDto (
         String name,

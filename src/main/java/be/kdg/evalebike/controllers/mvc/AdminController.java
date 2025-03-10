@@ -3,6 +3,7 @@ package be.kdg.evalebike.controllers.mvc;
 import be.kdg.evalebike.domain.Admin;
 import be.kdg.evalebike.services.AdminService;
 import be.kdg.evalebike.services.WorkshopOwnerService;
+import be.kdg.evalebike.services.WorkshopService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,9 +14,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class AdminController {
     private final AdminService adminService;
     private final WorkshopOwnerService workshopOwnerService;
+    private final WorkshopService workshopService;
 
-    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService) {
+    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService) {
         this.adminService = adminService;
+        this.workshopService = workshopService;
         this.workshopOwnerService = workshopOwnerService;
     }
 
@@ -25,6 +28,7 @@ public class AdminController {
         model.addAttribute("admin", admin);
         model.addAttribute("pages", "workshop");
         model.addAttribute("workshopOwners", workshopOwnerService.findAll());
-        return "workshop";
+        model.addAttribute("workshops", workshopService.findAll());
+        return "/admin/workshop";
     }
 }
