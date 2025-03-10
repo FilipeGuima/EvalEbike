@@ -8,7 +8,11 @@
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin})}"></header>
+
+
 <div class="container mt-5">
+  <h1 class="mb-4">All Workshop</h1>
+
   <h1 class="mb-4">Add Workshop</h1>
   <div class="card p-4">
     <form>
@@ -20,8 +24,7 @@
         <label for="owner" class="form-label">Workshop Owner</label>
         <select class="form-select" id="owner" required>
           <option selected disabled>Select Owner</option>
-          <option value="1">Owner 1</option>
-          <option value="2">Owner 2</option>
+          <option th:each="workshopOwner : ${workshopOwners}" th:value="${workshopOwner.getUserId()}" th:text="${workshopOwner.getFirstName()}"/>
         </select>
       </div>
       <div class="mb-3">

@@ -3,10 +3,12 @@ GET https://examples.http-client.intellij.net/get
     ?generated-in=IntelliJ IDEA
 
 ###
-POST https://localhost:8081/api/admins/addWorkshop
+POST http://localhost:8080/api/admins/addWorkshop
 Accept: application/json
 Content-Type: application/json
 
 {
-  "name": ""
+  "name": "Fiets",
+  "location": "Antwerp",
+  "ownerId": 1
 }

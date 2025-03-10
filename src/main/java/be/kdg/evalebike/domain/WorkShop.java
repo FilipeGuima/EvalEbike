@@ -27,6 +27,14 @@ public class WorkShop {
         this.name = name;
     }
 
+    public WorkShop() {
+    }
+    public WorkShop(String name, String location, WorkShopOwner owner) {
+        this.name = name;
+        this.location = location;
+        this.owner = owner;
+    }
+
     public Long getWorkshopId() {
         return workshopId;
     }

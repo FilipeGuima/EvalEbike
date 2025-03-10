@@ -32,5 +32,4 @@ public class WorkShopOwner extends User {
 
     }
 
-
 }
