@@ -1,12 +1,10 @@
-package be.kdg.evalebike.controllers;
+package be.kdg.evalebike.controllers.api;
 
 import be.kdg.evalebike.domain.Admin;
-import be.kdg.evalebike.domain.Customer;
 import be.kdg.evalebike.services.AdminService;
 import ch.qos.logback.core.model.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Optional;
 
 @RestController
