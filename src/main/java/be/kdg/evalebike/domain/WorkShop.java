@@ -27,6 +27,10 @@ public class WorkShop {
         this.name = name;
     }
 
+    public WorkShop() {
+        
+    }
+
     public Long getWorkshopId() {
         return workshopId;
     }

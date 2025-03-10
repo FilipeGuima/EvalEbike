@@ -1,27 +1,47 @@
 package be.kdg.evalebike.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
-@Table(name = "admins")
-public class Admin extends User {
+@Table(name = "ADMIN")
+public class Admin implements Report {
+    @Id
+    private long id;
 
-    public Admin(String password, String email, String lastName, String firstName, long userId) {
-        super(password, email, lastName, firstName, userId);
+    @MapsId
+    @OneToOne
+    private UserCredentials userCredentials;
+
+    // Constructors
+    public Admin() {}
+
+    public Admin(UserCredentials userCredentials) {
+        this.userCredentials = userCredentials;
     }
 
-    public Admin() {
-        super();
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     @Override
-    void testReport() {
+    public void testReport() {
+        
+    }
+
+    @Override
+    public void downloadReport() {
 
     }
 
     @Override
-    void downloadReport() {
-
+    public String toString() {
+        return "Admin{" +
+                "userId=" + getId() +
+                '}';
     }
 }
