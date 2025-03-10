@@ -1,0 +1,40 @@
+package be.kdg.evalebike.controllers.api;
+
+import be.kdg.evalebike.controllers.api.dto.NewWorkshopDto;
+import be.kdg.evalebike.domain.Admin;
+import be.kdg.evalebike.domain.WorkShop;
+import be.kdg.evalebike.services.AdminService;
+import be.kdg.evalebike.services.WorkshopOwnerService;
+import be.kdg.evalebike.services.WorkshopService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/api/admins")
+public class AdminsController {
+    private final AdminService adminService;
+    private final WorkshopOwnerService workshopOwnerService;
+    private final WorkshopService workshopService;
+
+    public AdminsController(AdminService adminService, WorkshopService workshopService, WorkshopOwnerService workshopOwnerService) {
+        this.adminService = adminService;
+        this.workshopOwnerService = workshopOwnerService;
+        this.workshopService = workshopService;
+    }
+
+    @GetMapping("/{id}")
+    public Optional<Admin> getAdminById(@PathVariable Long id) {
+        return adminService.getAdminById(id);
+    }
+
+    @PostMapping("/addWorkshop")
+    public ResponseEntity<WorkShop> addWorkshop(@RequestBody @Valid NewWorkshopDto newWorkshopDto) {
+
+        var owner = workshopOwnerService.getWorkshopOwner(newWorkshopDto.ownerId);
+
+
+    }
+}
