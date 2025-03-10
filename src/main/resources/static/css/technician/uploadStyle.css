@@ -1,28 +1,68 @@
 body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
     background-color: #f8f9fa;
+    flex-direction: column; /* Add this to stack items vertically */
 }
 
-.container {
+.message-container {
+    margin-bottom: 20px;
+}
+
+.upload-container {
     text-align: center;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    display: flex; /* Use flexbox for internal layout */
+    flex-direction: column; /* Stack the elements inside the container vertically */
+    align-items: center; /* Center the content */
+    gap: 20px; /* Optional: adds space between the elements inside the container */
+    height: 35vh;
+}
+
+.error-text {
+    color: red;
+    font-weight: bold;
 }
 
 .upload-box {
-    width: 500px;
-    height: 250px;
-    border: 2px dashed #ced4da;
+    border: 2px dashed #ccc;
     border-radius: 8px;
-    background-color: #ffffff;
-    padding: 40px;
-    margin-top: 20px;
-    text-align: center;
+    padding: 50px;
+    background: #f8f9fa;
+    cursor: pointer;
+    height: 28vh;
+
 }
 
 .upload-box:hover {
     border-color: #007bff;
 }
 
-.file-icon {
-    background-color: #f8f9fa;
-    padding: 20px;
-    border-radius: 8px;
+.upload-box i {
+    font-size: 100px;
+    color: #6c757d;
+    margin-bottom: 50px;
+}
+
+.upload-link {
+    color: #007bff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.upload-link:hover {
+    text-decoration: underline;
+}
+
+.content {
+    margin-top: 10px;
+}
+
+h4{
+    text-align: center;
 }
