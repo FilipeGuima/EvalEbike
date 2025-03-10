@@ -27,3 +27,11 @@
 ./gradlew test
 ```
 
+
+## Docker config
+- ports:
+  - '5050:5432'
+
+
+## ApplicationProperties 
+- server.port=8080
