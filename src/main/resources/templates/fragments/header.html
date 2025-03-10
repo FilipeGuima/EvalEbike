@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+<header th:fragment="headerAdmin(page, admin)" class="pb-3">
+  <nav class="navbar navbar-light bg-white border-bottom">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>
+        <h2 class="m-0 fw-bold">eVALeBike</h2>
+        <p class="m-0 text-muted" th:text="${admin.firstName}">Superadmin</p>
+      </div>
+      <div>
+        <a href="#" class="text-dark text-decoration-none">Log out</a>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="nav nav-tabs container mt-2">
+    <a class="nav-link" th:classappend="${page == 'overview'} ? 'active'" th:href="@{/overview}">Overview</a>
+    <a class="nav-link" th:classappend="${page == 'bikes'} ? 'active'" th:href="@{/bikes}">Bikes</a>
+    <a class="nav-link" th:classappend="${page == 'benches'} ? 'active'" th:href="@{/benches}">
+      Benches <span class="badge bg-primary">30</span>
+    </a>
+    <a class="nav-link" th:classappend="${page == 'active-benches'} ? 'active'" th:href="@{/active-benches}">
+      Active Benches <span class="badge bg-dark" th:text="5">5</span>
+    </a>
+    <a class="nav-link" th:classappend="${page == 'users'} ? 'active'" th:href="@{/users}">Users</a>
+    <a class="nav-link" th:classappend="${page == 'workshop'} ? 'active'" th:href="@{/workshop}">Workshop</a>
+    <a class="nav-link text-muted disabled">Admin</a>
+    <a class="nav-link ms-auto" href="#"><i class="bi bi-search"></i> Search</a>
+  </nav>
+</header>
+
+</body>
+</html>

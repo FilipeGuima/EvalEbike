@@ -1,9 +1,16 @@
 package be.kdg.evalebike.domain;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
 import java.util.List;
 
+
+@Entity
+@Table(name = "eBike")
 public class Ebike {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long ebikeId;
     private String chassisNumber;
     private LocalDate productionDate;
@@ -17,7 +24,9 @@ public class Ebike {
     private int enginePowerMax;
     private int enginePowerNominal;
     private int motorTorque;
+    @OneToMany
     private List<TestReport> testReports;
+    @ManyToOne
     private Customer customer;
 
     public Ebike(Customer customer, List<TestReport> testReports, int motorTorque, int enginePowerNominal, int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage, String gear, String bikeSize, String motorType, LocalDate productionDate, String chassisNumber) {

@@ -1,22 +1,33 @@
 package be.kdg.evalebike.domain;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "TestReport")
 public class TestReport {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long reportId;
+    @ManyToOne
     private Ebike ebike;
-    private BikeEvaluationCSV bikeEvaluationCSV;
+    @OneToOne
+    private BikeEvaluation bikeEvaluation;
     private Boolean preTest;
+    @ManyToOne
     private TestBench testBench;
+    @ManyToOne
     private Technician technician;
     private int totalScore;
     private String comments;
     private LocalDate date;
+    @ManyToOne
     private WorkShop workShop;
 
-    public TestReport(Ebike ebike, BikeEvaluationCSV bikeEvaluationCSV, Boolean preTest, TestBench testBench, Technician technician, int totalScore, String comments, LocalDate date, WorkShop workShop) {
+    public TestReport(Ebike ebike, BikeEvaluation bikeEvaluation, Boolean preTest, TestBench testBench, Technician technician, int totalScore, String comments, LocalDate date, WorkShop workShop) {
         this.ebike = ebike;
-        this.bikeEvaluationCSV = bikeEvaluationCSV;
+        this.bikeEvaluation = bikeEvaluation;
         this.preTest = preTest;
         this.testBench = testBench;
         this.technician = technician;
@@ -24,6 +35,9 @@ public class TestReport {
         this.comments = comments;
         this.date = date;
         this.workShop = workShop;
+    }
+
+    public TestReport() {
     }
 
     public Long getReportId() {
@@ -42,12 +56,12 @@ public class TestReport {
         this.ebike = ebike;
     }
 
-    public BikeEvaluationCSV getBikeEvaluationCSV() {
-        return bikeEvaluationCSV;
+    public BikeEvaluation getBikeEvaluationCSV() {
+        return bikeEvaluation;
     }
 
-    public void setBikeEvaluationCSV(BikeEvaluationCSV bikeEvaluationCSV) {
-        this.bikeEvaluationCSV = bikeEvaluationCSV;
+    public void setBikeEvaluationCSV(BikeEvaluation bikeEvaluation) {
+        this.bikeEvaluation = bikeEvaluation;
     }
 
     public Boolean getPreTest() {

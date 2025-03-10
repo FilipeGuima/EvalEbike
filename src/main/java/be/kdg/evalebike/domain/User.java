@@ -1,11 +1,19 @@
 package be.kdg.evalebike.domain;
 
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
+
+@MappedSuperclass
 public abstract class User {
-    long userId;
-    String firstName;
-    String lastName;
-    String email;
-    String password;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long userId;
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String password;
 
     public User(String password, String email, String lastName, String firstName, long userId) {
         this.password = password;
@@ -13,6 +21,9 @@ public abstract class User {
         this.lastName = lastName;
         this.firstName = firstName;
         this.userId = userId;
+    }
+
+    public User() {
     }
 
     abstract void testReport();
