@@ -25,17 +25,25 @@ public class TestReport {
     @ManyToOne
     private WorkShop workShop;
 
-    public TestReport(Ebike ebike, BikeEvaluation bikeEvaluation, Boolean preTest, TestBench testBench, Technician technician, int totalScore, String comments, LocalDate date, WorkShop workShop) {
+    public TestReport(Ebike ebike, Boolean preTest, TestBench testBench, Technician technician, LocalDate date, WorkShop workShop) {
         this.ebike = ebike;
-        this.bikeEvaluation = bikeEvaluation;
         this.preTest = preTest;
         this.testBench = testBench;
         this.technician = technician;
-        this.totalScore = totalScore;
-        this.comments = comments;
         this.date = date;
         this.workShop = workShop;
     }
+
+    public TestReport(Ebike ebike, Boolean preTest, TestBench testBench, Technician technician, LocalDate date, WorkShop workShop) {
+        this.ebike = ebike;
+        this.preTest = preTest;
+        this.testBench = testBench;
+        this.technician = technician;
+        this.date = date;
+        this.workShop = workShop;
+    }
+
+
 
     public TestReport() {
     }
