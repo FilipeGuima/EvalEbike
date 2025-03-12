@@ -10,26 +10,19 @@ public class TestReportViewModel {
 
     private Long bikeEvaluationId;
 
-    @NotNull(message = "PreTest status is required")
     private Boolean preTest;
 
     @NotNull(message = "TestBench ID is required")
     private Long testBenchId;
 
-    @NotNull(message = "Technician ID is required")
     private Long technicianId;
 
-    @Min(value = 0, message = "Total score cannot be negative")
-    @Max(value = 100, message = "Total score cannot exceed 100")
     private int totalScore;
 
-    @Size(max = 500, message = "Comments should not exceed 500 characters")
     private String comments;
 
-    @NotNull(message = "Date is required")
     private LocalDate date;
 
-    @NotNull(message = "WorkShop ID is required")
     private Long workShopId;
 
     public TestReportViewModel() {}

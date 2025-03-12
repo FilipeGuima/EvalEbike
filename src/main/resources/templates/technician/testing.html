@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
   <title>Testing</title>
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
-  <link href="../../static/css/technician/testingStyle.css" rel="stylesheet">
+  <link href="/css/technician/testingStyle.css" rel="stylesheet">
+  <script defer src="/js/technician/testing.js" type="module"></script>
 </head>
 <body>
 <div class="container text-center mt-5">
@@ -18,34 +18,35 @@
       <th>Status</th>
     </tr>
     </thead>
-    <tbody>
+    <tbody id="testTable">
     <tr>
       <td>Battery Capacity Test</td>
-      <td class="text-success">✔ </td>
+      <td class="status">⏳</td>
     </tr>
     <tr>
       <td>Tire Quality Test</td>
-      <td class="text-secondary"><span class="spinner-border spinner-border-sm"></span></td>
+      <td class="status"></td>
     </tr>
     <tr>
       <td>Brake Test</td>
-      <td></td>
+      <td class="status"></td>
     </tr>
     <tr>
       <td>Lighting Test</td>
-      <td></td>
+      <td class="status"></td>
     </tr>
     <tr>
       <td>Vibration Test</td>
-      <td></td>
+      <td class="status"></td>
     </tr>
     </tbody>
   </table>
 
   <div class="mt-4">
-    <p><strong>Elapsed Time:</strong> 02:23:34</p>
-    <button class="btn btn-danger w-25">Cancel Test</button>
+    <p><strong>Elapsed Time:</strong> <span id="elapsedTime">00:00</span></p>
+    <button id="actionButton" class="btn btn-danger w-25">Cancel Test</button>
   </div>
 </div>
+
 </body>
 </html>

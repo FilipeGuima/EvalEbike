@@ -4,7 +4,6 @@ import be.kdg.evalebike.controllers.mvc.viewmodels.TestReportViewModel;
 import be.kdg.evalebike.domain.Technician;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.services.TestReportService;
-import be.kdg.evalebike.services.UserService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -47,9 +46,13 @@ public class TestController {
             return "technician/preTestCheck";
         }
 
-        testReportService.addTestReport(new TestReport(testReport.getEbikeId(), testReport.getPreTest(), testReport.getTestBenchId(), testReport.getTechnicianId(),testReport.getDate(),testReport.getWorkShopId()));
+        testReportService.addTestReport(new TestReport(testReport.getPreTest(),testReport.getDate()));
 
-        // Redirect to testing page
-        return "redirect:/test/testing";
+        return "redirect:/test";
+    }
+
+    @GetMapping
+    public String getTest(Model model) {
+        return "technician/testing";
     }
 }

@@ -43,13 +43,10 @@ public class TestReport {
         this.workShop = workShop;
     }
 
-    public TestReport(Ebike ebike, Boolean preTest, TestBench testBench, Technician technician, LocalDate date, WorkShop workShop) {
-        this.ebike = ebike;
+    public TestReport( Boolean preTest, LocalDate date) {
         this.preTest = preTest;
-        this.testBench = testBench;
-        this.technician = technician;
         this.date = date;
-        this.workShop = workShop;
+
     }
 
 
