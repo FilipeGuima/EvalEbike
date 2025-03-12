@@ -10,21 +10,31 @@ public class WorkShop {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long workshopId;
+    
     private String name;
+    
     @ManyToOne
     private WorkShopOwner owner;
-    @OneToMany
+
+    @OneToMany(mappedBy = "workshop", orphanRemoval = true)
+    private List<Technician> technicians;
+    
+    @OneToMany(mappedBy = "workshop", orphanRemoval = true)
     private List<TestBench> testBenches;
-    @OneToMany
-    private List<Technician> Technicians;
+    
+    
     private String location;
 
     public WorkShop(String location, List<Technician> technicians, List<TestBench> testBenches, WorkShopOwner owner, String name) {
         this.location = location;
-        Technicians = technicians;
+        this.technicians = technicians;
         this.testBenches = testBenches;
         this.owner = owner;
         this.name = name;
+    }
+
+    public WorkShop() {
+        
     }
 
     public Long getWorkshopId() {
@@ -60,11 +70,11 @@ public class WorkShop {
     }
 
     public List<Technician> getTechnicians() {
-        return Technicians;
+        return technicians;
     }
 
     public void setTechnicians(List<Technician> technicians) {
-        Technicians = technicians;
+        this.technicians = technicians;
     }
 
     public String getLocation() {

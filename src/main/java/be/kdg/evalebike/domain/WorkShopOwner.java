@@ -1,34 +1,64 @@
 package be.kdg.evalebike.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.util.List;
 
 @Entity
 @Table(name = "workshopOwner")
-public class WorkShopOwner extends User {
-    @OneToMany
+public class WorkShopOwner implements Report {
+    @Id
+    private int userId;
+    
+    @OneToMany(mappedBy = "owner", orphanRemoval = true)
     private List<WorkShop> workShops;
 
-    public WorkShopOwner(String password, String email, String lastName, String firstName, long userId) {
-        super(password, email, lastName, firstName, userId);
-    }
+    @MapsId
+    @OneToOne
+    @JoinColumn(name = "user_Id")
+    private UserCredentials userCredentials;
+
 
     public WorkShopOwner() {
-        super();
     }
 
+    public WorkShopOwner(int userId, List<WorkShop> workShops, UserCredentials userCredentials) {
+        this.userId = userId;
+        this.workShops = workShops;
+        this.userCredentials = userCredentials;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
+    public List<WorkShop> getWorkShops() {
+        return workShops;
+    }
+
+    public void setWorkShops(List<WorkShop> workShops) {
+        this.workShops = workShops;
+    }
+
+    public UserCredentials getUserCredentials() {
+        return userCredentials;
+    }
+
+    public void setUserCredentials(UserCredentials userCredentials) {
+        this.userCredentials = userCredentials;
+    }
 
     @Override
-    void testReport() {
+    public void testReport() {
 
     }
 
     @Override
-    void downloadReport() {
+    public void downloadReport() {
 
     }
 

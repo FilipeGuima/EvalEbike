@@ -10,18 +10,27 @@ public class TestReport {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long reportId;
+    
     @ManyToOne
     private Ebike ebike;
+    
     @OneToOne
     private BikeEvaluation bikeEvaluation;
+    
     private Boolean preTest;
+    
     @ManyToOne
     private TestBench testBench;
+    
     @ManyToOne
     private Technician technician;
+    
     private int totalScore;
+    
     private String comments;
+    
     private LocalDate date;
+    
     @ManyToOne
     private WorkShop workShop;
 
