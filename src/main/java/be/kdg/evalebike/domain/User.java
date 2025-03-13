@@ -1,30 +1,21 @@
 package be.kdg.evalebike.domain;
 
-import jakarta.persistence.*;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.MappedSuperclass;
 
-@Entity
-@Table(name = "USER_CREDENTIALS")
-public class UserCredentials {
+@MappedSuperclass
+public abstract class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long userId;
-
-    @Column(nullable = false)
     private String firstName;
-
-    @Column(nullable = false)
     private String lastName;
-
-    @Column(nullable = false, unique = true)
     private String email;
+    private String password;
 
-    @Column(nullable = false)
-    private String password; 
-    
-    @Enumerated(EnumType.STRING)
-    private Role role;
-
-    public UserCredentials(String password, String email, String lastName, String firstName, long userId) {
+    public User(String password, String email, String lastName, String firstName, long userId) {
         this.password = password;
         this.email = email;
         this.lastName = lastName;
@@ -32,9 +23,11 @@ public class UserCredentials {
         this.userId = userId;
     }
 
-    public UserCredentials() {
+    public User() {
     }
 
+    abstract void testReport();
+    abstract void downloadReport();
 
     public long getUserId() {
         return userId;
@@ -74,13 +67,5 @@ public class UserCredentials {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-    
-    public Role getRole() {
-        return role;
-    }
-    
-    public void setRole(Role role) {
-        this.role = role;
     }
 }
