@@ -17,8 +17,8 @@ async function addWorkshop(event){
         },
         body: JSON.stringify(
             {
-                name: nameWorkshop,
-                location: locationWorkshop,
+                name: nameWorkshop.value,
+                location: locationWorkshop.value,
                 ownerId: parseInt(selectedOwner)
             })
     });
@@ -35,10 +35,12 @@ const workshopTable = document.getElementById("workshopTable");
 function addWorkshopTable(workshop){
     const tableRow = document.createElement("tr");
 
+    const ownerName = workshop.owner ? `${workshop.owner.firstName} ${workshop.owner.lastName}` : "No Owner";
+
     tableRow.innerHTML = `
          <td>${workshop.name}</td>
         <td>${workshop.location}</td>
-        <td>"try out"</td>
+        <td>${ownerName}</td>
         <td>⋮</td>
     `
     workshopTable.appendChild(tableRow);

@@ -11,12 +11,16 @@ public class WorkShop {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long workshopId;
     private String name;
+
     @ManyToOne
     private WorkShopOwner owner;
-    @OneToMany
+
+    @OneToMany(mappedBy = "workshop", orphanRemoval = true)
     private List<TestBench> testBenches;
-    @OneToMany
+
+    @OneToMany(mappedBy = "workshop", orphanRemoval = true)
     private List<Technician> Technicians;
+
     private String location;
 
     public WorkShop(String location, List<Technician> technicians, List<TestBench> testBenches, WorkShopOwner owner, String name) {

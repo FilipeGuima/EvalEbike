@@ -10,15 +10,19 @@ public class TestBench {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long serialNumber;
+
     @ManyToOne
-    private WorkShop workShop;
+    @JoinColumn(name = "workshop_id")
+    private WorkShop workshop;
+
     private BenchStatus benchStatus;
-    @OneToMany
+
+    @OneToMany(mappedBy = "testBench")
     private List<TestReport> testReports;
 
     public TestBench(long serialNumber, WorkShop workShop, BenchStatus benchStatus) {
         this.serialNumber = serialNumber;
-        this.workShop = workShop;
+        this.workshop = workShop;
         this.benchStatus = benchStatus;
     }
 
@@ -33,12 +37,12 @@ public class TestBench {
         this.serialNumber = serialNumber;
     }
 
-    public WorkShop getWorkShop() {
-        return workShop;
+    public WorkShop getWorkshop() {
+        return workshop;
     }
 
-    public void setWorkShop(WorkShop workShop) {
-        this.workShop = workShop;
+    public void setWorkshop(WorkShop workshop) {
+        this.workshop = workshop;
     }
 
     public BenchStatus getBenchStatus() {

@@ -10,7 +10,7 @@ import java.util.List;
 @Entity
 @Table(name = "workshopOwner")
 public class WorkShopOwner extends User {
-    @OneToMany
+    @OneToMany(mappedBy = "owner", orphanRemoval = true)
     private List<WorkShop> workShops;
 
     public WorkShopOwner(String password, String email, String lastName, String firstName, long userId) {

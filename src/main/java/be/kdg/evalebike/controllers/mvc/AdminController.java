@@ -22,6 +22,7 @@ public class AdminController {
         this.workshopOwnerService = workshopOwnerService;
     }
 
+
     @GetMapping("/workshop")
     public String addWorkshop(Model model) {
         Admin admin = adminService.getAdminById(1L).orElse(new Admin());
@@ -30,5 +31,14 @@ public class AdminController {
         model.addAttribute("workshopOwners", workshopOwnerService.findAll());
         model.addAttribute("workshops", workshopService.findAll());
         return "/admin/workshop";
+    }
+
+    @GetMapping
+    public String getDashboard(Model model) {
+        Admin admin = adminService.getAdminById(1L).orElse(new Admin());
+        model.addAttribute("admin", admin);
+        model.addAttribute("pages", "dashboard");
+
+        return "/admin/dashboard";
     }
 }

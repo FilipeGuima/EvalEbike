@@ -28,7 +28,7 @@
       <tr th:each="workshop: ${workshops}">
         <td th:text="${workshop.getName()}"></td>
         <td th:text="${workshop.getLocation()}"></td>
-        <td th:text="${workshop.getOwner().getFirstName()}"></td>
+        <td th:text="${workshop.getOwner().getFirstName()} + ' ' + ${workshop.getOwner().getLastName()}"></td>
         <td>⋮</td>
       </tr>
 
@@ -45,9 +45,9 @@
       </div>
       <div class="mb-3">
         <label for="owner" class="form-label">Workshop Owner</label>
-        <select class="form-select" id="owner" required>
-          <option selected disabled>Select Owner</option>
-          <option th:each="workshopOwner : ${workshopOwners}" th:value="${workshopOwner.getUserId()}" th:text="${workshopOwner.getFirstName()}"/>
+        <select class="form-select" id="owner"  required>
+          <option disabled>Select Owner</option>
+          <option th:each="workshopOwner : ${workshopOwners}" th:value="${workshopOwner.getUserId()}" th:text="${workshopOwner.getFirstName()} + ' ' + ${workshopOwner.getLastName()}"/>
         </select>
       </div>
       <div class="mb-3">

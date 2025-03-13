@@ -1,15 +1,13 @@
 package be.kdg.evalebike.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "technician")
 public class Technician extends User{
+    @Column(nullable = false)
     private LocalDate trainingDate;
     @ManyToOne
     private WorkShop workshop;
