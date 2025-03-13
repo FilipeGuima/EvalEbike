@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Add Workshop</title>
+  <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+  <script src="/js/admin/workshop.js" type="module"></script>
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin})}"></header>
+
+
+<div class="container mt-5">
+  <h1 class="mb-4">All Workshop</h1>
+
+  <div class="table-responsive mt-3">
+    <table class="table table-hover">
+      <thead>
+      <tr>
+        <th>Workshop</th>
+        <th>Location</th>
+        <th>Owner</th>
+        <th></th>
+      </tr>
+      </thead>
+      <tbody id="workshopTable">
+      <tr th:each="workshop: ${workshops}">
+        <td th:text="${workshop.getName()}"></td>
+        <td th:text="${workshop.getLocation()}"></td>
+        <td th:text="${workshop.getOwner().getFirstName()} + ' ' + ${workshop.getOwner().getLastName()}"></td>
+        <td>⋮</td>
+      </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <h1 class="mb-4">Add Workshop</h1>
+  <div class="card p-4">
+    <form>
+      <div class="mb-3">
+        <label for="workshopName" class="form-label">Workshop Name</label>
+        <input type="text" class="form-control" id="workshopName" placeholder="Name" required>
+      </div>
+      <div class="mb-3">
+        <label for="owner" class="form-label">Workshop Owner</label>
+        <select class="form-select" id="owner"  required>
+          <option disabled>Select Owner</option>
+          <option th:each="workshopOwner : ${workshopOwners}" th:value="${workshopOwner.getUserId()}" th:text="${workshopOwner.getFirstName()} + ' ' + ${workshopOwner.getLastName()}"/>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="location" class="form-label">Workshop Location</label>
+        <input type="text" class="form-control" id="location" placeholder="Location" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="addWorkshopButton">Add Workshop</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

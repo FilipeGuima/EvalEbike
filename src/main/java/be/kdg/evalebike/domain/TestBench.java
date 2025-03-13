@@ -5,24 +5,24 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name = "Test_Bench")
+@Table(name = "TestBench")
 public class TestBench {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long serialNumber;
-    
+
     @ManyToOne
     @JoinColumn(name = "workshop_id")
     private WorkShop workshop;
-    
+
     private BenchStatus benchStatus;
-    
+
     @OneToMany(mappedBy = "testBench")
     private List<TestReport> testReports;
 
-    public TestBench(long serialNumber, WorkShop workshop, BenchStatus benchStatus) {
+    public TestBench(long serialNumber, WorkShop workShop, BenchStatus benchStatus) {
         this.serialNumber = serialNumber;
-        this.workshop = workshop;
+        this.workshop = workShop;
         this.benchStatus = benchStatus;
     }
 
@@ -41,8 +41,8 @@ public class TestBench {
         return workshop;
     }
 
-    public void setWorkshop(WorkShop workShop) {
-        this.workshop = workShop;
+    public void setWorkshop(WorkShop workshop) {
+        this.workshop = workshop;
     }
 
     public BenchStatus getBenchStatus() {

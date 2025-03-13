@@ -24,10 +24,8 @@ public class Ebike {
     private int enginePowerMax;
     private int enginePowerNominal;
     private int motorTorque;
-    
     @OneToMany(mappedBy = "ebike")
     private List<TestReport> testReports;
-    
     @ManyToOne
     private Customer customer;
 
@@ -46,6 +44,9 @@ public class Ebike {
         this.motorType = motorType;
         this.productionDate = productionDate;
         this.chassisNumber = chassisNumber;
+    }
+
+    public Ebike() {
     }
 
     public long getEbikeId() {
