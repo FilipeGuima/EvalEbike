@@ -1,76 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <title>Bike Dashboard</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
     <link rel="stylesheet" href="../../static/css/technician/dashStyle.css">
 </head>
 <body>
 
-<nav class="navbar navbar-light bg-light p-3">
-    <div class="container-fluid">
-        <span class="navbar-brand mb-0 h1">eVALeBike Tech</span>
-        <button class="btn btn-primary">Add Bike</button>
-    </div>
-</nav>
+<header class="pb-3">
+    <nav class="navbar navbar-light bg-white border-bottom">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="m-0 fw-bold">eVALeBike</h2>
+                <p class="m-0 text-muted">Tech</p>
+            </div>
+            <div>
+                <a href="#" class="text-dark text-decoration-none">Log out</a>
+            </div>
+        </div>
+    </nav>
+</header>
 
 <div class="container mt-4">
-    <h2 class="fw-bold">Available bikes</h2>
+    <div class="d-flex align-items-center justify-content-between">
+        <h2 class="fw-bold">Available bikes</h2>
+        <a href="#" th:href="@{/addBikes}" class="btn btn-primary">Add Bike</a>
+    </div>
 
-    <ul class="nav nav-tabs mt-3">
-        <li class="nav-item">
-            <a class="nav-link active" href="#">Bikes</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#">Customers</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#">Test</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#">Profile</a>
-        </li>
-    </ul>
+    <nav class="nav nav-tabs mt-3">
+        <a class="nav-link" th:classappend="${pages == 'bikes' ? 'active' : ''}" th:href="@{/technician/bikes}">Bikes</a>
+        <a class="nav-link" th:classappend="${pages == 'customers' ? 'active' : ''}" th:href="@{/technician/customers}">Customers</a>
+        <a class="nav-link" th:classappend="${pages == 'test' ? 'active' : ''}" th:href="@{/technician/test}">Test</a>
+        <a class="nav-link" th:classappend="${pages == 'profile' ? 'active' : ''}" th:href="@{/technician/profile}">Profile</a>
+        <a class="nav-link ms-auto" href="#"><i class="bi bi-search"></i> Search</a>
+    </nav>
 
     <div class="table-responsive mt-3">
         <table class="table table-hover">
-            <thead>
+            <thead class="table-light">
             <tr>
                 <th>Bikes</th>
-                <th>Engine Power AVG</th>
+                <th>Engine Power</th>
                 <th>Battery Capacity</th>
-                <th>Roll Torque</th>
-                <th>Cadence</th>
+                <th>Torque</th>
+                <th>Size</th>
                 <th>Status</th>
                 <th></th>
             </tr>
             </thead>
             <tbody>
-            <tr>
-                <td> Bike 1 <br><small>#34563</small>
+            <tr th:each="bike, iterStat : ${bikes}">
+                <td>
+                    <span class="bi bi-bicycle" th:text="' Bike ' + ${iterStat.index + 1}"></span><br>
+                    <small th:text="'#' + ${bike.ebikeId}"></small>
                 </td>
-                <td>120W</td>
-                <td>85%</td>
-                <td>21,68Nm</td>
-                <td>75rpm</td>
-                <td><span class="badge bg-success">Ready</span></td>
-                <td>⋮</td>
-            </tr>
-
-            </tbody>
-        </table>
-    </div>
+                <td th:text="${bike.enginePowerNominal + 'W'}"></td>
+                <td th:text="${bike.batteryCapacity + '%'}"></td>
+                <td th:text="${bike.motorTorque + 'Nm'}"></td>
+                <td th:text="${bike.bikeSize}"></td>
+                <td>
+                    <span class="badge bg-success">Ready</span>
+                    <!--
+                    <span th:classappend="${bike.status == 'Ready' ? 'bg-success' : 'bg-warning'}" class="badge">
+                        <span th:text="${bike.status}"></span>
+                    </span>
+                    -->
+            </td>
+            <td>⋮</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 
     <nav>
         <ul class="pagination justify-content-center">
-            <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
-            <li class="page-item"><a class="page-link" href="#">1</a></li>
-            <li class="page-item active"><a class="page-link" href="#">2</a></li>
-            <li class="page-item"><a class="page-link" href="#">3</a></li>
-            <li class="page-item"><a class="page-link" href="#">...</a></li>
-            <li class="page-item"><a class="page-link" href="#">5</a></li>
-            <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            <!-- Previous button -->
+            <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+                <a class="page-link" th:href="@{/technician/bikes(page=${currentPage - 1})}">Previous</a>
+            </li>
+
+            <!--Page number buttons -->
+            <li th:each="i : ${#numbers.sequence(1, totalPages)}"
+                th:classappend="${i == currentPage} ? 'active'"
+                class="page-item">
+                <a class="page-link" th:href="@{/technician/bikes(page=${i})}" th:text="${i}"></a>
+            </li>
+
+            <!-- Next button -->
+            <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
+                <a class="page-link" th:href="@{/technician/bikes(page=${currentPage + 1})}">Next</a>
+            </li>
         </ul>
     </nav>
 
