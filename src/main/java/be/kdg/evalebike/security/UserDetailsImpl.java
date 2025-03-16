@@ -1,4 +1,4 @@
-package be.kdg.evalebike.security;
+/*package be.kdg.evalebike.security;
 
 import org.springframework.security.core.userdetails.User;
 
@@ -12,3 +12,4 @@ public class UserDetailsImpl extends User{
     
     
 }
+*/

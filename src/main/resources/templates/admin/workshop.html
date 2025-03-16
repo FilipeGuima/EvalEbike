@@ -3,12 +3,12 @@
       xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
 <head>
-  <title>Add Workshop</title>
+  <title>Workshop</title>
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
   <script src="/js/admin/workshop.js" type="module"></script>
 </head>
 <body>
-<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin})}"></header>
+<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${number_benches}, ${numer_active_benches})}"></header>
 
 
 <div class="container mt-5">
@@ -16,7 +16,7 @@
 
   <div class="table-responsive mt-3">
     <table class="table table-hover">
-      <thead>
+      <thead class="table-light">
       <tr>
         <th>Workshop</th>
         <th>Location</th>

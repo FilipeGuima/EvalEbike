@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: meta_script_link}">
+    <title>Accept User</title>
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerAdmin('users', ${admin}, ${number_benches}, ${number_active_benches})}"></header>
+
+<div class="container mt-4">
+    <h1>Michael Lukyanov</h1>
+
+    <!-- Centering Container -->
+    <div class="d-flex justify-content-center">
+        <div class="col-md-8"> <!-- Constrain width to col-md-8 -->
+            <!-- First Row -->
+            <div class="row mt-4">
+                <div class="col">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Personal Details</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>First Name:</strong></p>
+                                    <p><strong>Last Name:</strong></p>
+                                    <p><strong>E-mail:</strong></p>
+                                    <p><strong>Profile Created Date:</strong></p>
+                                    <p><strong>Workshop:</strong></p>
+                                    <p><strong>Role:</strong></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p>Michael</p>
+                                    <p>Lukyanov</p>
+                                    <p>michael.luk77@gmail.com</p>
+                                    <p>20/01/2025</p>
+                                    <p>Fiets Doctor</p>
+                                    <p>Admin</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row -->
+            <div class="row mt-4">
+                <div class="col">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Confirm Approval</h5>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="trainingDate" class="form-label">Enter Training Date</label>
+                                    <input type="text" class="form-control" id="trainingDate" placeholder="dd/mm/yyyy">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Confirm</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

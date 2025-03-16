@@ -35,7 +35,7 @@ public class AdminsController {
 
     @PostMapping("/addWorkshop")
     public ResponseEntity<WorkShop> addWorkshop(@RequestBody @Valid NewWorkshopDto newWorkshopDto) {
-        var owner = workshopOwnerService.findById(newWorkshopDto.ownerId());
+        var owner = workshopOwnerService.getWorkshopOwner(newWorkshopDto.ownerId());
         if (owner.isEmpty()) {
             return ResponseEntity.badRequest().build();
         }

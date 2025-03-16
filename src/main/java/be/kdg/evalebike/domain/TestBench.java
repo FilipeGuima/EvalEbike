@@ -2,6 +2,7 @@ package be.kdg.evalebike.domain;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Entity
@@ -17,13 +18,16 @@ public class TestBench {
 
     private BenchStatus benchStatus;
 
+    private LocalDate creationDate;
+
     @OneToMany(mappedBy = "testBench")
     private List<TestReport> testReports;
 
-    public TestBench(long serialNumber, WorkShop workShop, BenchStatus benchStatus) {
+    public TestBench(long serialNumber, WorkShop workShop, BenchStatus benchStatus, LocalDate creationDate) {
         this.serialNumber = serialNumber;
         this.workshop = workShop;
         this.benchStatus = benchStatus;
+        this.creationDate = creationDate;
     }
 
     public TestBench() {
@@ -59,5 +63,13 @@ public class TestBench {
 
     public void setTestReports(List<TestReport> testReports) {
         this.testReports = testReports;
+    }
+
+    public LocalDate getCreationDate() {
+        return creationDate;
+    }
+
+    public void setCreationDate(LocalDate creationDate) {
+        this.creationDate = creationDate;
     }
 }

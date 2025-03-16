@@ -1,9 +1,3 @@
--- INSERT INTO admins (first_name, last_name, email, password)
--- VALUES ('Paco', 'Admin', 'paco@example.com', 'securepassword');
--- 
--- INSERT INTO workshop_owner(email, first_name, last_name, password)
--- VALUES ('manolo@fiets.com', 'Manolo', 'Souza', 'manolo1234');
--- 
 
 
 INSERT INTO public.admins (user_id, email, first_name, last_name, password) VALUES
@@ -35,10 +29,10 @@ INSERT INTO public.e_bike (battery_capacity, battery_max_support, engine_power_m
                                                                                                                                                                                                                                   (600, 1200, 800, 600, 2000, 60, '2021-08-15', 2, 'L', 'CH654321', '11-speed', 'Brushed', 'Hub-drive'),
                                                                                                                                                                                                                                   (550, 1100, 700, 550, 1800, 55, '2023-03-10', 3, 'S', 'CH789012', '9-speed', 'Brushless', 'Mid-drive');
 
-INSERT INTO public.test_bench (bench_status, workshop_id) VALUES
-                                                              (1, 1),
-                                                              (0, 2),
-                                                              (2, 1);
+INSERT INTO public.test_bench (bench_status, workshop_id, creation_date) VALUES
+                                                                            (1, 1, '2024-03-10'),
+                                                                            (0, 2, '2024-06-13'),
+                                                                            (2, 1, '2024-12-01');
 
 INSERT INTO public.bike_evaluation (assistance_level, battery_capacity, battery_current, battery_temp, battery_voltage, cadence, charge_status, engine, engine_power, horizontal_inclination, load_cell, load_power, roll, roll_torque, status_plug, torque_crank, vertical_inclination, wheel_power, wheel_speed, bike_evaluationid, date_time, test_report_report_id) VALUES
                                                                                                                                                                                                                                                                                                                                                                             (3, 500.0, 2.5, 25.0, 48.0, 80.0, 1, 1, 500.0, 5.0, 10.0, 250, 0.5, 15.0, TRUE, 30, 2.0, 400.0, 25.0, 1, '2023-10-01 10:00:00', NULL),
