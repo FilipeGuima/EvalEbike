@@ -32,8 +32,8 @@ public class AdminController {
         Admin admin = adminService.getAdminById(1L).orElse(new Admin());
         model.addAttribute("admin", admin);
         model.addAttribute("pages", "dashboard");
-        model.addAttribute("number_benches", testBenchService.getAllBenches().size());
-        model.addAttribute("numer_active_benches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
 
         return "/admin/dashboard";
     }
@@ -43,8 +43,8 @@ public class AdminController {
         Admin admin = adminService.getAdminById(1L).orElse(new Admin());
         model.addAttribute("admin", admin);
         model.addAttribute("pages", "workshop");
-        model.addAttribute("number_benches", testBenchService.getAllBenches().size());
-        model.addAttribute("numer_active_benches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
 
         model.addAttribute("workshopOwners", workshopOwnerService.getAllWorkshopOwner());
         model.addAttribute("workshops", workshopService.findAll());
@@ -56,8 +56,8 @@ public class AdminController {
         Admin admin = adminService.getAdminById(1L).orElse(new Admin());
         model.addAttribute("admin", admin);
         model.addAttribute("pages", "users");
-        model.addAttribute("number_benches", testBenchService.getAllBenches().size());
-        model.addAttribute("numer_active_benches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
 
         model.addAttribute("workshopOwners", workshopOwnerService.getAllWorkshopOwner());
         model.addAttribute("technicians", technicianService.getAllTechniciansWithWorkshop());
@@ -69,8 +69,8 @@ public class AdminController {
         Admin admin = adminService.getAdminById(1L).orElse(new Admin());
         model.addAttribute("admin", admin);
         model.addAttribute("pages", "bikes");
-        model.addAttribute("number_benches", testBenchService.getAllBenches().size());
-        model.addAttribute("numer_active_benches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
 
         model.addAttribute("bikes", ebikeService.getAllEbikes());
 
@@ -82,8 +82,8 @@ public class AdminController {
         Admin admin = adminService.getAdminById(1L).orElse(new Admin());
         model.addAttribute("admin", admin);
         model.addAttribute("pages", "benches");
-        model.addAttribute("number_benches", testBenchService.getAllBenches().size());
-        model.addAttribute("numer_active_benches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
 
         model.addAttribute("benches", testBenchService.getAllBenches());
 
@@ -97,8 +97,8 @@ public class AdminController {
         model.addAttribute("pages", "active-benches");
         model.addAttribute("benches", testBenchService.getBenchesActive(BenchStatus.ACTIVE));
 
-        model.addAttribute("number_benches", testBenchService.getAllBenches().size());
-        model.addAttribute("numer_active_benches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
 
         return "/admin/activeBenches";
     }
@@ -107,8 +107,8 @@ public class AdminController {
         Admin admin = adminService.getAdminById(1L).orElse(new Admin());
         model.addAttribute("admin", admin);
         model.addAttribute("pages", "users");
-        model.addAttribute("number_benches", testBenchService.getAllBenches().size());
-        model.addAttribute("numer_active_benches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
 
         model.addAttribute("workshopOwners", workshopOwnerService.getAllWorkshopOwner());
 

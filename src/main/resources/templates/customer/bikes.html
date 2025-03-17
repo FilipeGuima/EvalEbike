@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bikes</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/admin/workshop.js" type="module"></script>
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerCustomer(${pages}, ${customer})}"></header>
+<div class="container mt-4">
+    <h2>Your Bikes</h2>
+    <!-- Table -->
+    <div class="table-responsive mt-3">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+            <tr>
+                <th>Bikes</th>
+                <th>Date Tested</th>
+                <th>Technician</th>
+                <th>Workshop</th>
+                <th>Status</th>
+                <!--<th>Status</th>-->
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="bike : ${bikes}">
+                <td>
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-bicycle me-2"></i>
+                        <div>
+                            <strong th:text="'Bike ' + ${bike.ebikeId}">Bike 1</strong><br>
+                            <small class="text-muted" th:text="'#' + ${bike.chassisNumber}">#34563</small>
+                        </div>
+                    </div>
+                </td>
+                <td th:text="${bike.enginePowerMax} + 'W'">120W</td>
+                <td th:text="${bike.batteryCapacity} + '%'">85%</td>
+                <td th:text="${bike.motorTorque} + 'Nm'">21,68Nm</td>
+                <td th:text="${bike.mileage} + 'kmpl'">75rpm</td>
+                <!--<td>
+                            <span class="badge rounded-pill"
+                                  th:classappend="${bike.status == 'Ready' ? 'bg-warning text-dark' :
+                                                  (bike.status == 'Collected' ? 'bg-success' : 'bg-danger')}"
+                                  th:text="${bike.status}">Ready</span>
+                </td>-->
+                <td>
+                    <i class="bi bi-three-dots-vertical"></i>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
