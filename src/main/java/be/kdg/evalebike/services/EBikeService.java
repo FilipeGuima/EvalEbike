@@ -32,8 +32,13 @@ public class EBikeService {
         return ebikeRepository.findByCustomer_UserId(userId);
     }
 
+    public List<Ebike> getAllEBikesWithEBikeModel() {
+        return ebikeRepository.findAllByEbikeModel();
+    }
+
     public List<Ebike> getAllEbikes() {
         return ebikeRepository.findAll();}
+
     public void deleteEBike(Long ebikeId) {
         ebikeRepository.deleteById(ebikeId);
     }

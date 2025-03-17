@@ -71,4 +71,12 @@ public class Ebike {
     public void setCustomer(Customer customer) {
         this.customer = customer;
     }
+
+    public EbikeModel getEbikeModel() {
+        return ebikeModel;
+    }
+
+    public void setEbikeModel(EbikeModel ebikeModel) {
+        this.ebikeModel = ebikeModel;
+    }
 }

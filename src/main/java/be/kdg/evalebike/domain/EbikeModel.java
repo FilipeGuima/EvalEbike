@@ -57,4 +57,108 @@ public class EbikeModel {
 
     public List<Ebike> getEbikes() { return ebikes; }
     public void setEbikes(List<Ebike> ebikes) { this.ebikes = ebikes; }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public String getMotorType() {
+        return motorType;
+    }
+
+    public void setMotorType(String motorType) {
+        this.motorType = motorType;
+    }
+
+    public String getBikeSize() {
+        return bikeSize;
+    }
+
+    public void setBikeSize(String bikeSize) {
+        this.bikeSize = bikeSize;
+    }
+
+    public String getGear() {
+        return gear;
+    }
+
+    public void setGear(String gear) {
+        this.gear = gear;
+    }
+
+    public int getMileage() {
+        return mileage;
+    }
+
+    public void setMileage(int mileage) {
+        this.mileage = mileage;
+    }
+
+    public String getPowerTrain() {
+        return powerTrain;
+    }
+
+    public void setPowerTrain(String powerTrain) {
+        this.powerTrain = powerTrain;
+    }
+
+    public int getBatteryCapacity() {
+        return batteryCapacity;
+    }
+
+    public void setBatteryCapacity(int batteryCapacity) {
+        this.batteryCapacity = batteryCapacity;
+    }
+
+    public int getBatteryMaxSupport() {
+        return batteryMaxSupport;
+    }
+
+    public void setBatteryMaxSupport(int batteryMaxSupport) {
+        this.batteryMaxSupport = batteryMaxSupport;
+    }
+
+    public int getEnginePowerMax() {
+        return enginePowerMax;
+    }
+
+    public void setEnginePowerMax(int enginePowerMax) {
+        this.enginePowerMax = enginePowerMax;
+    }
+
+    public int getEnginePowerNominal() {
+        return enginePowerNominal;
+    }
+
+    public void setEnginePowerNominal(int enginePowerNominal) {
+        this.enginePowerNominal = enginePowerNominal;
+    }
+
+    public int getMotorTorque() {
+        return motorTorque;
+    }
+
+    public void setMotorTorque(int motorTorque) {
+        this.motorTorque = motorTorque;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
 }

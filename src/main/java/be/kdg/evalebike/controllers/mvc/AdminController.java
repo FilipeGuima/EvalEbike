@@ -72,7 +72,7 @@ public class AdminController {
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
 
-        model.addAttribute("bikes", ebikeService.getAllEbikes());
+        model.addAttribute("bikes", ebikeService.getAllEBikesWithEBikeModel());
 
         return "/admin/bikes";
     }
