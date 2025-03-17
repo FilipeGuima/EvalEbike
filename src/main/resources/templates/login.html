@@ -1,20 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <title>Login Page</title>
-    <!-- Bootstrap CDN
-    <link
-            href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
-            rel="stylesheet"
-    >-->
-    <!-- Google Fonts: Roboto
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
--->
-    <!-- Custom CSS -->
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
-    <link rel="stylesheet" href="../../static/css/login.css">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
 </head>
 <body>
 <div class="container d-flex vh-100">
