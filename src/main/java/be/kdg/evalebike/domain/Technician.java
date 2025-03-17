@@ -4,8 +4,11 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
+//@Entity
+//@Table(name = "technician")
 @Entity
 @Table(name = "technician")
+@PrimaryKeyJoinColumn(name = "userId")
 public class Technician extends User{
     @Column(nullable = false)
     private LocalDate trainingDate;

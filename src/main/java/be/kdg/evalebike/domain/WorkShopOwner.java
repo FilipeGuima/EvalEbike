@@ -1,14 +1,14 @@
 package be.kdg.evalebike.domain;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.util.List;
 
+//@Entity
+//@Table(name = "workshopOwner")
 @Entity
 @Table(name = "workshopOwner")
+@PrimaryKeyJoinColumn(name = "userId")
 public class WorkShopOwner extends User {
     @OneToMany(mappedBy = "owner", orphanRemoval = true)
     private List<WorkShop> workShops;
