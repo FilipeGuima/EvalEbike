@@ -1,7 +1,9 @@
 package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.Customer;
+import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.repositories.CustomerRepository;
+import be.kdg.evalebike.repositories.EBikeRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,9 +12,11 @@ import java.util.Optional;
 @Service
 public class CustomerService {
     private final CustomerRepository customerRepository;
+    private final EBikeRepository ebikeRepository;
 
-    public CustomerService(CustomerRepository customerRepository) {
+    public CustomerService(CustomerRepository customerRepository, EBikeRepository ebikeRepository) {
         this.customerRepository = customerRepository;
+        this.ebikeRepository = ebikeRepository;
     }
 
     public Customer createCustomer(Customer customer) {
@@ -42,5 +46,9 @@ public class CustomerService {
 
     public void deleteCustomer(Long id) {
         customerRepository.deleteById(id);
+    }
+
+    public List<Ebike> getBikesFromACustomer(Long userId) {
+        return ebikeRepository.findByCustomer_UserId(userId);
     }
 }

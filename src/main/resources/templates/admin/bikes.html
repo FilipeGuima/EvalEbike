@@ -8,7 +8,7 @@
     <script src="/js/admin/workshop.js" type="module"></script>
 </head>
 <body>
-<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${number_benches}, ${numer_active_benches})}"></header>
+<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
 <div class="container mt-4">
     <h2>All Bikes</h2>
 <!-- Table -->
@@ -36,10 +36,10 @@
                     </div>
                 </div>
             </td>
-            <td th:text="${bike.enginePowerMax} + 'W'">120W</td>
-            <td th:text="${bike.batteryCapacity} + '%'">85%</td>
-            <td th:text="${bike.motorTorque} + 'Nm'">21,68Nm</td>
-            <td th:text="${bike.mileage} + 'kmpl'">75rpm</td>
+            <td th:text="${bike.ebikeModel.enginePowerMax} + ' W'">120W</td>
+            <td th:text="${bike.ebikeModel.batteryCapacity} + '%'">85%</td>
+            <td th:text="${bike.ebikeModel.motorTorque} + 'Nm'">21,68Nm</td>
+            <td th:text="${bike.ebikeModel.mileage} + 'kmpl'">75rpm</td>
             <!--<td>
                         <span class="badge rounded-pill"
                               th:classappend="${bike.status == 'Ready' ? 'bg-warning text-dark' :

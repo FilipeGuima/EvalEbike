@@ -1,6 +1,7 @@
 package be.kdg.evalebike.repositories;
 
 import be.kdg.evalebike.domain.Customer;
+import be.kdg.evalebike.domain.Ebike;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

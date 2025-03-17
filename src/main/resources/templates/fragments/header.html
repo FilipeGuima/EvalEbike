@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <body>
 
-<header th:fragment="headerAdmin(page, admin, number_benches, number_active_benches)" class="pb-3">
+<header th:fragment="headerAdmin(page, admin, numberBenches, numberActiveBenches)" class="pb-3">
   <nav class="navbar navbar-light bg-white border-bottom">
     <div class="container d-flex justify-content-between align-items-center">
       <div>
@@ -19,10 +19,10 @@
     <a class="nav-link" th:classappend="${page == 'dashboard'} ? 'active'" th:href="@{/admin}">Overview</a>
     <a class="nav-link" th:classappend="${page == 'bikes'} ? 'active'" th:href="@{/admin/bikes}">Bikes</a>
     <a class="nav-link" th:classappend="${page == 'benches'} ? 'active'" th:href="@{/admin/benches}">
-      Benches <span class="badge bg-primary" th:text="${number_benches}">30</span>
+      Benches <span class="badge bg-primary" th:text="${numberBenches}">30</span>
     </a>
     <a class="nav-link" th:classappend="${page == 'active-benches'} ? 'active'" th:href="@{/admin/active-benches}">
-      Active Benches <span class="badge bg-dark" th:text="${number_active_benches}">5</span>
+      Active Benches <span class="badge bg-dark" th:text="${numberActiveBenches}">5</span>
     </a>
     <a class="nav-link" th:classappend="${page == 'users'} ? 'active'" th:href="@{/admin/users}">Users</a>
     <a class="nav-link" th:classappend="${page == 'workshop'} ? 'active'" th:href="@{/admin/workshop}">Workshop</a>
@@ -47,7 +47,6 @@
 
   <div class="container mt-4">
     <div class="d-flex align-items-center justify-content-between">
-      <h2 class="fw-bold">Available bikes</h2>
       <a href="#" th:href="@{/technician/addBikes}" class="btn btn-primary">Add Bike</a>
     </div>
 
@@ -57,6 +56,28 @@
       <a class="nav-link" th:classappend="${pages == 'test' ? 'active' : ''}" th:href="@{/technician/test}">Test</a>
       <a class="nav-link" th:classappend="${pages == 'profile' ? 'active' : ''}" th:href="@{/technician/profile}">Profile</a>
       <a class="nav-link ms-auto" href="#"><i class="bi bi-search"></i> Search</a>
+    </nav>
+  </div>
+</header>
+
+<header th:fragment="headerCustomer(pages, customer)" class="pb-3">
+  <nav class="navbar navbar-light bg-white border-bottom">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>
+        <h2 class="m-0 fw-bold">eVALeBike</h2>
+        <p class="m-0 text-muted" th:text="${customer.firstName}">Tech</p>
+      </div>
+      <div>
+        <a href="#" class="text-dark text-decoration-none">Log out</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="container mt-4">
+    <nav class="nav nav-tabs mt-3">
+      <a class="nav-link" th:classappend="${pages == 'bikes' ? 'active' : ''}" th:href="@{/customer}">Bikes</a>
+      <a class="nav-link" th:classappend="${pages == 'profile' ? 'active' : ''}" th:href="@{/customer/profile}">Profile</a>
     </nav>
   </div>
 </header>

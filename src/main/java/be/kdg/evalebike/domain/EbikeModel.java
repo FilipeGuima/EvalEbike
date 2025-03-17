@@ -52,13 +52,11 @@ public class EbikeModel {
 
     }
 
-    public long getEbikeModelId() {
-        return ebikeModelId;
-    }
+    public long getEbikeModelId() { return ebikeModelId; }
+    public void setEbikeModelId(long ebikeModelId) { this.ebikeModelId = ebikeModelId; }
 
-    public void setEbikeModelId(long ebikeModelId) {
-        this.ebikeModelId = ebikeModelId;
-    }
+    public List<Ebike> getEbikes() { return ebikes; }
+    public void setEbikes(List<Ebike> ebikes) { this.ebikes = ebikes; }
 
     public String getModel() {
         return model;
