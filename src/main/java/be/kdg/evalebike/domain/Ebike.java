@@ -24,7 +24,7 @@ public class Ebike {
     private int enginePowerMax;
     private int enginePowerNominal;
     private int motorTorque;
-    @OneToMany
+    @OneToMany(mappedBy = "ebike")
     private List<TestReport> testReports;
     @ManyToOne
     private Customer customer;
