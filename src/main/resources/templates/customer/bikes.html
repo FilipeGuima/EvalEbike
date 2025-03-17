@@ -20,7 +20,6 @@
                 <th>Date Tested</th>
                 <th>Technician</th>
                 <th>Workshop</th>
-                <th>Status</th>
                 <!--<th>Status</th>-->
                 <th></th>
             </tr>
@@ -36,10 +35,19 @@
                         </div>
                     </div>
                 </td>
-                <td th:text="${bike} + 'W'">120W</td>
-                <td th:text="${bike} + '%'">85%</td>
-                <td th:text="${bike.motorTorque} + 'Nm'">21,68Nm</td>
-                <td th:text="${bike.mileage} + 'kmpl'">75rpm</td>
+                <!-- Get the last test report safely -->
+                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
+                    th:text="${lastTestReports.get(bike.ebikeId).date}">85</td>
+
+                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
+                    th:text="${lastTestReports.get(bike.ebikeId).technician.firstName} + ' ' + ${lastTestReports.get(bike.ebikeId).technician.lastName}">Manolo</td>
+
+                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
+                    th:text="${lastTestReports.get(bike.ebikeId).workShop.name}">Bike Shop</td>
+
+                <!-- Show a default value if no test report exists
+                <td th:unless="${lastTestReports.containsKey(bike.ebikeId)}">No Report</td>
+-->
                 <!--<td>
                             <span class="badge rounded-pill"
                                   th:classappend="${bike.status == 'Ready' ? 'bg-warning text-dark' :
