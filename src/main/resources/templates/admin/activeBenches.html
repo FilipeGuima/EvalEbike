@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Benches</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/admin/workshop.js" type="module"></script>
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${number_benches}, ${numer_active_benches})}"></header>
+<div class="container mt-4">
+    <h2>Active Benches</h2>
+    <!-- Table -->
+    <div class="table-responsive mt-3">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+            <tr>
+                <th>Bench</th>
+                <th>Workshop</th>
+                <th>Location</th>
+                <th>Creation Date</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="bench : ${benches}">
+                <td>
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-tools me-2"></i>
+                        <div>
+                            <strong th:text="${bench.workshop.name} + ' ' + ${bench.serialNumber}">Bike 1</strong><br>
+                            <small class="text-muted" th:text="'#' + ${bench.serialNumber}">#34563</small>
+                        </div>
+                    </div>
+                </td>
+                <td th:text="${bench.workshop.name}">120W</td>
+                <td th:text="${bench.workshop.location}">85%</td>
+                <td th:text="${bench.creationDate}">21,68Nm</td>
+                <td>
+                <span class="badge rounded-pill"
+                      th:switch="${bench.benchStatus.name()}">
+                    <span th:case="'ACTIVE'" class="bg-success badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
+                    <span th:case="'INACTIVE'" class="bg-warning text-dark badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
+                    <span th:case="*" class="bg-danger badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
+                </span>
+                </td>
+
+                <td>
+                    <i class="bi bi-three-dots-vertical"></i>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

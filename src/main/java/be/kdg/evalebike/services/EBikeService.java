@@ -1,8 +1,11 @@
 package be.kdg.evalebike.services;
 
+import be.kdg.evalebike.domain.Admin;
 import be.kdg.evalebike.domain.Ebike;
 import org.springframework.stereotype.Service;
+import be.kdg.evalebike.repositories.AdminRepository;
 import be.kdg.evalebike.repositories.EBikeRepository;
+import org.springframework.stereotype.Service;
 
 
 import java.util.List;
@@ -24,18 +27,19 @@ public class EBikeService {
         return ebikeRepository.findById(ebikeId);
     }
 
-    public List<Ebike> getAllEBike() {
-        return ebikeRepository.findAll();
-    }
 
     public List<Ebike> getAllEBikeByCustomer(Long userId) {
         return ebikeRepository.findByCustomer_UserId(userId);
     }
 
+    public List<Ebike> getAllEbikes() {
+        return bikeRepository.findAll();
     public void deleteEBike(Long ebikeId) {
         ebikeRepository.deleteById(ebikeId);
     }
 
+    public Optional<Ebike> getEbike(Long id) {
+        return bikeRepository.findById(id);
     public Ebike updateEbike(Ebike eBike) {
         return ebikeRepository.save(eBike);
     }

@@ -15,11 +15,11 @@ public class WorkshopOwnerService {
         this.workshopOwnerRepository = workshopOwnerRepository;
     }
 
-    public Optional<WorkShopOwner> findById(Long id) {
+    public Optional<WorkShopOwner> getWorkshopOwner(Long id) {
         return workshopOwnerRepository.findById(id);
     }
 
-    public List<WorkShopOwner> findAll() {
+    public List<WorkShopOwner> getAllWorkshopOwner() {
         return workshopOwnerRepository.findAll();
     }
 }

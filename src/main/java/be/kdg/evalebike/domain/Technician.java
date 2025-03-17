@@ -32,4 +32,20 @@ public class Technician extends User{
     void downloadReport() {
 
     }
+
+    public WorkShop getWorkshop() {
+        return workshop;
+    }
+
+    public void setWorkshop(WorkShop workshop) {
+        this.workshop = workshop;
+    }
+
+    public LocalDate getTrainingDate() {
+        return trainingDate;
+    }
+
+    public void setTrainingDate(LocalDate trainingDate) {
+        this.trainingDate = trainingDate;
+    }
 }

@@ -31,4 +31,8 @@ public class TechnicianService {
     public void deleteTechnician(Long id) {
         technicianRepository.deleteById(id);
     }
+
+    public List<Technician> getAllTechniciansWithWorkshop() {
+        return technicianRepository.findAllWithWorkshop();
+    }
 }
