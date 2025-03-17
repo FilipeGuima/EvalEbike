@@ -47,14 +47,21 @@
       </div>
 
       <div class="mb-3">
-        <label>Bench ID</label>
-        <input type="text" class="form-control" th:field="*{testBenchId}" required>
+        <label>Bike Search</label>
+        <input type="text" class="form-control" id="bikeSearchInput" placeholder="Search for a bike..." required>
+        <div id="bikeSearchDropdown" class="dropdown-menu" style="display:none;">
+          <!-- Search results will be dynamically populated here -->
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label>Bench Name</label>
+        <input type="text" class="form-control" th:field="*{testBenchName}" required>
       </div>
 
 
       <!-- Hidden fields for technician and workshop -->
       <input type="hidden" th:field="*{technicianId}">
-      <input type="hidden" th:field="*{workShopId}">
 
       <h4 class="fw-bold mt-4">Pre-Test Checklist</h4>
 

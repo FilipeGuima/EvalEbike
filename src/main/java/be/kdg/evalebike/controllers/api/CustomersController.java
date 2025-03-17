@@ -23,7 +23,7 @@ public class CustomersController {
         this.customerService = customerService;
     }
 
-    @GetMapping("search/{customerName}")
+    @GetMapping("/search/{customerName}")
     public ResponseEntity<List<CustomerSearchDto>> getCustomerByName(@PathVariable("customerName") String nameSearch) {
         return customerService.getCustomersByName(nameSearch)
                 .map(customerList -> {

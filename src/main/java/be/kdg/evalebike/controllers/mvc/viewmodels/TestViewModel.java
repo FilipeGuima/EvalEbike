@@ -13,8 +13,8 @@ public class TestViewModel {
 
     private Boolean preTest;
 
-    @NotNull(message = "TestBench ID is required")
-    private Long testBenchId;
+    @NotNull(message = "TestBench Name is required")
+    private Long testBenchName;
 
     private Long technicianId;
 
@@ -25,11 +25,11 @@ public class TestViewModel {
     public TestViewModel() {}
 
 
-    public @NotNull(message = "Ebike ID is required") Long getEbikeId() {
+    public Long getEbikeId() {
         return ebikeId;
     }
 
-    public void setEbikeId(@NotNull(message = "Ebike ID is required") Long ebikeId) {
+    public void setEbikeId ( Long ebikeId) {
         this.ebikeId = ebikeId;
     }
 
@@ -50,11 +50,15 @@ public class TestViewModel {
     }
 
     public @NotNull(message = "TestBench ID is required") Long getTestBenchId() {
-        return testBenchId;
+        return testBenchName;
     }
 
-    public void setTestBenchId(@NotNull(message = "TestBench ID is required") Long testBenchId) {
-        this.testBenchId = testBenchId;
+    public void setTestBenchName(@NotNull(message = "TestBench ID is required") Long testBenchName) {
+        this.testBenchName = testBenchName;
+    }
+
+    public @NotNull(message = "TestBench Name is required") Long getTestBenchName() {
+        return testBenchName;
     }
 
     public Long getTechnicianId() {

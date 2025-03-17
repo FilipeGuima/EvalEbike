@@ -24,14 +24,12 @@ public class TestController {
     @GetMapping("/pre-check")
     public String getPreTestCheck(Model model) {
         Long loggedInTechnicianId = 1L;
-        Long loggedInWorkshopId = 1L;
 
-        TestViewModel testReport = new TestViewModel();
-        testReport.setTechnicianId(loggedInTechnicianId);
-        testReport.setWorkShopId(loggedInWorkshopId);
-        testReport.setDate(LocalDate.now());
+        TestViewModel test = new TestViewModel();
+        test.setTechnicianId(loggedInTechnicianId);
+        test.setDate(LocalDate.now());
 
-        model.addAttribute("newTest", testReport);
+        model.addAttribute("newTest", test);
         return "technician/preTestCheck";
     }
 
