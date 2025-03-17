@@ -46,7 +46,12 @@ public class Ebike {
         this.chassisNumber = chassisNumber;
     }
 
+    @ManyToOne
+    @JoinColumn(name = "ebike_model_id")
+    private EbikeModel ebikeModel;
+
     public Ebike() {
+
     }
 
     public long getEbikeId() {
