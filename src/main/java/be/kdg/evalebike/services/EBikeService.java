@@ -33,13 +33,13 @@ public class EBikeService {
     }
 
     public List<Ebike> getAllEbikes() {
-        return bikeRepository.findAll();
+        return ebikeRepository.findAll();}
     public void deleteEBike(Long ebikeId) {
         ebikeRepository.deleteById(ebikeId);
     }
 
     public Optional<Ebike> getEbike(Long id) {
-        return bikeRepository.findById(id);
+        return ebikeRepository.findById(id);}
     public Ebike updateEbike(Ebike eBike) {
         return ebikeRepository.save(eBike);
     }
