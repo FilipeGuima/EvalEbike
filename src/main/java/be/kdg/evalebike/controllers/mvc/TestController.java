@@ -26,7 +26,7 @@ public class TestController {
         Long loggedInTechnicianId = 1L;
         Long loggedInWorkshopId = 1L;
 
-        TestViewModel testReport = new TestReportViewModel();
+        TestViewModel testReport = new TestViewModel();
         testReport.setTechnicianId(loggedInTechnicianId);
         testReport.setWorkShopId(loggedInWorkshopId);
         testReport.setDate(LocalDate.now());
@@ -37,7 +37,7 @@ public class TestController {
 
     @PostMapping("/submit-pretest")
     public String submitPreTest(
-            @Valid @ModelAttribute("newTest") TestReportViewModel testReport,
+            @Valid @ModelAttribute("newTest") TestViewModel testReport,
             BindingResult result,
             Model model) {
 
