@@ -14,4 +14,5 @@ public interface EBikeRepository extends JpaRepository<Ebike, Long> {
 
     List<Ebike> findByCustomer_UserId(Long userId);
 
+
 }
