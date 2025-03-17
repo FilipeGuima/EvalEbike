@@ -1,12 +1,12 @@
 -- Insert into users
-INSERT INTO public.users (user_id, email, first_name, last_name, password)
+INSERT INTO public.users (user_id, email, first_name, last_name, password, authorized)
 VALUES
-    (1, 'john.doe@example.com', 'John', 'Doe', 'password123'),
-    (2, 'jane.smith@example.com', 'Jane', 'Smith', 'password456'),
-    (3, 'admin@example.com', 'Admin', 'User', 'admin123'),
-    (4, 'customer1@example.com', 'Alice', 'Johnson', 'customer123'),
-    (5, 'workshop.owner@example.com', 'Bob', 'Brown', 'workshop123'),
-    (6, 'technician1@example.com', 'Charlie', 'Davis', 'technician123');
+    (1, 'john.doe@example.com', 'John', 'Doe', 'password123', true),
+    (2, 'jane.smith@example.com', 'Jane', 'Smith', 'password456', true),
+    (3, 'admin@example.com', 'Admin', 'User', 'admin123', true),
+    (4, 'customer1@example.com', 'Alice', 'Johnson', 'customer123', true),
+    (5, 'workshop.owner@example.com', 'Bob', 'Brown', 'workshop123', true),
+    (6, 'technician1@example.com', 'Charlie', 'Davis', 'technician123', true);
 
 -- Insert into admins
 INSERT INTO public.admins (user_id)
@@ -34,9 +34,9 @@ VALUES
     (6, '2023-01-15', 1);
 
 -- Insert into e_bike
-INSERT INTO public.e_bike (battery_capacity, battery_max_support, engine_power_max, engine_power_nominal, mileage, motor_torque, production_date, customer_user_id, bike_size, chassis_number, gear, motor_type, power_train)
+INSERT INTO public.e_bike (chassis_number, production_date)
 VALUES
-    (5000, 10000, 750, 500, 1000, 50, '2022-05-01', 4, 'Large', 'CH123456', '10-speed', 'Brushless', 'Mid-drive');
+    (5000,  '2022-05-01');
 
 -- Insert into test_bench
 INSERT INTO public.test_bench (bench_status, creation_date, workshop_id)

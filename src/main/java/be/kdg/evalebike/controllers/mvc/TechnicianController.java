@@ -32,14 +32,14 @@ public class TechnicianController {
         return "/technician/yourCustomer";
     }
 
-    @GetMapping("/addEbike")
+    @GetMapping("/addbikes")
     public String showAddEbikeForm(Model model) {
         //TODO: FETCH CUSTOMERS
-        return "technician/addEbike";
+        return "technician/addbikes";
     }
 
     // Handle the form submission to add an Ebike
-    @PostMapping("/addEbike")
+    @PostMapping("/addbikes")
     public String addEbike(@RequestParam String brand,
                            @RequestParam String type) {
 
