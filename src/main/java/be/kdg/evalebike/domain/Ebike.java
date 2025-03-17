@@ -24,7 +24,7 @@ public class Ebike {
     private int enginePowerMax;
     private int enginePowerNominal;
     private int motorTorque;
-    @OneToMany(mappedBy = "ebike")
+    @OneToMany
     private List<TestReport> testReports;
     @ManyToOne
     private Customer customer;
@@ -46,7 +46,12 @@ public class Ebike {
         this.chassisNumber = chassisNumber;
     }
 
+    @ManyToOne
+    @JoinColumn(name = "ebike_model_id")
+    private EbikeModel ebikeModel;
+
     public Ebike() {
+
     }
 
     public long getEbikeId() {
