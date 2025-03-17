@@ -13,10 +13,6 @@ public class AdminService {
         this.adminRepository = adminRepository;
     }
 
-    public Admin saveAdmin(Admin admin) {
-        return adminRepository.save(admin);
-    }
-
     public List<Admin> getAllAdmins() {
         return adminRepository.findAll();
     }
