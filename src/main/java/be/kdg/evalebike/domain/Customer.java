@@ -37,4 +37,12 @@ public class Customer extends User{
     void downloadReport() {
 
     }
+
+    @Override
+    public String toString() {
+        return "Customer{" +
+                "name='" + getFirstName() + '\'' +
+                ", phone='" + phone + '\'' +
+                '}';
+    }
 }

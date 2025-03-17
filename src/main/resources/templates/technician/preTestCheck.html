@@ -39,14 +39,18 @@
       <h4 class="fw-bold">Pre-Test Information</h4>
 
       <div class="mb-3">
+        <label>Customer Search</label>
+        <input type="text" class="form-control" id="customerSearchInput" placeholder="Search for a customer..." required>
+        <div id="customerSearchDropdown" class="dropdown-menu" style="display:none;">
+          <!-- Search results will be dynamically populated here -->
+        </div>
+      </div>
+
+      <div class="mb-3">
         <label>Bench ID</label>
         <input type="text" class="form-control" th:field="*{testBenchId}" required>
       </div>
 
-      <div class="mb-3">
-        <label>Bike ID</label>
-        <input type="text" class="form-control" th:field="*{ebikeId}" required>
-      </div>
 
       <!-- Hidden fields for technician and workshop -->
       <input type="hidden" th:field="*{technicianId}">

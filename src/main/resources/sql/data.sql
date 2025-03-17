@@ -57,3 +57,21 @@ VALUES
 UPDATE public.bike_evaluation
 SET test_report_report_id = 1
 WHERE bike_evaluationid = 1 AND date_time = '2023-10-05 10:00:00';
+
+-- Insert into users (adding 5 new customers)
+INSERT INTO public.users (user_id, email, first_name, last_name, password)
+VALUES
+    (7, 'david.wilson@example.com', 'David', 'Wilson', 'customer789'),
+    (8, 'emily.clark@example.com', 'Emily', 'Clark', 'customer234'),
+    (9, 'frank.miller@example.com', 'Frank', 'Miller', 'customer567'),
+    (10, 'grace.hall@example.com', 'Grace', 'Hall', 'customer890'),
+    (11, 'henry.lewis@example.com', 'Henry', 'Lewis', 'customer321');
+
+-- Insert into customers (matching new users)
+INSERT INTO public.customer (user_id, address, phone)
+VALUES
+    (7, '789 Pine St, Springfield', '555-5678'),
+    (8, '321 Oak St, Springfield', '555-8765'),
+    (9, '654 Maple Ave, Springfield', '555-4321'),
+    (10, '987 Cedar Rd, Springfield', '555-6789'),
+    (11, '246 Birch Ln, Springfield', '555-1357');

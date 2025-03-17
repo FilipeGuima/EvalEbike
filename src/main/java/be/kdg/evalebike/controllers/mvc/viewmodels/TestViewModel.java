@@ -1,14 +1,15 @@
 package be.kdg.evalebike.controllers.mvc.viewmodels;
 
+import be.kdg.evalebike.domain.TestStatus;
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 
-public class TestReportViewModel {
+public class TestViewModel {
 
     @NotNull(message = "Ebike ID is required")
     private Long ebikeId;
 
-    private Long bikeEvaluationId;
+    private Long testReportId;
 
     private Boolean preTest;
 
@@ -17,31 +18,27 @@ public class TestReportViewModel {
 
     private Long technicianId;
 
-    private int totalScore;
-
-    private String comments;
-
     private LocalDate date;
 
-    private Long workShopId;
+    private TestStatus status;
 
-    public TestReportViewModel() {}
+    public TestViewModel() {}
 
 
-    public Long getEbikeId() {
+    public @NotNull(message = "Ebike ID is required") Long getEbikeId() {
         return ebikeId;
     }
 
-    public void setEbikeId(Long ebikeId) {
+    public void setEbikeId(@NotNull(message = "Ebike ID is required") Long ebikeId) {
         this.ebikeId = ebikeId;
     }
 
-    public Long getBikeEvaluationId() {
-        return bikeEvaluationId;
+    public Long getTestReportId() {
+        return testReportId;
     }
 
-    public void setBikeEvaluationId(Long bikeEvaluationId) {
-        this.bikeEvaluationId = bikeEvaluationId;
+    public void setTestReportId(Long testReportId) {
+        this.testReportId = testReportId;
     }
 
     public Boolean getPreTest() {
@@ -52,11 +49,11 @@ public class TestReportViewModel {
         this.preTest = preTest;
     }
 
-    public Long getTestBenchId() {
+    public @NotNull(message = "TestBench ID is required") Long getTestBenchId() {
         return testBenchId;
     }
 
-    public void setTestBenchId(Long testBenchId) {
+    public void setTestBenchId(@NotNull(message = "TestBench ID is required") Long testBenchId) {
         this.testBenchId = testBenchId;
     }
 
@@ -68,22 +65,6 @@ public class TestReportViewModel {
         this.technicianId = technicianId;
     }
 
-    public int getTotalScore() {
-        return totalScore;
-    }
-
-    public void setTotalScore(int totalScore) {
-        this.totalScore = totalScore;
-    }
-
-    public String getComments() {
-        return comments;
-    }
-
-    public void setComments(String comments) {
-        this.comments = comments;
-    }
-
     public LocalDate getDate() {
         return date;
     }
@@ -92,11 +73,11 @@ public class TestReportViewModel {
         this.date = date;
     }
 
-    public Long getWorkShopId() {
-        return workShopId;
+    public TestStatus getStatus() {
+        return status;
     }
 
-    public void setWorkShopId(Long workShopId) {
-        this.workShopId = workShopId;
+    public void setStatus(TestStatus status) {
+        this.status = status;
     }
 }

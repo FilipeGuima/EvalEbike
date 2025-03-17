@@ -68,3 +68,21 @@ button[disabled] {
     padding: 5px;
     border-radius: 5px;
 }
+
+
+#customerSearchDropdown {
+    width: auto; /* Make the dropdown width 100% of the input */
+    position: absolute; /* Position the dropdown relative to the input */
+    z-index: 1000; /* Ensure the dropdown is above other content */
+    max-height: 300px; /* Optional: Set a max height for the dropdown */
+    overflow-y: auto; /* Add scrolling if the dropdown is too long */
+}
+
+.dropdown-item {
+    cursor: pointer; /* Change the cursor to pointer to indicate clickability */
+}
+
+/* Optional: Add some extra styling to make the dropdown look better */
+#customerSearchDropdown .dropdown-item:hover {
+    background-color: #f8f9fa; /* Light hover effect */
+}

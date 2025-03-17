@@ -1,6 +1,6 @@
 package be.kdg.evalebike.controllers.mvc;
 
-import be.kdg.evalebike.controllers.mvc.viewmodels.TestReportViewModel;
+import be.kdg.evalebike.controllers.mvc.viewmodels.TestViewModel;
 import be.kdg.evalebike.domain.Technician;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.services.TestReportService;
@@ -26,7 +26,7 @@ public class TestController {
         Long loggedInTechnicianId = 1L;
         Long loggedInWorkshopId = 1L;
 
-        TestReportViewModel testReport = new TestReportViewModel();
+        TestViewModel testReport = new TestReportViewModel();
         testReport.setTechnicianId(loggedInTechnicianId);
         testReport.setWorkShopId(loggedInWorkshopId);
         testReport.setDate(LocalDate.now());
