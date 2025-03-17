@@ -9,6 +9,8 @@ public class EbikeModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long ebikeModelId;
+    private String model;
+    private String brand;
     private String motorType;
     private String bikeSize;
     private String gear;
@@ -30,7 +32,7 @@ public class EbikeModel {
 
     public EbikeModel(Customer customer, int motorTorque, int enginePowerNominal,
                       int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage,
-                      String gear, String bikeSize, String motorType) {
+                      String gear, String bikeSize, String motorType,String model, String brand ) {
         this.customer = customer;
         this.motorTorque = motorTorque;
         this.enginePowerNominal = enginePowerNominal;
@@ -42,6 +44,12 @@ public class EbikeModel {
         this.gear = gear;
         this.bikeSize = bikeSize;
         this.motorType = motorType;
+        this.model = model;
+        this.brand = brand;
+    }
+
+    public EbikeModel() {
+
     }
 
     public long getEbikeModelId() { return ebikeModelId; }
