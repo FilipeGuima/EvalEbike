@@ -44,13 +44,13 @@
     </div>
   </nav>
 
-
   <div class="container mt-4">
     <div class="d-flex align-items-center justify-content-between">
-      <a href="#" th:href="@{/technician/addBikes}" class="btn btn-primary">Add Bike</a>
+      <a href="#" th:href="@{/technician/addBikes}" class="btn btn-primary ms-auto">Add Bike</a>
     </div>
+  </div>
 
-    <nav class="nav nav-tabs mt-3">
+  <nav class="nav nav-tabs mt-3">
       <a class="nav-link" th:classappend="${pages == 'bikes' ? 'active' : ''}" th:href="@{/technician/bikes}">Bikes</a>
       <a class="nav-link" th:classappend="${pages == 'customers' ? 'active' : ''}" th:href="@{/technician/customer}">Customers</a>
       <a class="nav-link" th:classappend="${pages == 'test' ? 'active' : ''}" th:href="@{/technician/test}">Test</a>

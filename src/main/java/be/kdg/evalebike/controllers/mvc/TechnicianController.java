@@ -1,7 +1,9 @@
 package be.kdg.evalebike.controllers.mvc;
 
+import be.kdg.evalebike.domain.Customer;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Technician;
+import be.kdg.evalebike.services.CustomerService;
 import be.kdg.evalebike.services.EBikeService;
 import be.kdg.evalebike.services.TechnicianService;
 import org.springframework.stereotype.Controller;
@@ -14,10 +16,12 @@ import java.util.List;
 public class TechnicianController {
     private final TechnicianService technicianService;
     private final EBikeService eBikeService;
+    private final CustomerService customerService;
 
-    public TechnicianController(TechnicianService technicianService, EBikeService eBikeService) {
+    public TechnicianController(TechnicianService technicianService, EBikeService eBikeService, CustomerService customerService) {
         this.technicianService = technicianService;
         this.eBikeService = eBikeService;
+        this.customerService = customerService;
     }
 
     @GetMapping("/customer")
@@ -32,14 +36,16 @@ public class TechnicianController {
         return "/technician/yourCustomer";
     }
 
-    @GetMapping("/addbikes")
+    @GetMapping("/addBikes")
     public String showAddEbikeForm(Model model) {
-        //TODO: FETCH CUSTOMERS
-        return "technician/addbikes";
+        List<Customer> customers = customerService.getAllCustomers(); // Fetch customers
+        model.addAttribute("customers", customers); // Add to model
+        model.addAttribute("bike", new Ebike());
+        return "technician/addBikes";
     }
 
     // Handle the form submission to add an Ebike
-    @PostMapping("/addbikes")
+    @PostMapping("/addBikes")
     public String addEbike(@RequestParam String brand,
                            @RequestParam String type) {
 

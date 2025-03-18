@@ -16,10 +16,10 @@
             <thead class="table-light">
             <tr>
                 <th>Bikes</th>
-                <th>Engine Power</th>
+                <th>Engine Power Max</th>
                 <th>Battery Capacity</th>
-                <th>Torque</th>
-                <th>Size</th>
+                <th>Rol Torque</th>
+                <th>Mileage</th>
                 <th>Status</th>
                 <th></th>
             </tr>
@@ -30,10 +30,10 @@
                     <span class="bi bi-bicycle" th:text="' Bike ' + ${iterStat.index + 1}"></span><br>
                     <small th:text="'#' + ${bike.ebikeId}"></small>
                 </td>
-                <td th:text="${bike.enginePowerNominal + 'W'}"></td>
-                <td th:text="${bike.batteryCapacity + '%'}"></td>
-                <td th:text="${bike.motorTorque + 'Nm'}"></td>
-                <td th:text="${bike.bikeSize}"></td>
+                <td th:text="${bike.ebikeModel.enginePowerMax} + ' W'">120W</td>
+                <td th:text="${bike.ebikeModel.batteryCapacity} + '%'">85%</td>
+                <td th:text="${bike.ebikeModel.motorTorque} + 'Nm'">21,68Nm</td>
+                <td th:text="${bike.ebikeModel.mileage} + 'kmpl'">75rpm</td>
                 <td>
                     <span class="badge bg-success">Ready</span>
                     <!--
