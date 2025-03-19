@@ -11,8 +11,8 @@ import jakarta.persistence.Table;
 @PrimaryKeyJoinColumn(name = "userId")
 public class Admin extends User {
 
-    public Admin(String password, String email, String lastName, String firstName, long userId) {
-        super(password, email, lastName, firstName, userId);
+    public Admin(String firstName, String lastName, String emailString, String password) {
+        super(firstName, lastName, emailString, password);
     }
 
     public Admin() {
