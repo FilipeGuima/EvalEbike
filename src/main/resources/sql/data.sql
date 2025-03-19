@@ -1,12 +1,12 @@
 -- Insert into users
-INSERT INTO public.users (user_id, email, first_name, last_name, password, authorized)
+INSERT INTO public.users (email, first_name, last_name, password, authorized)
 VALUES
-    (1, 'john.doe@example.com', 'John', 'Doe', 'password123', true),
-    (2, 'jane.smith@example.com', 'Jane', 'Smith', 'password456', true),
-    (3, 'admin@example.com', 'Admin', 'User', 'admin123', true),
-    (4, 'customer1@example.com', 'Alice', 'Johnson', 'customer123', true),
-    (5, 'workshop.owner@example.com', 'Bob', 'Brown', 'workshop123', true),
-    (6, 'technician1@example.com', 'Charlie', 'Davis', 'technician123', true);
+    ( 'john.doe@example.com', 'John', 'Doe', 'password123', true),
+    ('jane.smith@example.com', 'Jane', 'Smith', 'password456', true),
+    ( 'admin@example.com', 'Admin', 'User', 'admin123', true),
+    ( 'customer1@example.com', 'Alice', 'Johnson', 'customer123', true),
+    ( 'workshop.owner@example.com', 'Bob', 'Brown', 'workshop123', true),
+    ( 'technician1@example.com', 'Charlie', 'Davis', 'technician123', true);
 
 -- Insert into admins
 INSERT INTO public.admins (user_id)
