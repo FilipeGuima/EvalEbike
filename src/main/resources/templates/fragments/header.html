@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="en"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
 <body>
 
 <header th:fragment="headerAdmin(page, admin, number_benches, number_active_benches)" class="pb-3">
@@ -10,7 +12,9 @@
         <p class="m-0 text-muted" th:text="${admin.firstName}">Superadmin</p>
       </div>
       <div>
-        <a href="#" class="text-dark text-decoration-none">Log out</a>
+        <form method="post" th:action="@{/logout}">
+          <button type="submit" class="btn btn-danger fw-bold px-3 py-2 rounded">Log out</button>
+        </form>
       </div>
     </div>
   </nav>
