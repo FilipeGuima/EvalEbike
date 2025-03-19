@@ -4,6 +4,7 @@ import be.kdg.evalebike.domain.Customer;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.repositories.CustomerRepository;
 import be.kdg.evalebike.repositories.EBikeRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,6 +32,7 @@ public class CustomerService {
         return customerRepository.findById(id);
     }
 
+    @Transactional
     public Optional<List<Customer>> getCustomersByName(String nameSearch) {
         return customerRepository.findCustomersByFirstNameOrLastNameContainingIgnoreCase(nameSearch, nameSearch);
     }

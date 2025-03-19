@@ -23,9 +23,6 @@ public class EBikeService {
         return ebikeRepository.save(eBike);
     }
 
-    public Optional<Ebike> getOneEBike(Long ebikeId) {
-        return ebikeRepository.findById(ebikeId);
-    }
 
 
     public List<Ebike> getAllEBikeByCustomer(Long userId) {
@@ -45,6 +42,7 @@ public class EBikeService {
 
     public Optional<Ebike> getEbike(Long id) {
         return ebikeRepository.findById(id);}
+
     public Ebike updateEbike(Ebike eBike) {
         return ebikeRepository.save(eBike);
     }

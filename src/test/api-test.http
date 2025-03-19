@@ -12,3 +12,7 @@ Content-Type: application/json
 ###
 
 GET http://localhost:8080/api/technician/Ali
+
+###
+
+GET http://localhost:8080/api/customer/alice

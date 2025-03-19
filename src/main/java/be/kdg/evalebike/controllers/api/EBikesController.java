@@ -14,5 +14,5 @@ public class EBikesController {
         this.ebikeService = ebikeService;
     }
 
-    @GetMapping("/{customerid}")
+    //@GetMapping("/{customerid}")
 }

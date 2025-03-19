@@ -23,11 +23,11 @@ public class Test {
     private TestBench testBench;
 
     @OneToOne
-    @JoinColumn(name = "test_report_id",nullable = false)
+    @JoinColumn(name = "test_report_id")
     private TestReport testReport;
 
     @ManyToOne
-    @JoinColumn(name = "technician_id", nullable = false)
+    @JoinColumn(name = "technician_id")
     private Technician technician;
 
     @Column(nullable = false)
@@ -40,11 +40,10 @@ public class Test {
     // Constructors
     public Test() {}
 
-    public Test(Ebike eBike, boolean preTest, TestBench testBench, Technician technician, LocalDate date, TestStatus status) {
+    public Test(Ebike eBike, boolean preTest, TestBench testBench, LocalDate date, TestStatus status) {
         this.eBike = eBike;
         this.preTest = preTest;
         this.testBench = testBench;
-        this.technician = technician;
         this.date = date;
         this.status = status;
     }

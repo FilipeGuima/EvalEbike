@@ -1,6 +1,7 @@
 package be.kdg.evalebike.controllers.api;
 
 import be.kdg.evalebike.controllers.api.dtos.CustomerSearchDto;
+import be.kdg.evalebike.controllers.api.dtos.EbikeDto;
 import be.kdg.evalebike.services.CustomerService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,16 +24,28 @@ public class CustomersController {
         this.customerService = customerService;
     }
 
-    @GetMapping("/search/{customerName}")
+    @GetMapping("/{customerName}")
     public ResponseEntity<List<CustomerSearchDto>> getCustomerByName(@PathVariable("customerName") String nameSearch) {
         return customerService.getCustomersByName(nameSearch)
                 .map(customerList -> {
                     List<CustomerSearchDto> customerDtos = customerList.stream()
-                            .map(customer -> new CustomerSearchDto(customer.getFirstName(), customer.getLastName()))
+                            .map(customer -> new CustomerSearchDto(
+                                    customer.getFirstName(),
+                                    customer.getLastName(),
+                                    customer.getEbikes().stream()
+                                            .map(ebike -> new EbikeDto(ebike.getEbikeId(), ebike.getEbikeModel().getBrand(), ebike.getEbikeModel().getModel()))
+                                            .collect(Collectors.toList())))
                             .collect(Collectors.toList());
                     return ResponseEntity.ok(customerDtos);
                 })
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
+
+//    @GetMapping("/{customerName}/bikes")
+//    public ResponseEntity<List<CustomerSearchDto>> getCustomersBikes(@PathVariable("customerName") String nameSearch) {
+//
+//    }
+
+
 
 }

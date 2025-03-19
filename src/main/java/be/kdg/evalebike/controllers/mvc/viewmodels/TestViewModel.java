@@ -6,15 +6,11 @@ import java.time.LocalDate;
 
 public class TestViewModel {
 
-    @NotNull(message = "Ebike ID is required")
     private Long ebikeId;
-
-    private Long testReportId;
 
     private Boolean preTest;
 
-    @NotNull(message = "TestBench Name is required")
-    private Long testBenchName;
+    private Long testBenchId;
 
     private Long technicianId;
 
@@ -33,14 +29,6 @@ public class TestViewModel {
         this.ebikeId = ebikeId;
     }
 
-    public Long getTestReportId() {
-        return testReportId;
-    }
-
-    public void setTestReportId(Long testReportId) {
-        this.testReportId = testReportId;
-    }
-
     public Boolean getPreTest() {
         return preTest;
     }
@@ -49,17 +37,14 @@ public class TestViewModel {
         this.preTest = preTest;
     }
 
-    public @NotNull(message = "TestBench ID is required") Long getTestBenchId() {
-        return testBenchName;
+    public Long getTestBenchId() {
+        return testBenchId;
     }
 
-    public void setTestBenchName(@NotNull(message = "TestBench ID is required") Long testBenchName) {
-        this.testBenchName = testBenchName;
+    public void setTestBenchId( Long testBenchId) {
+        this.testBenchId = testBenchId;
     }
 
-    public @NotNull(message = "TestBench Name is required") Long getTestBenchName() {
-        return testBenchName;
-    }
 
     public Long getTechnicianId() {
         return technicianId;
