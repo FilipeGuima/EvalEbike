@@ -38,7 +38,7 @@ public class RegisterController {
             Model model) throws ServletException {
         
         if (bindingResult.hasErrors()) {
-            return "register"; // Return to the form if there are validation errors
+            return "register";
         }
 
         try {
@@ -52,8 +52,8 @@ public class RegisterController {
 
             return "waitingForApproval";
         } catch (IllegalArgumentException e) {
-            model.addAttribute("errorMessage", e.getMessage()); // Add error message to the model
-            return "register"; // Return to the form with an error message
+            model.addAttribute("errorMessage", e.getMessage());
+            return "register";
         }
     }
 
