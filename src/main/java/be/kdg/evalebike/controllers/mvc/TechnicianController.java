@@ -2,14 +2,19 @@ package be.kdg.evalebike.controllers.mvc;
 
 import be.kdg.evalebike.domain.Customer;
 import be.kdg.evalebike.domain.Ebike;
+import be.kdg.evalebike.domain.EbikeModel;
 import be.kdg.evalebike.domain.Technician;
 import be.kdg.evalebike.services.CustomerService;
 import be.kdg.evalebike.services.EBikeService;
+import be.kdg.evalebike.services.EbikeModelService;
 import be.kdg.evalebike.services.TechnicianService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/technician")
@@ -17,11 +22,14 @@ public class TechnicianController {
     private final TechnicianService technicianService;
     private final EBikeService eBikeService;
     private final CustomerService customerService;
+    private final EbikeModelService ebikeModelService;
 
-    public TechnicianController(TechnicianService technicianService, EBikeService eBikeService, CustomerService customerService) {
+    public TechnicianController(TechnicianService technicianService, EBikeService eBikeService,
+                                CustomerService customerService, EbikeModelService ebikeModelService) {
         this.technicianService = technicianService;
         this.eBikeService = eBikeService;
         this.customerService = customerService;
+        this.ebikeModelService = ebikeModelService;
     }
 
     @GetMapping("/customer")
@@ -39,27 +47,55 @@ public class TechnicianController {
     @GetMapping("/addBikes")
     public String showAddEbikeForm(Model model) {
         List<Customer> customers = customerService.getAllCustomers();
+        List<String> bikeTypes = ebikeModelService.getAllBikeTypes();
+        List<EbikeModel> bikeBrands = ebikeModelService.getAllEbikeModels();
+
         model.addAttribute("customers", customers);
+        model.addAttribute("bikeTypes", bikeTypes);
+        model.addAttribute("bikeBrands", bikeBrands);
         model.addAttribute("bike", new Ebike());
         return "technician/addBikes";
     }
 
-    // Handle the form submission to add an Ebike
+    @GetMapping("/types/{brandId}")
+    @ResponseBody
+    public List<String> getTypesByBrand(@PathVariable Long brandId) {
+        return ebikeModelService.getTypesByBrand(brandId);
+    }
+
     @PostMapping("/addBikes")
-    public String addEbike(@RequestParam String brand,
-                           @RequestParam String type) {
+    public String addBike(@RequestParam Long brandId,
+                          @RequestParam Long customerId,
+                          @RequestParam(required = false) String chassisNumber,
+                          @RequestParam(required = false) String productionDate) {
 
-        // Create a new Ebike object
-        Ebike newEbike = new Ebike();
-        // TODO: BRAND AND TYPE ON DOMAIN???
-//        newEbike.setBrand(brand);
-//        newEbike.setType(type);
+        EbikeModel model = ebikeModelService.getEbikeModelById(brandId);
 
-        eBikeService.createEbike(newEbike);
+        Optional<Customer> optionalCustomer = customerService.getCustomerById(customerId);
 
-        // Redirect to the list of bikes
+        // Check if customer is present
+        if (optionalCustomer.isEmpty()) {
+            return "redirect:/error";
+        }
+
+        Customer customer = optionalCustomer.get();
+
+        Ebike ebike = new Ebike();
+        ebike.setEbikeModel(model);
+        ebike.setCustomer(customer);
+        ebike.setChassisNumber(chassisNumber);
+
+        if (productionDate != null && !productionDate.isEmpty()) {
+            ebike.setProductionDate(LocalDate.parse(productionDate));
+        } else {
+            ebike.setProductionDate(null);
+        }
+
+        eBikeService.createEbike(ebike);
+
         return "redirect:/technician/bikes";
     }
+
 
     @GetMapping("/bikes")
     public String getAllEBike(@RequestParam(defaultValue = "1") int page, Model model) {

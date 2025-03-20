@@ -3,7 +3,7 @@ package be.kdg.evalebike.services;
 import be.kdg.evalebike.domain.Customer;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.repositories.CustomerRepository;
-import be.kdg.evalebike.repositories.EBikeRepository;
+import be.kdg.evalebike.repositories.EbikeRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,9 +12,9 @@ import java.util.Optional;
 @Service
 public class CustomerService {
     private final CustomerRepository customerRepository;
-    private final EBikeRepository ebikeRepository;
+    private final EbikeRepository ebikeRepository;
 
-    public CustomerService(CustomerRepository customerRepository, EBikeRepository ebikeRepository) {
+    public CustomerService(CustomerRepository customerRepository, EbikeRepository ebikeRepository) {
         this.customerRepository = customerRepository;
         this.ebikeRepository = ebikeRepository;
     }

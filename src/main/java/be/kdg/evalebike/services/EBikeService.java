@@ -1,11 +1,8 @@
 package be.kdg.evalebike.services;
 
-import be.kdg.evalebike.domain.Admin;
 import be.kdg.evalebike.domain.Ebike;
 import org.springframework.stereotype.Service;
-import be.kdg.evalebike.repositories.AdminRepository;
-import be.kdg.evalebike.repositories.EBikeRepository;
-import org.springframework.stereotype.Service;
+import be.kdg.evalebike.repositories.EbikeRepository;
 
 
 import java.util.List;
@@ -13,9 +10,9 @@ import java.util.Optional;
 
 @Service
 public class EBikeService {
-    private final EBikeRepository ebikeRepository;
+    private final EbikeRepository ebikeRepository;
 
-    public EBikeService(EBikeRepository eBikeRepository) {
+    public EBikeService(EbikeRepository eBikeRepository) {
         this.ebikeRepository = eBikeRepository;
     }
 
