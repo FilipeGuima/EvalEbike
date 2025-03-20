@@ -38,8 +38,8 @@ public class TechnicianController {
 
     @GetMapping("/addBikes")
     public String showAddEbikeForm(Model model) {
-        List<Customer> customers = customerService.getAllCustomers(); // Fetch customers
-        model.addAttribute("customers", customers); // Add to model
+        List<Customer> customers = customerService.getAllCustomers();
+        model.addAttribute("customers", customers);
         model.addAttribute("bike", new Ebike());
         return "technician/addBikes";
     }
