@@ -36,10 +36,9 @@
                         </div>
                     </div>
                 </td>
-                <td th:text="${bike} + 'W'">120W</td>
-                <td th:text="${bike} + '%'">85%</td>
-                <td th:text="${bike.motorTorque} + 'Nm'">21,68Nm</td>
-                <td th:text="${bike.mileage} + 'kmpl'">75rpm</td>
+                <td th:text="${bike.productionDate} + 'W'">120W</td>
+                <td th:text="${bike.ebikeId} + '%'">85%</td>
+                <td th:text="${bike.ebikeId} + 'kmpl'">75rpm</td>
                 <!--<td>
                             <span class="badge rounded-pill"
                                   th:classappend="${bike.status == 'Ready' ? 'bg-warning text-dark' :

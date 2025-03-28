@@ -24,7 +24,7 @@ public class CustomerController {
         model.addAttribute("customer", customer);
         model.addAttribute("pages", "bikes");
 
-        model.addAttribute("bikes", customerService.getBikesFromACustomer(4L));
+        model.addAttribute("bikes", customerService.getBikesFromACustomer(customer.getUserId()));
 
         return "/customer/bikes";
     }

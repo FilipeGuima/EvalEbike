@@ -34,10 +34,15 @@ INSERT INTO public.technician (user_id, training_date, workshop_workshop_id)
 VALUES
     (6, '2023-01-15', 1);
 
+-- Insert into e_bike_model
+INSERT INTO public.e_bike_model (customer_id, battery_capacity, battery_max_support, engine_power_max, engine_power_nominal, mileage, motor_torque,  bike_size, gear, motor_type, power_train)
+VALUES (4,5000, 10000, 750, 500, 1000, 50,  'Large', '10-speed', 'Brushless', 'Mid-drive');
+
 -- Insert into e_bike
-INSERT INTO public.e_bike (battery_capacity, battery_max_support, engine_power_max, engine_power_nominal, mileage, motor_torque, production_date, customer_user_id, bike_size, chassis_number, gear, motor_type, power_train)
+INSERT INTO public.e_bike (chassis_number, production_date, customer_user_id, ebike_model_id)
 VALUES
-    (5000, 10000, 750, 500, 1000, 50, '2022-05-01', 4, 'Large', 'CH123456', '10-speed', 'Brushless', 'Mid-drive');
+    (5000,  '2022-05-01', 4, 1);
+
 
 -- Insert into test_bench
 INSERT INTO public.test_bench (bench_status, creation_date, workshop_id)

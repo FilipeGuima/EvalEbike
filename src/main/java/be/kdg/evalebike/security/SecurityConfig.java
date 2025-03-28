@@ -29,7 +29,7 @@ public class SecurityConfig {
                             switch (userDetails.getRole()){
                                 case ADMIN -> resp.sendRedirect("/admin");
                                 case TECHNICIAN -> resp.sendRedirect("/technician");
-                                case USER -> resp.sendRedirect("/user");
+                                case USER -> resp.sendRedirect("/customer");
                                 case WORKSHOP_OWNER -> resp.sendRedirect("/workshop");
                                 default -> throw new IllegalArgumentException("Invalid role: " + userDetails.getRole());
                             }
