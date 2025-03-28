@@ -1,88 +1,9 @@
-body {
-    font-family: Arial, sans-serif;
-}
-
-.nav-tabs .nav-link.active {
-    font-weight: bold;
-    border-bottom: 3px solid #0d6efd;
-}
-
-.card {
-    border: none;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    border-radius: 12px;
-}
-
-.table {
-    margin-top: 20px;
-}
-
-.table th {
-    background-color: #f8f9fa;
-    text-align: left;
-}
-
-.table-hover tbody tr:hover {
-    background-color: #f0f0f0;
-}
-
-input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-}
-
-button[disabled] {
-    background-color: #a9a9a9;
-    border: none;
-    cursor: not-allowed;
-}
-
-.content-wrapper {
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.form-check-input {
-    vertical-align: middle;
-    margin-top: 1px;
-}
-
-.test-list {
-    width: 50%;
-    margin-top: 20px;
-}
-
-.test-item {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-}
-
-.completed {
-    color: green;
-    font-weight: bold;
-}
-
-.in-progress {
-    background-color: #f8f9fa;
-    padding: 5px;
-    border-radius: 5px;
-}
-
-
-#customerSearchDropdown {
-    width: auto;
-    position: absolute;
-    z-index: 1000;
-    max-height: 300px;
-    overflow-y: auto;
-}
-
-.dropdown-item {
+tbody tr:hover {
     cursor: pointer;
 }
 
-
-#customerSearchDropdown .dropdown-item:hover {
-    background-color: #f8f9fa;
+/* Style for selected row */
+tbody td.selected {
+    background-color: #0d6efd ;
+    color: white ;
 }
