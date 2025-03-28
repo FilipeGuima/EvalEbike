@@ -15,99 +15,55 @@
                 <div class="card-body">
                     <h2 class="text-center mb-4">Register</h2>
                     <p class="text-center mb-4">You will need to be approved before you can access your account.</p>
-                    <form>
-                        <!-- First Name and Second Name in the same row -->
+                    <form th:action="@{/register}" th:object="${newUserViewModel}" method="post">
+                        <!-- First Name and Last Name -->
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <label for="first_name">First Name</label>
-                                <input
-                                        type="text"
-                                        class="form-control"
-                                        id="first_name"
-                                        placeholder="Enter first name"
-                                        required
-                                        style="font-size: 14px; padding: 8px;"
-                                >
+                                <input type="text" class="form-control" id="first_name" placeholder="First name" th:field="*{firstName}" required>
                             </div>
                             <div class="col-md-6">
-                                <label for="second_name">Second Name</label>
-                                <input
-                                        type="text"
-                                        class="form-control"
-                                        id="second_name"
-                                        placeholder="Enter second name"
-                                        required
-                                        style="font-size: 14px; padding: 8px;"
-                                >
+                                <label for="last_name">Last Name</label>
+                                <input type="text" class="form-control" id="last_name" placeholder="Last name" th:field="*{lastName}" required>
                             </div>
                         </div>
 
                         <!-- Email Address -->
                         <div class="mb-3">
                             <label for="email">Email Address</label>
-                            <input
-                                    type="email"
-                                    class="form-control"
-                                    id="email"
-                                    placeholder="Enter email"
-                                    required
-                                    style="font-size: 14px; padding: 8px;"
-                            >
+                            <input type="email" class="form-control" id="email" placeholder="Email" th:field="*{username}" required>
                         </div>
 
-                        <!-- Password and Confirm Password in the same row -->
+                        <!-- Password and Confirm Password -->
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <label for="password">Password</label>
-                                <input
-                                        type="password"
-                                        class="form-control"
-                                        id="password"
-                                        placeholder="Enter password"
-                                        required
-                                        style="font-size: 14px; padding: 8px;"
-                                >
+                                <input type="password" class="form-control" id="password" placeholder="Password" th:field="*{password}" required>
                             </div>
                             <div class="col-md-6">
                                 <label for="confirm_password">Confirm Password</label>
-                                <input
-                                        type="password"
-                                        class="form-control"
-                                        id="confirm_password"
-                                        placeholder="Confirm password"
-                                        required
-                                        style="font-size: 14px; padding: 8px;"
-                                >
+                                <input type="password" class="form-control" placeholder="Confirm password" id="confirm_password" required>
                             </div>
                         </div>
 
                         <!-- Role Selection -->
                         <div class="mb-3">
                             <label for="role">Role</label>
-                            <select id="role" class="form-control" required style="font-size: 14px; padding: 8px;">
-                                <option selected>Choose a role</option>
-                                <option>Admin</option>
-                                <option>User</option>
-                                <option>Manager</option>
+                            <select id="role" class="form-control" th:field="*{role}" required>
+                                <option value="">Choose a role</option>
+                                <option th:value="WORKSHOP_OWNER">Workshop Owner</option>
+                                <option th:value="TECHNICIAN">Technician</option>
                             </select>
                         </div>
 
-                        <!-- Workshop Name -->
-                        <div class="mb-3">
-                            <label for="workshop">Workshop</label>
-                            <input
-                                    type="text"
-                                    class="form-control"
-                                    id="workshop"
-                                    placeholder="Enter workshop name"
-                                    required
-                                    style="font-size: 14px; padding: 8px;"
-                            >
-                        </div>
-
                         <!-- Register Button -->
-                        <button type="submit" class="btn btn-custom btn-block" style="font-size: 14px; padding: 8px 15px;">Register</button>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-custom btn-block">Register</button>
+                        </div>
                     </form>
+                </div>
+                <div th:if="${errorMessage}" class="alert alert-danger">
+                    <p th:text="${errorMessage}"></p>
                 </div>
             </div>
         </div>

@@ -17,11 +17,8 @@ public class Customer extends User{
     @OneToMany(mappedBy = "customer", orphanRemoval = true)
     private List<Ebike> ebikes;
 
-    public Customer(String password, String email, String lastName, String firstName, long userId, String address, String phone, List<Ebike> ebikes) {
-        super(password, email, lastName, firstName, userId);
-        this.address = address;
-        this.phone = phone;
-        this.ebikes = ebikes;
+    public Customer(String firstName, String lastName, String emailString, String password) {
+        super(firstName, lastName, emailString, password);
     }
 
     public Customer() {

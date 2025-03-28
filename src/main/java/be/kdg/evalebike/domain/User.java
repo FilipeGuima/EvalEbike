@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 //@MappedSuperclass
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
-@Table(name = "users")
+@Table(name = "users") //has to be changed to application_user
 public abstract class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,12 +16,11 @@ public abstract class User {
     private String password;
     private boolean authorized;
 
-    public User(String password, String email, String lastName, String firstName, long userId) {
-        this.password = password;
-        this.email = email;
-        this.lastName = lastName;
+    public User(String firstName, String lastName, String email, String password) {
         this.firstName = firstName;
-        this.userId = userId;
+        this.lastName = lastName;
+        this.email = email;
+        this.password = password;
     }
 
     public User() {
