@@ -13,8 +13,8 @@ public class WorkShopOwner extends User {
     @OneToMany(mappedBy = "owner", orphanRemoval = true)
     private List<WorkShop> workShops;
 
-    public WorkShopOwner(String password, String email, String lastName, String firstName, long userId) {
-        super(password, email, lastName, firstName, userId);
+    public WorkShopOwner(String firstName, String lastName, String emailString, String password) {
+        super(firstName, lastName, emailString, password);
     }
 
     public WorkShopOwner() {

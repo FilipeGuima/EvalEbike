@@ -1,7 +1,9 @@
 package be.kdg.evalebike.controllers.mvc;
 
+import be.kdg.evalebike.domain.Customer;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Technician;
+import be.kdg.evalebike.services.CustomerService;
 import be.kdg.evalebike.services.EBikeService;
 import be.kdg.evalebike.services.TechnicianService;
 import org.springframework.stereotype.Controller;
@@ -14,10 +16,12 @@ import java.util.List;
 public class TechnicianController {
     private final TechnicianService technicianService;
     private final EBikeService eBikeService;
+    private final CustomerService customerService;
 
-    public TechnicianController(TechnicianService technicianService, EBikeService eBikeService) {
+    public TechnicianController(TechnicianService technicianService, EBikeService eBikeService, CustomerService customerService) {
         this.technicianService = technicianService;
         this.eBikeService = eBikeService;
+        this.customerService = customerService;
     }
 
     @GetMapping("/customer")
@@ -27,8 +31,29 @@ public class TechnicianController {
         return "/technician/addCustomer";
     }
 
+    @PostMapping("/customer")
+    public String addCustomer(@RequestParam String firstName,
+                              @RequestParam String lastName,
+                              @RequestParam String email,
+                              @RequestParam String phone,
+                              @RequestParam String address) {
+
+        Customer customer = new Customer();
+        customer.setFirstName(firstName);
+        customer.setLastName(lastName);
+        customer.setEmail(email);
+        customer.setPhone(phone);
+        customer.setAddress(address);
+
+        customerService.createCustomer(customer);
+
+        return "redirect:/technician/viewCustomer";
+    }
+
     @GetMapping("/viewCustomer")
     public String viewCustomers(Model model) {
+        List<Customer> customers = customerService.getAllCustomers();
+        model.addAttribute("customers", customers);
         return "/technician/yourCustomer";
     }
 

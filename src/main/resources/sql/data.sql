@@ -1,12 +1,12 @@
 -- Insert into users
 INSERT INTO public.users (user_id, email, first_name, last_name, password, authorized)
 VALUES
-    (1, 'john.doe@example.com', 'John', 'Doe', 'password123', true),
-    (2, 'jane.smith@example.com', 'Jane', 'Smith', 'password456', true),
-    (3, 'admin@example.com', 'Admin', 'User', 'admin123', true),
-    (4, 'customer1@example.com', 'Alice', 'Johnson', 'customer123', true),
-    (5, 'workshop.owner@example.com', 'Bob', 'Brown', 'workshop123', true),
-    (6, 'technician1@example.com', 'Charlie', 'Davis', 'technician123', true);
+    (1, 'john.doe@example.com', 'John', 'Doe', '$2a$12$0XuC7UoOmh7mis7735/y/ei7IivifGYsvbUWfyUJvZc2oLv4s2mgS', true),
+    (2, 'jane.smith@example.com', 'Jane', 'Smith', '$2a$12$UpShbYh1/zW8LMNy7KqeuemHgYu2xM7cRq4iTdhCBG4.lX7z8Czwq', true),
+    (3, 'admin@example.com', 'Admin', 'User', '$2a$12$Ni1.DuO64EvbkDfJAVpyKe.Y4QbmDkadSQJp3AVXe1MvbhyxIRcfq', true),
+    (4, 'customer1@example.com', 'Alice', 'Johnson', '$2a$12$3RmK/1nhJuL8M/F.4AKxfexXmOaMo4YGP2paorN9/2xlox2lptbmi', true),
+    (5, 'workshop.owner@example.com', 'Bob', 'Brown', '$2a$12$K8D0WrwLq1WlJETb9XMiget7w/GTgas8aI3gvHGBlrXDAa/rkaxc.', true),
+    (6, 'technician1@example.com', 'Charlie', 'Davis', '$2a$12$hZbOqzk9wowrOWjqknKlb.ePragbvkRtbAj17cAjUxDNCmtc.BmCW', true);
 
 -- Insert into admins
 INSERT INTO public.admins (user_id)
@@ -16,7 +16,8 @@ VALUES
 -- Insert into customer
 INSERT INTO public.customer (user_id, address, phone)
 VALUES
-    (4, '123 Main St, Springfield', '555-1234');
+    (4, '123 Main St, Springfield', '555-1234'),
+    (1, '123 Neverland', '555-5678');
 
 -- Insert into workshop_owner
 INSERT INTO public.workshop_owner (user_id)
@@ -62,3 +63,5 @@ VALUES
 UPDATE public.bike_evaluation
 SET test_report_report_id = 1
 WHERE bike_evaluationid = 1 AND date_time = '2023-10-05 10:00:00';
+
+SELECT setval('users_user_id_seq', (SELECT MAX(user_id) FROM users) + 1);
