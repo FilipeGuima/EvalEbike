@@ -2,7 +2,12 @@ package be.kdg.evalebike.controllers.mvc;
 
 import be.kdg.evalebike.domain.Admin;
 import be.kdg.evalebike.domain.BenchStatus;
+import be.kdg.evalebike.domain.User;
+import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
+    private static final Logger log = LoggerFactory.getLogger(AdminController.class);
     private final AdminService adminService;
     private final WorkshopOwnerService workshopOwnerService;
     private final WorkshopService workshopService;
@@ -28,9 +34,12 @@ public class AdminController {
     }
 
     @GetMapping
-    public String getDashboard(Model model) {
-        Admin admin = adminService.getAdminById(1L).orElse(new Admin());
-        model.addAttribute("admin", admin);
+    public String getDashboard(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
+        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
         model.addAttribute("pages", "dashboard");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
@@ -39,9 +48,12 @@ public class AdminController {
     }
 
     @GetMapping("/workshop")
-    public String addWorkshop(Model model) {
-        Admin admin = adminService.getAdminById(1L).orElse(new Admin());
-        model.addAttribute("admin", admin);
+    public String addWorkshop(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
+        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
         model.addAttribute("pages", "workshop");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
@@ -52,9 +64,12 @@ public class AdminController {
     }
 
     @GetMapping("/users")
-    public String getUsers(Model model) {
-        Admin admin = adminService.getAdminById(1L).orElse(new Admin());
-        model.addAttribute("admin", admin);
+    public String getUsers(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
+        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
         model.addAttribute("pages", "users");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
@@ -65,9 +80,12 @@ public class AdminController {
     }
 
     @GetMapping("/bikes")
-    public String getBikes(Model model) {
-        Admin admin = adminService.getAdminById(1L).orElse(new Admin());
-        model.addAttribute("admin", admin);
+    public String getBikes(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
+        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
         model.addAttribute("pages", "bikes");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
@@ -78,9 +96,12 @@ public class AdminController {
     }
 
     @GetMapping("/benches")
-    public String getBenches(Model model) {
-        Admin admin = adminService.getAdminById(1L).orElse(new Admin());
-        model.addAttribute("admin", admin);
+    public String getBenches(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
+        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
         model.addAttribute("pages", "benches");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
@@ -91,9 +112,12 @@ public class AdminController {
     }
 
     @GetMapping("/active-benches")
-    public String getActiveBenches(Model model) {
-        Admin admin = adminService.getAdminById(1L).orElse(new Admin());
-        model.addAttribute("admin", admin);
+    public String getActiveBenches(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
+        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
         model.addAttribute("pages", "active-benches");
         model.addAttribute("benches", testBenchService.getBenchesActive(BenchStatus.ACTIVE));
 
@@ -103,9 +127,13 @@ public class AdminController {
         return "/admin/activeBenches";
     }
     @GetMapping("/acceptuser")
-    public String acceptUser(Model model) {
-        Admin admin = adminService.getAdminById(1L).orElse(new Admin());
-        model.addAttribute("admin", admin);
+    public String acceptUser(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }        log.info("user id: " +user.getUserId());
+
+        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
+        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
         model.addAttribute("pages", "users");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());

@@ -11,6 +11,7 @@ import be.kdg.evalebike.services.WorkshopService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
@@ -26,6 +27,14 @@ public class AdminsController {
         this.adminService = adminService;
         this.workshopOwnerService = workshopOwnerService;
         this.workshopService = workshopService;
+    }
+
+    @GetMapping("/current")
+    public ResponseEntity<Admin> getCurrentAdmin(@AuthenticationPrincipal Admin admin) {
+        if (admin == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        return ResponseEntity.ok(admin);
     }
 
     @GetMapping("/{id}")

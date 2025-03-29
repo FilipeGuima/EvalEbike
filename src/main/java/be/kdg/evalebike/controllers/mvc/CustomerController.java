@@ -1,8 +1,10 @@
 package be.kdg.evalebike.controllers.mvc;
 
 import be.kdg.evalebike.domain.*;
+import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.CustomerService;
 import be.kdg.evalebike.services.EBikeService;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,9 +26,12 @@ public class CustomerController {
     }
 
     @GetMapping
-    public String getBikes(Model model) {
-        Customer customer = customerService.getCustomerById(4L).orElseThrow(() -> new RuntimeException("Customer not found"));
-        List<Ebike> bikes = ebikeService.getAllEBikeByCustomer(4L);
+    public String getBikes(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        Customer customer = customerService.getCustomerById(user.getUserId()).orElseThrow(() -> new RuntimeException("Customer not found"));
+        List<Ebike> bikes = ebikeService.getAllEBikeByCustomer(user.getUserId());
 
         // Store the last test reports in a map (Ebike ID → Last TestReport)
         Map<Long, TestReport> lastTestReports = new HashMap<>();
@@ -44,8 +49,11 @@ public class CustomerController {
     }
 
     @GetMapping("/profile")
-    public String getProfile(Model model) {
-        Customer customer = customerService.getCustomerById(4L).get();
+    public String getProfile(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        Customer customer = customerService.getCustomerById(user.getUserId()).get();
         model.addAttribute("customer", customer);
         model.addAttribute("pages", "profile");
 

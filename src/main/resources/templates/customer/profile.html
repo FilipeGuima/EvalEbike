@@ -28,14 +28,12 @@
                   <p><strong>Last Name:</strong></p>
                   <p><strong>E-mail:</strong></p>
                   <p><strong>Phone Number:</strong></p>
-                  <p><strong>Profile Created Date:</strong></p>
                 </div>
                 <div class="col-md-6">
-                  <p>Michael</p>
-                  <p>Lukyanov</p>
-                  <p>michael.luk77@gmail.com</p>
-                  <p>+353 01 001 2819</p>
-                  <p>20/01/2025</p>
+                  <p th:text="${customer.firstName}">Michael</p>
+                  <p th:text="${customer.lastName}">Lukyanov</p>
+                  <p th:text="${customer.email}">michael.luk77@gmail.com</p>
+                  <p th:text="${customer.phone}">+353 01 001 2819</p>
                 </div>
               </div>
             </div>
