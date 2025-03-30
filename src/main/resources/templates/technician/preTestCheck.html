@@ -7,32 +7,9 @@
   <script defer src="/js/technician/preTestCheck.js" type="module"></script>
 </head>
 <body>
-
-<nav class="navbar navbar-light bg-light p-3">
-  <div class="container-fluid">
-    <span class="navbar-brand mb-0 h1">eVALeBike Tech</span>
-    <span>Logged in User: <strong>Michael Lukyanov</strong></span>
-    <button class="btn btn-link text-dark">Log out</button>
-  </div>
-</nav>
+<header th:replace="~{fragments/header :: headerTechnician(pages)}"></header>
 
 <div class="container mt-5">
-  <h2 class="fw-bold">Start Test</h2>
-
-  <ul class="nav nav-tabs mt-3">
-    <li class="nav-item">
-      <a class="nav-link" href="#">Bikes</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" href="#">Customers</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link active" href="#">Test</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" href="#">Profile</a>
-    </li>
-  </ul>
 
   <div class="mt-4 p-4 content-wrapper">
     <form th:action="@{/test/pre-check}" method="post" th:object="${newTest}">

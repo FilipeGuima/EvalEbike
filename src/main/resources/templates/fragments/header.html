@@ -56,8 +56,8 @@
 
     <nav class="nav nav-tabs mt-3">
       <a class="nav-link" th:classappend="${pages == 'bikes' ? 'active' : ''}" th:href="@{/technician/bikes}">Bikes</a>
-      <a class="nav-link" th:classappend="${pages == 'customers' ? 'active' : ''}" th:href="@{/technician/customer}">Customers</a>
-      <a class="nav-link" th:classappend="${pages == 'test' ? 'active' : ''}" th:href="@{/technician/test}">Test</a>
+      <a class="nav-link" th:classappend="${pages == 'customers' ? 'active' : ''}" th:href="@{/technician/viewCustomer}">Customers</a>
+      <a class="nav-link" th:classappend="${pages == 'test' ? 'active' : ''}" th:href="@{/test/pre-check}">Test</a>
       <a class="nav-link" th:classappend="${pages == 'profile' ? 'active' : ''}" th:href="@{/technician/profile}">Profile</a>
       <a class="nav-link ms-auto" href="#"><i class="bi bi-search"></i> Search</a>
     </nav>
