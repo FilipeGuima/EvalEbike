@@ -17,9 +17,9 @@
             <tr>
                 <th>Bikes</th>
                 <th>Date Tested</th>
-                <th>Technician</th>
+               <!-- <th>Technician</th>-->
                 <th>Workshop</th>
-                <!--<th>Status</th>-->
+                <th>Score</th>
                 <th></th>
             </tr>
             </thead>
@@ -38,12 +38,13 @@
                 <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
                     th:text="${lastTestReports.get(bike.ebikeId).date}">85</td>
 
+               <!-- <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
+                    th:text="${lastTestReports.get(bike.ebikeId).technician().getFirstName()} + ' ' + ${lastTestReports.get(bike.ebikeId).technician.lastName}">Manolo</td>
+-->
                 <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
-                    th:text="${lastTestReports.get(bike.ebikeId).technician.firstName} + ' ' + ${lastTestReports.get(bike.ebikeId).technician.lastName}">Manolo</td>
-
+                    th:text="${lastTestReports.get(bike.ebikeId).workShop().name}">Bike Shop</td>
                 <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
-                    th:text="${lastTestReports.get(bike.ebikeId).workShop.name}">Bike Shop</td>
-
+                    th:text="${lastTestReports.get(bike.ebikeId).totalScore()}">95</td>
                 <!-- Show a default value if no test report exists
                 <td th:unless="${lastTestReports.containsKey(bike.ebikeId)}">No Report</td>
 -->

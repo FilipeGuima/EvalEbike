@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Bike Dashboard</title>
+  <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+  <link rel="stylesheet" href="../../static/css/technician/dashStyle.css">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+
+<div class="container mt-4">
+  <h2>Your Profile</h2>
+  <!-- Table -->
+  <!-- Centering Container -->
+  <div class="d-flex justify-content-center">
+    <div class="col-md-8"> <!-- Constrain width to col-md-8 -->
+      <!-- First Row -->
+      <div class="row mt-4">
+        <div class="col">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title"><strong>Personal Details</strong></h4>
+              <div class="row">
+                <div class="col-md-6">
+                  <p><strong>First Name:</strong></p>
+                  <p><strong>Last Name:</strong></p>
+                  <p><strong>E-mail:</strong></p>
+                  <p><strong>Training Date:</strong></p>
+                  <p><strong>Workshop:</strong></p>
+                </div>
+                <div class="col-md-6">
+                  <p th:text="${technician.getFirstName()}">Michael</p>
+                  <p th:text="${technician.getLastName()}">Lukyanov</p>
+                  <p th:text="${technician.getEmail()}">michael.luk77@gmail.com</p>
+                  <p th:text="${technician.getTrainingDate()}">03-05-19</p>
+                  <p th:text="${technician.getWorkshop().name}">Place</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Row -->
+      <div class="row mt-4">
+        <div class="col">
+          <div class="d-flex justify-content-center">
+            <h5 class="">Change password?
+              <a class="">Click to reset</a></h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

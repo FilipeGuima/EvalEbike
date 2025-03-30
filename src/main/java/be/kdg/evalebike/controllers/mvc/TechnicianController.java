@@ -4,10 +4,12 @@ import be.kdg.evalebike.domain.Customer;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.EbikeModel;
 import be.kdg.evalebike.domain.Technician;
+import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.CustomerService;
 import be.kdg.evalebike.services.EBikeService;
 import be.kdg.evalebike.services.EBikeModelService;
 import be.kdg.evalebike.services.TechnicianService;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -144,5 +146,19 @@ public class TechnicianController {
         model.addAttribute("bikes", paginatedBikes);
         model.addAttribute("pages", "bikes");
         return "technician/bikes";
+    }
+
+
+    @GetMapping("/profile")
+    public String getProfile(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        Technician technician = technicianService.getTechnicianById(user.getUserId()).orElseThrow(() -> new RuntimeException("Technician not found"));
+        model.addAttribute("technician", technician);
+        model.addAttribute("pages", "profile");
+
+        return "/technician/profile";
     }
 }

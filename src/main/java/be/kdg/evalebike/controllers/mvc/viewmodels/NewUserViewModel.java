@@ -1,4 +1,4 @@
-package be.kdg.evalebike.controllers.mvc.viewModels;
+package be.kdg.evalebike.controllers.mvc.viewmodels;
 
 import be.kdg.evalebike.domain.Role;
 import jakarta.persistence.EnumType;

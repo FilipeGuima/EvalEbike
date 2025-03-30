@@ -1,4 +1,4 @@
-package be.kdg.evalebike.controllers.mvc.viewModels;
+package be.kdg.evalebike.controllers.mvc.viewmodels;
 
 
 public record AdminViewModel(

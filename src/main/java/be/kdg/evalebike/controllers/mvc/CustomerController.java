@@ -1,14 +1,12 @@
 package be.kdg.evalebike.controllers.mvc;
 
-import be.kdg.evalebike.controllers.mvc.viewModels.AdminViewModel;
-import be.kdg.evalebike.controllers.mvc.viewModels.CustomerViewModel;
-import be.kdg.evalebike.controllers.mvc.viewModels.EBikeViewModel;
-import be.kdg.evalebike.controllers.mvc.viewModels.TestReportViewModel;
+import be.kdg.evalebike.controllers.mvc.viewmodels.CustomerViewModel;
+import be.kdg.evalebike.controllers.mvc.viewmodels.EBikeViewModel;
+import be.kdg.evalebike.controllers.mvc.viewmodels.TestVersionViewModel;
 import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.CustomerService;
 import be.kdg.evalebike.services.EBikeService;
-import com.fasterxml.jackson.databind.ser.std.ToEmptyObjectSerializer;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -39,13 +37,13 @@ public class CustomerController {
                 .map(cus -> new CustomerViewModel(cus.getUserId(), cus.getFirstName(), cus.getLastName()))
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
         List<EBikeViewModel> bikes = ebikeService.getAllEBikeByCustomer(user.getUserId()).stream()
-                .map(ebike -> new EBikeViewModel(ebike.getEbikeId(),ebike.getChassisNumber(), ebike.getTestReports())).toList();
+                .map(ebike -> new EBikeViewModel(ebike.getEbikeId(),ebike.getChassisNumber(), ebike.getTests())).toList();
 
         // Store the last test reports in a map (Ebike ID → Last TestReport)
-        Map<Long, TestReportViewModel> lastTestReports = new HashMap<>();
+        Map<Long, TestVersionViewModel> lastTestReports = new HashMap<>();
         for (EBikeViewModel bike : bikes) {
             ebikeService.getLastTestReportFromEbike(bike.ebikeId())
-                    .ifPresent(testReport -> lastTestReports.put(bike.ebikeId(), new TestReportViewModel(testReport.getReportId(), testReport.getTechnician(), testReport.getTotalScore(), testReport.getDate(), testReport.getWorkShop())));
+                    .ifPresent(test -> lastTestReports.put(bike.ebikeId(), new TestVersionViewModel(test.getTestID(), test.getTechnician(), test.getTestReport().getTotalScore(), test.getDate(), test.getTestBench().getWorkshop())));
         }
 
         model.addAttribute("customer", customer.firstName() + " " + customer.lastName());

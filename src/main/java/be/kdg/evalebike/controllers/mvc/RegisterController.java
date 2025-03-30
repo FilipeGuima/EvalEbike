@@ -1,8 +1,7 @@
 package be.kdg.evalebike.controllers.mvc;
 
 
-import be.kdg.evalebike.controllers.mvc.viewModels.NewUserViewModel;
-import be.kdg.evalebike.domain.User;
+import be.kdg.evalebike.controllers.mvc.viewmodels.NewUserViewModel;
 import be.kdg.evalebike.services.UserService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

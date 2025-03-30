@@ -1,9 +1,7 @@
 package be.kdg.evalebike.controllers.mvc;
 
-import be.kdg.evalebike.controllers.mvc.viewModels.AdminViewModel;
-import be.kdg.evalebike.domain.Admin;
+import be.kdg.evalebike.controllers.mvc.viewmodels.AdminViewModel;
 import be.kdg.evalebike.domain.BenchStatus;
-import be.kdg.evalebike.domain.User;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
 import org.slf4j.Logger;

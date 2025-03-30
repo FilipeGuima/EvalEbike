@@ -52,10 +52,6 @@
 
 
   <div class="container mt-4">
-    <div class="d-flex align-items-center justify-content-between">
-      <a href="#" th:href="@{/technician/addBikes}" class="btn btn-primary">Add Bike</a>
-    </div>
-
     <nav class="nav nav-tabs mt-3">
       <a class="nav-link" th:classappend="${pages == 'bikes' ? 'active' : ''}" th:href="@{/technician/bikes}">Bikes</a>
       <a class="nav-link" th:classappend="${pages == 'customers' ? 'active' : ''}" th:href="@{/technician/viewCustomer}">Customers</a>

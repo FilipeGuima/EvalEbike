@@ -1,8 +1,7 @@
 package be.kdg.evalebike.controllers.mvc;
 
 import be.kdg.evalebike.controllers.api.dtos.PreTestDto;
-import be.kdg.evalebike.controllers.api.dtos.StartTestDto;
-import be.kdg.evalebike.controllers.mvc.viewModels.TestViewModel;
+import be.kdg.evalebike.controllers.mvc.viewmodels.TestViewModel;
 import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.services.EBikeService;
 import be.kdg.evalebike.services.TechnicianService;
