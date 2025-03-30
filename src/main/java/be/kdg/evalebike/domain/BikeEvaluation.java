@@ -7,56 +7,52 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "BikeEvaluation")
 public class BikeEvaluation {
-    @EmbeddedId
-    private BikeEvaluationId id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long bikeEvaluationid;
 
-    @OneToOne
+    @ManyToOne
+    @JoinColumn(name = "test_report_id", nullable = false)
     private TestReport testReport;
 
     private Double batteryVoltage;
     private Double batteryCurrent;
     private Double batteryCapacity;
-    private Double batteryTemp;
+    private Double batteryTemperatureCelsius;
     private Integer chargeStatus;
     private Integer assistanceLevel;
-    private Integer torqueCrank;
-    private Double wheelSpeed;
-    private Double cadence;
-    private Integer engine;
-    private Double enginePower;
-    private Double wheelPower;
+    private Double torqueCrankNm;
+    private Double bikeWheelSpeedKmh;
+    private Double cadenceRpm;
+    private Double engineRpm;
+    private Double enginePowerWatt;
+    private Double wheelPowerWatt;
     private Double rollTorque;
-    private Double loadCell;
-    private Double roll;
+    private Double loadCellN;
+    private Double rolHz;
     private Double horizontalInclination;
     private Double verticalInclination;
     private Integer loadPower;
     private Boolean statusPlug;
 
-    public BikeEvaluation(BikeEvaluationId id, TestReport testReport, Double batteryVoltage,
-                          Double batteryCurrent, Double batteryCapacity, Double batteryTemp,
-                          Integer chargeStatus, Integer assistanceLevel, Integer torqueCrank,
-                          Double wheelSpeed, Double cadence, Integer engine,
-                          Double enginePower, Double wheelPower, Double rollTorque,
-                          Double loadCell, Double roll, Double horizontalInclination,
-                          Double verticalInclination, Integer loadPower, Boolean statusPlug) {
-        this.id = id;
+
+    public BikeEvaluation(TestReport testReport, Double batteryVoltage, Double batteryCurrent, Double batteryCapacity, Double batteryTemperatureCelsius, Integer chargeStatus, Integer assistanceLevel, Double torqueCrankNm, Double bikeWheelSpeedKmh, Double cadenceRpm, Double engineRpm, Double enginePowerWatt, Double wheelPowerWatt, Double rollTorque, Double loadCellN, Double rolHz, Double horizontalInclination, Double verticalInclination, Integer loadPower, Boolean statusPlug) {
         this.testReport = testReport;
         this.batteryVoltage = batteryVoltage;
         this.batteryCurrent = batteryCurrent;
         this.batteryCapacity = batteryCapacity;
-        this.batteryTemp = batteryTemp;
+        this.batteryTemperatureCelsius = batteryTemperatureCelsius;
         this.chargeStatus = chargeStatus;
         this.assistanceLevel = assistanceLevel;
-        this.torqueCrank = torqueCrank;
-        this.wheelSpeed = wheelSpeed;
-        this.cadence = cadence;
-        this.engine = engine;
-        this.enginePower = enginePower;
-        this.wheelPower = wheelPower;
+        this.torqueCrankNm = torqueCrankNm;
+        this.bikeWheelSpeedKmh = bikeWheelSpeedKmh;
+        this.cadenceRpm = cadenceRpm;
+        this.engineRpm = engineRpm;
+        this.enginePowerWatt = enginePowerWatt;
+        this.wheelPowerWatt = wheelPowerWatt;
         this.rollTorque = rollTorque;
-        this.loadCell = loadCell;
-        this.roll = roll;
+        this.loadCellN = loadCellN;
+        this.rolHz = rolHz;
         this.horizontalInclination = horizontalInclination;
         this.verticalInclination = verticalInclination;
         this.loadPower = loadPower;
@@ -66,12 +62,15 @@ public class BikeEvaluation {
     public BikeEvaluation() {
     }
 
-    public BikeEvaluationId getId() {
-        return id;
+
+
+
+    public TestReport getTestReport() {
+        return testReport;
     }
 
-    public void setId(BikeEvaluationId id) {
-        this.id = id;
+    public void setTestReport(TestReport testReport) {
+        this.testReport = testReport;
     }
 
     public Double getBatteryVoltage() {
@@ -98,12 +97,12 @@ public class BikeEvaluation {
         this.batteryCapacity = batteryCapacity;
     }
 
-    public Double getBatteryTemp() {
-        return batteryTemp;
+    public Double getBatteryTemperatureCelsius() {
+        return batteryTemperatureCelsius;
     }
 
-    public void setBatteryTemp(Double batteryTemp) {
-        this.batteryTemp = batteryTemp;
+    public void setBatteryTemperatureCelsius(Double batteryTemperatureCelsius) {
+        this.batteryTemperatureCelsius = batteryTemperatureCelsius;
     }
 
     public Integer getChargeStatus() {
@@ -122,52 +121,52 @@ public class BikeEvaluation {
         this.assistanceLevel = assistanceLevel;
     }
 
-    public Integer getTorqueCrank() {
-        return torqueCrank;
+    public Double getTorqueCrankNm() {
+        return torqueCrankNm;
     }
 
-    public void setTorqueCrank(Integer torqueCrank) {
-        this.torqueCrank = torqueCrank;
+    public void setTorqueCrankNm(Double torqueCrankNm) {
+        this.torqueCrankNm = torqueCrankNm;
     }
 
-    public Double getWheelSpeed() {
-        return wheelSpeed;
+    public Double getBikeWheelSpeedKmh() {
+        return bikeWheelSpeedKmh;
     }
 
-    public void setWheelSpeed(Double wheelSpeed) {
-        this.wheelSpeed = wheelSpeed;
+    public void setBikeWheelSpeedKmh(Double bikeWheelSpeedKmh) {
+        this.bikeWheelSpeedKmh = bikeWheelSpeedKmh;
     }
 
-    public Double getCadence() {
-        return cadence;
+    public Double getCadenceRpm() {
+        return cadenceRpm;
     }
 
-    public void setCadence(Double cadence) {
-        this.cadence = cadence;
+    public void setCadenceRpm(Double cadenceRpm) {
+        this.cadenceRpm = cadenceRpm;
     }
 
-    public Integer getEngine() {
-        return engine;
+    public Double getEngineRpm() {
+        return engineRpm;
     }
 
-    public void setEngine(Integer engine) {
-        this.engine = engine;
+    public void setEngineRpm(Double engineRpm) {
+        this.engineRpm = engineRpm;
     }
 
-    public Double getEnginePower() {
-        return enginePower;
+    public Double getEnginePowerWatt() {
+        return enginePowerWatt;
     }
 
-    public void setEnginePower(Double enginePower) {
-        this.enginePower = enginePower;
+    public void setEnginePowerWatt(Double enginePowerWatt) {
+        this.enginePowerWatt = enginePowerWatt;
     }
 
-    public Double getWheelPower() {
-        return wheelPower;
+    public Double getWheelPowerWatt() {
+        return wheelPowerWatt;
     }
 
-    public void setWheelPower(Double wheelPower) {
-        this.wheelPower = wheelPower;
+    public void setWheelPowerWatt(Double wheelPowerWatt) {
+        this.wheelPowerWatt = wheelPowerWatt;
     }
 
     public Double getRollTorque() {
@@ -178,20 +177,20 @@ public class BikeEvaluation {
         this.rollTorque = rollTorque;
     }
 
-    public Double getLoadCell() {
-        return loadCell;
+    public Double getLoadCellN() {
+        return loadCellN;
     }
 
-    public void setLoadCell(Double loadCell) {
-        this.loadCell = loadCell;
+    public void setLoadCellN(Double loadCellN) {
+        this.loadCellN = loadCellN;
     }
 
-    public Double getRoll() {
-        return roll;
+    public Double getRolHz() {
+        return rolHz;
     }
 
-    public void setRoll(Double roll) {
-        this.roll = roll;
+    public void setRolHz(Double rolHz) {
+        this.rolHz = rolHz;
     }
 
     public Double getHorizontalInclination() {

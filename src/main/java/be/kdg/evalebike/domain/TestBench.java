@@ -21,7 +21,7 @@ public class TestBench {
     private LocalDate creationDate;
 
     @OneToMany(mappedBy = "testBench")
-    private List<TestReport> testReports;
+    private List<Test> testReports;
 
     public TestBench(long serialNumber, WorkShop workShop, BenchStatus benchStatus, LocalDate creationDate) {
         this.serialNumber = serialNumber;
@@ -57,11 +57,11 @@ public class TestBench {
         this.benchStatus = benchStatus;
     }
 
-    public List<TestReport> getTestReports() {
+    public List<Test> getTests() {
         return testReports;
     }
 
-    public void setTestReports(List<TestReport> testReports) {
+    public void setTests(List<Test> testReports) {
         this.testReports = testReports;
     }
 

@@ -6,6 +6,7 @@ import be.kdg.evalebike.domain.Admin;
 import be.kdg.evalebike.domain.WorkShop;
 import be.kdg.evalebike.domain.WorkShopOwner;
 import be.kdg.evalebike.services.AdminService;
+import ch.qos.logback.core.model.Model;
 import be.kdg.evalebike.services.WorkshopOwnerService;
 import be.kdg.evalebike.services.WorkshopService;
 import jakarta.validation.Valid;

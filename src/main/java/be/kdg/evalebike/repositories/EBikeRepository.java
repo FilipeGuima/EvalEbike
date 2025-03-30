@@ -13,6 +13,7 @@ import java.util.Optional;
 @Repository
 public interface EBikeRepository extends JpaRepository<Ebike, Long> {
 
+
     List<Ebike> findByCustomer_UserId(Long userId);
 
     @Query("""
@@ -20,5 +21,12 @@ SELECT ebike FROM Ebike ebike
 LEFT JOIN FETCH ebike.ebikeModel        
 """)
     List<Ebike> findAllByEbikeModel();
+
+    @Query("""
+    SELECT ebike FROM Ebike ebike
+    LEFT JOIN FETCH ebike.ebikeModel
+    WHERE ebike.ebikeId = :ebikeId
+""")
+    Ebike findbyIdWithEBikeModel(Long ebikeId);
 
 }

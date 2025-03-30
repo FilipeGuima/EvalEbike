@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Testing</title>
+  <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/technician/testingStyle.css" rel="stylesheet">
+  <script defer src="/js/technician/testing.js"></script>
+</head>
+<body>
+
+<div class="container text-center mt-5">
+  <h2 class="fw-bold">Select a Test</h2>
+  <p>Choose a test and press start when ready.</p>
+
+  <table class="table table-bordered table-hover w-50 mx-auto" id="testTable">
+    <thead class="table-light">
+    <tr>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td data-test="STRESS">STRESS Test</td>
+    </tr>
+    <tr>
+      <td data-test="MANUAL">MANUAL Test</td>
+    </tr>
+    <tr>
+      <td data-test="FAST">FAST Test</td>
+    </tr>
+    <tr>
+      <td data-test="EFFICIENCY">EFFICIENCY Test</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div id="testIdHolder" th:attr="data-testid=${preTestDto.testId}"></div>
+
+  <button id="startTestButton" class="btn btn-primary mt-3" disabled>Start Test</button>
+</div>
+
+</body>
+</html>
