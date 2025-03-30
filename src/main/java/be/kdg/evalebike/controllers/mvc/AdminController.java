@@ -1,5 +1,6 @@
 package be.kdg.evalebike.controllers.mvc;
 
+import be.kdg.evalebike.controllers.mvc.viewModels.AdminViewModel;
 import be.kdg.evalebike.domain.Admin;
 import be.kdg.evalebike.domain.BenchStatus;
 import be.kdg.evalebike.domain.User;
@@ -38,8 +39,9 @@ public class AdminController {
         if (user == null) {
             return "redirect:/login";
         }
-        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
-        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
+        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
+                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "dashboard");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
@@ -52,8 +54,9 @@ public class AdminController {
         if (user == null) {
             return "redirect:/login";
         }
-        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
-        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
+        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
+                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "workshop");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
@@ -68,8 +71,9 @@ public class AdminController {
         if (user == null) {
             return "redirect:/login";
         }
-        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
-        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
+        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
+                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "users");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
@@ -84,8 +88,9 @@ public class AdminController {
         if (user == null) {
             return "redirect:/login";
         }
-        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
-        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
+        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
+                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "bikes");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
@@ -100,8 +105,9 @@ public class AdminController {
         if (user == null) {
             return "redirect:/login";
         }
-        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
-        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
+        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
+                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "benches");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
@@ -116,8 +122,9 @@ public class AdminController {
         if (user == null) {
             return "redirect:/login";
         }
-        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
-        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
+        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
+                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "active-benches");
         model.addAttribute("benches", testBenchService.getBenchesActive(BenchStatus.ACTIVE));
 
@@ -126,14 +133,16 @@ public class AdminController {
 
         return "/admin/activeBenches";
     }
+
     @GetMapping("/acceptuser")
     public String acceptUser(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
             return "redirect:/login";
         }        log.info("user id: " +user.getUserId());
 
-        Admin admin = adminService.getAdminById(user.getUserId()).orElse(null);
-        model.addAttribute("admin", admin.getFirstName() + " " + admin.getLastName());
+        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
+                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "users");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());

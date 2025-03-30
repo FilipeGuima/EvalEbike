@@ -1,6 +1,8 @@
 package be.kdg.evalebike.controllers.mvc.viewModels;
 
 public record CustomerViewModel(
-        long id
+        long id,
+        String firstName,
+        String lastName
 ) {
 }

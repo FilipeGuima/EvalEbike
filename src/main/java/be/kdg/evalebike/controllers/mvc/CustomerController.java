@@ -1,9 +1,14 @@
 package be.kdg.evalebike.controllers.mvc;
 
+import be.kdg.evalebike.controllers.mvc.viewModels.AdminViewModel;
+import be.kdg.evalebike.controllers.mvc.viewModels.CustomerViewModel;
+import be.kdg.evalebike.controllers.mvc.viewModels.EBikeViewModel;
+import be.kdg.evalebike.controllers.mvc.viewModels.TestReportViewModel;
 import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.CustomerService;
 import be.kdg.evalebike.services.EBikeService;
+import com.fasterxml.jackson.databind.ser.std.ToEmptyObjectSerializer;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -30,17 +35,20 @@ public class CustomerController {
         if (user == null) {
             return "redirect:/login";
         }
-        Customer customer = customerService.getCustomerById(user.getUserId()).orElseThrow(() -> new RuntimeException("Customer not found"));
-        List<Ebike> bikes = ebikeService.getAllEBikeByCustomer(user.getUserId());
+        CustomerViewModel customer = customerService.getCustomerById(user.getUserId())
+                .map(cus -> new CustomerViewModel(cus.getUserId(), cus.getFirstName(), cus.getLastName()))
+                .orElseThrow(() -> new RuntimeException("Customer not found"));
+        List<EBikeViewModel> bikes = ebikeService.getAllEBikeByCustomer(user.getUserId()).stream()
+                .map(ebike -> new EBikeViewModel(ebike.getEbikeId(),ebike.getChassisNumber(), ebike.getTestReports())).toList();
 
         // Store the last test reports in a map (Ebike ID → Last TestReport)
-        Map<Long, TestReport> lastTestReports = new HashMap<>();
-        for (Ebike bike : bikes) {
-            ebikeService.getLastTestReportFromEbike(bike.getEbikeId())
-                    .ifPresent(testReport -> lastTestReports.put(bike.getEbikeId(), testReport));
+        Map<Long, TestReportViewModel> lastTestReports = new HashMap<>();
+        for (EBikeViewModel bike : bikes) {
+            ebikeService.getLastTestReportFromEbike(bike.ebikeId())
+                    .ifPresent(testReport -> lastTestReports.put(bike.ebikeId(), new TestReportViewModel(testReport.getReportId(), testReport.getTechnician(), testReport.getTotalScore(), testReport.getDate(), testReport.getWorkShop())));
         }
 
-        model.addAttribute("customer", customer);
+        model.addAttribute("customer", customer.firstName() + " " + customer.lastName());
         model.addAttribute("pages", "bikes");
         model.addAttribute("bikes", bikes);
         model.addAttribute("lastTestReports", lastTestReports);
@@ -53,7 +61,9 @@ public class CustomerController {
         if (user == null) {
             return "redirect:/login";
         }
-        Customer customer = customerService.getCustomerById(user.getUserId()).get();
+
+        Customer customer = customerService.getCustomerById(user.getUserId()).orElseThrow(() -> new RuntimeException("Customer not found"));
+        model.addAttribute("customerName", customer.getFirstName() + " " + customer.getLastName());
         model.addAttribute("customer", customer);
         model.addAttribute("pages", "profile");
 

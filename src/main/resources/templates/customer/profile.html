@@ -5,10 +5,9 @@
 <head>
   <title>Bikes</title>
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
-  <script src="/js/admin/workshop.js" type="module"></script>
 </head>
 <body>
-<header th:replace="~{fragments/header :: headerCustomer(${pages}, ${customer})}"></header>
+<header th:replace="~{fragments/header :: headerCustomer(${pages}, ${customerName})}"></header>
 
 <div class="container mt-4">
   <h2>Your Profile</h2>
