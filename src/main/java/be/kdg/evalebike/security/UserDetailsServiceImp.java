@@ -27,7 +27,7 @@ public class UserDetailsServiceImp implements UserDetailsService {
                         case Admin a -> role = Role.ADMIN;
                         default -> throw new IllegalStateException("Unexpected value: " + user);
                     }
-                    return new UserDetailsImpl(user.getEmail(), user.getPassword(), /*, user.getUserId()*/role);
+                    return new UserDetailsImpl(user.getEmail(), user.getPassword(),role, user.getUserId());
                 })
                 .orElseThrow(() -> new UsernameNotFoundException(username));
     }

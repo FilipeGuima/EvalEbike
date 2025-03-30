@@ -9,7 +9,7 @@ const selectedOwner = document.getElementById("owner").value;
 async function addWorkshop(event){
     event.preventDefault();
 
-    const response = await fetch(`/api/admins/addWorkshop`, {
+    const response = await fetch(`/api/workshops`, {
         method : "POST",
         headers: {
             "Accept": "application/json",

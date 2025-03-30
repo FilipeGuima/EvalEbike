@@ -13,11 +13,9 @@ import java.util.Optional;
 @Service
 public class CustomerService {
     private final CustomerRepository customerRepository;
-    private final EBikeRepository ebikeRepository;
 
-    public CustomerService(CustomerRepository customerRepository, EBikeRepository ebikeRepository) {
+    public CustomerService(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;
-        this.ebikeRepository = ebikeRepository;
     }
 
     public Customer createCustomer(Customer customer) {
@@ -50,7 +48,4 @@ public class CustomerService {
         customerRepository.deleteById(id);
     }
 
-    public List<Ebike> getBikesFromACustomer(Long userId) {
-        return ebikeRepository.findByCustomer_UserId(userId);
-    }
 }

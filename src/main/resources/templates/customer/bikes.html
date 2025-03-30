@@ -5,7 +5,6 @@
 <head>
     <title>Bikes</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
-    <script src="/js/admin/workshop.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerCustomer(${pages}, ${customer})}"></header>
@@ -20,7 +19,6 @@
                 <th>Date Tested</th>
                 <th>Technician</th>
                 <th>Workshop</th>
-                <th>Status</th>
                 <!--<th>Status</th>-->
                 <th></th>
             </tr>
@@ -36,9 +34,19 @@
                         </div>
                     </div>
                 </td>
-                <td th:text="${bike.productionDate} + 'W'">120W</td>
-                <td th:text="${bike.ebikeId} + '%'">85%</td>
-                <td th:text="${bike.ebikeId} + 'kmpl'">75rpm</td>
+                <!-- Get the last test report safely -->
+                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
+                    th:text="${lastTestReports.get(bike.ebikeId).date}">85</td>
+
+                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
+                    th:text="${lastTestReports.get(bike.ebikeId).technician.firstName} + ' ' + ${lastTestReports.get(bike.ebikeId).technician.lastName}">Manolo</td>
+
+                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
+                    th:text="${lastTestReports.get(bike.ebikeId).workShop.name}">Bike Shop</td>
+
+                <!-- Show a default value if no test report exists
+                <td th:unless="${lastTestReports.containsKey(bike.ebikeId)}">No Report</td>
+-->
                 <!--<td>
                             <span class="badge rounded-pill"
                                   th:classappend="${bike.status == 'Ready' ? 'bg-warning text-dark' :
