@@ -47,4 +47,6 @@ public class EBikeService {
         return ebikeRepository.save(eBike);
     }
 
+    public Ebike getEbikebyIdWithEBikeModel(Long ebikeId) {return ebikeRepository.findbyIdWithEBikeModel(ebikeId);}
+
 }

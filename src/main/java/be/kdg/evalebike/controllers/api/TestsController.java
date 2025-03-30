@@ -1,0 +1,78 @@
+package be.kdg.evalebike.controllers.api;
+
+import be.kdg.evalebike.controllers.api.dtos.PreTestDto;
+import be.kdg.evalebike.domain.Test;
+import be.kdg.evalebike.domain.TestReport;
+import be.kdg.evalebike.services.TestReportService;
+import be.kdg.evalebike.services.TestService;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
+
+import static org.springframework.http.HttpStatus.CREATED;
+
+@RestController
+@RequestMapping("api/test")
+public class TestsController {
+    private final TestService testService;
+    private final TestReportService testReportService;
+
+    public TestsController(TestService testService, TestReportService testReportService) {
+        this.testService = testService;
+        this.testReportService = testReportService;
+    }
+
+    @PostMapping
+    public ResponseEntity<?> startTest(@RequestBody PreTestDto preTestDto) {
+        var test = testService.getTest(preTestDto.testId());
+        try {
+            ResponseEntity<String> response = testService.startTest(preTestDto.testId(), preTestDto.type());
+
+            TestReport testReport = new TestReport();
+            testReport.setPreTest(test.isPreTest());
+            testReport.setDate(LocalDate.now());
+            testReport.setType(preTestDto.type());
+
+            String responseBody = response.getBody();
+            ObjectMapper objectMapper = new ObjectMapper();
+            JsonNode jsonNode = objectMapper.readTree(responseBody);
+            String newTestId = jsonNode.get("id").asText();
+
+            testReport.setGeneratedId(newTestId);
+            testReport.setTest(test);
+            testReportService.addTestReport(testReport);
+
+            test.setTestReport(testReport);
+            testService.addTest(test);
+
+            return response;
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body("Error starting test: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("{id}/status")
+    public ResponseEntity<String> getTestStatus(@PathVariable Long id) {
+        try {
+            var test = testService.getTest(id);
+            TestReport testReport = test.getTestReport();
+
+            String testState = testService.testStatus(testReport.getGeneratedId());
+            return ResponseEntity.ok(testState);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body("Error retrieving test status: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("{id}/report")
+    public ResponseEntity<String> getTestReport(@PathVariable Long id) {
+        var test = testService.getTest(id);
+        TestReport testReport = test.getTestReport();
+        return testReportService.getTestReport(testReport.getReportId());
+    }
+
+}
+

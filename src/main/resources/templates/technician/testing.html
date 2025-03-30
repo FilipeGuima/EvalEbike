@@ -19,20 +19,22 @@
     </tr>
     </thead>
     <tbody>
-    <tr data-test="STRESS">
-      <td>STRESS Test</td>
+    <tr>
+      <td data-test="STRESS">STRESS Test</td>
     </tr>
-    <tr data-test="MANUAL">
-      <td>MANUAL Test</td>
+    <tr>
+      <td data-test="MANUAL">MANUAL Test</td>
     </tr>
-    <tr data-test="FAST">
-      <td>FAST Test</td>
+    <tr>
+      <td data-test="FAST">FAST Test</td>
     </tr>
-    <tr data-test="EFFICIENCY">
-      <td>EFFICIENCY Test</td>
+    <tr>
+      <td data-test="EFFICIENCY">EFFICIENCY Test</td>
     </tr>
     </tbody>
   </table>
+
+  <div id="testIdHolder" th:attr="data-testid=${preTestDto.testId}"></div>
 
   <button id="startTestButton" class="btn btn-primary mt-3" disabled>Start Test</button>
 </div>

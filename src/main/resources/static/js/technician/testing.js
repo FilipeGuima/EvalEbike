@@ -3,24 +3,121 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const table = document.getElementById("testTable");
     const button = document.getElementById("startTestButton");
-    let selectedRow = null;
+    let selectedCell = null;
+    let selectedTestType = null;
 
-    table.querySelectorAll("tbody td").forEach((row) => {
-        row.addEventListener("click", function () {
-            console.log("Row clicked:", this.dataset.test); // Debugging check
+    // Handle cell selection
+    table.querySelectorAll("tbody td").forEach((cell) => {
+        cell.addEventListener("click", function () {
+            console.log("Cell clicked:", this.dataset.test); // Debugging check
 
-            // Remove 'selected' class from previous row
-            if (selectedRow) {
-                selectedRow.classList.remove("selected");
-                selectedRow.removeAttribute("style"); // Remove any Bootstrap applied styles
+            // Remove 'selected' class from the previously selected cell
+            if (selectedCell) {
+                selectedCell.classList.remove("selected");
             }
 
-            // Add 'selected' class to clicked row
+            // Add 'selected' class to the clicked cell
             this.classList.add("selected");
-            selectedRow = this;
+            selectedCell = this;
+            selectedTestType = this.dataset.test; // Get test type
 
-            // Enable button
+            // Enable the start button
             button.removeAttribute("disabled");
         });
     });
+
+    // Handle start test button click
+    button.addEventListener("click", async function () {
+        if (!selectedTestType) {
+            alert("Please select a test before starting.");
+            return;
+        }
+
+        const testId = document.getElementById("testIdHolder").dataset.testid;
+        console.log("Starting test:", selectedTestType, "Test ID:", testId);
+
+        // Replace button text with a loading spinner
+        button.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Running...`;
+        button.disabled = true;
+
+        try {
+            // Send POST request to start the test
+            const response = await fetch("/api/test", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({ testId: testId, type: selectedTestType })
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to start test");
+            }
+
+            const responseData = await response.json();
+            const testIdResponse = responseData.id;
+            console.log("Test started with ID:", testIdResponse);
+
+            // Poll for test status
+            await pollTestStatus(testId);
+
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Error starting test: " + error.message);
+            button.innerHTML = "Start Test";
+            button.disabled = false;
+        }
+    });
+
+    async function pollTestStatus(testId) {
+        console.log("Polling test status...");
+
+        const interval = setInterval(async () => {
+            try {
+                const response = await fetch(`/api/test/${testId}/status`, {
+                    headers: { "Accept": "application/json" }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch test status");
+                }
+
+                const status = await response.text();
+                console.log("Test status:", status);
+
+                if (status === "COMPLETED") {
+                    clearInterval(interval);
+                    console.log("Test completed. Fetching report...");
+
+                    // Get test report
+                    await fetchTestReport(testId);
+
+                    // Restore button
+                    button.innerHTML = "Start Test";
+                    button.disabled = false;
+                }
+            } catch (error) {
+                console.error("Error fetching test status:", error);
+            }
+        }, 5000);
+    }
+
+    async function fetchTestReport(testId) {
+        try {
+            const response = await fetch(`/api/test/${testId}/report`, {
+                headers: { "Accept": "application/json" }
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to fetch test report");
+            }
+
+            const reportData = await response.text();
+            console.log("Test report:", reportData);
+            alert("Test completed! Report downloaded.");
+        } catch (error) {
+            console.error("Error fetching test report:", error);
+        }
+    }
 });

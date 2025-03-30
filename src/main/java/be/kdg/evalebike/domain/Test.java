@@ -9,7 +9,7 @@ public class Test {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long testID;
+    private Long testId;
 
     @ManyToOne
     @JoinColumn(name = "ebike_id", nullable = false)
@@ -37,6 +37,7 @@ public class Test {
     @Column(nullable = false)
     private TestStatus status;
 
+
     // Constructors
     public Test() {}
 
@@ -50,11 +51,11 @@ public class Test {
 
     // Getters and Setters
     public Long getTestID() {
-        return testID;
+        return testId;
     }
 
     public void setTestID(Long testID) {
-        this.testID = testID;
+        this.testId = testID;
     }
 
     public Ebike geteBike() {
@@ -103,5 +104,13 @@ public class Test {
 
     public void setStatus(TestStatus status) {
         this.status = status;
+    }
+
+    public TestReport getTestReport() {
+        return testReport;
+    }
+
+    public void setTestReport(TestReport testReport) {
+        this.testReport = testReport;
     }
 }

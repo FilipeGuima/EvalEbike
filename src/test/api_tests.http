@@ -19,3 +19,24 @@ X-Api-Key: 91346abd-bec8-4e08-ab15-99ddb05906d4
 GET https://testbench.raoul.dev/api/test/4391426f-5af8-48e8-8943-8bebf7a75468
 Accept: application/json
 X-Api-Key: 91346abd-bec8-4e08-ab15-99ddb05906d4
+
+### MY API CALLING RAOUL'S API
+
+POST http://localhost:8080/api/test
+Accept: application/json
+Content-Type: application/json
+
+{
+  "testId": 1,
+  "type": "STRESS"
+}
+
+### Retrieving test status
+
+GET http://localhost:8080/api/test/1/status
+Accept: application/json
+
+### Retrieving CSV
+
+GET http://localhost:8080/api/test/1/report
+Accept: application/octet-stream

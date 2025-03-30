@@ -22,4 +22,11 @@ LEFT JOIN FETCH ebike.ebikeModel
 """)
     List<Ebike> findAllByEbikeModel();
 
+    @Query("""
+    SELECT ebike FROM Ebike ebike
+    LEFT JOIN FETCH ebike.ebikeModel
+    WHERE ebike.ebikeId = :ebikeId
+""")
+    Ebike findbyIdWithEBikeModel(Long ebikeId);
+
 }

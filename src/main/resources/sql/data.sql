@@ -40,22 +40,22 @@ VALUES ('CH123456', '2022-05-01', 4, 1);
 INSERT INTO public.test_bench (bench_status, creation_date, workshop_id)
 VALUES (1, '2023-10-01', 1);
 
--- Insert into bike_evaluation
-INSERT INTO public.bike_evaluation (assistance_level, battery_capacity, battery_current, battery_temp, battery_voltage, cadence, charge_status, engine, engine_power, horizontal_inclination, load_cell, load_power, roll, roll_torque, status_plug, torque_crank, vertical_inclination, wheel_power, wheel_speed, bike_evaluationid, date_time)
-VALUES (3, 5000, 2.5, 25.0, 48.0, 80.0, 1, 1, 500.0, 5.0, 10.0, 300, 2.0, 15.0, true, 20, 3.0, 400.0, 25.0, 1, '2023-10-05 10:00:00');
+-- -- Insert into bike_evaluation
+-- INSERT INTO public.bike_evaluation (assistance_level, battery_capacity, battery_current, battery_temp, battery_voltage, cadence, charge_status, engine, engine_power, horizontal_inclination, load_cell, load_power, roll, roll_torque, status_plug, torque_crank, vertical_inclination, wheel_power, wheel_speed, bike_evaluationid, date_time)
+-- VALUES (3, 5000, 2.5, 25.0, 48.0, 80.0, 1, 1, 500.0, 5.0, 10.0, 300, 2.0, 15.0, true, 20, 3.0, 400.0, 25.0, 1, '2023-10-05 10:00:00');
 
--- Insert into test_report
-INSERT INTO public.test_report (date, pre_test, total_score, bike_evaluation_bike_evaluationid, bike_evaluation_date_time, ebike_ebike_id, technician_user_id, test_bench_serial_number, work_shop_workshop_id, comments)
-VALUES ('2023-10-05', true, 95, 1, '2023-10-05 10:00:00', 1, 6, 1, 1, 'Excellent performance');
+-- -- Insert into test_report
+-- INSERT INTO public.test_report (date, pre_test, total_score, bike_evaluation_bike_evaluationid, bike_evaluation_date_time, ebike_ebike_id, technician_user_id, test_bench_serial_number, work_shop_workshop_id, comments)
+-- VALUES ('2023-10-05', true, 95, 1, '2023-10-05 10:00:00', 1, 6, 1, 1, 'Excellent performance');
 
 -- Insert into test
-INSERT INTO public.test (ebike_id, pre_test, test_bench_id, technician_id, date, status, test_report_id)
-VALUES (1, true, 1, 6, '2023-10-05', 'SUCCESS', 1);
+INSERT INTO public.test (ebike_id, pre_test, test_bench_id, technician_id, date, status)
+VALUES (1, true, 1, 6, '2023-10-05', 'NOT_STARTED');
 
--- Update bike_evaluation to link to test_report
-UPDATE public.bike_evaluation
-SET test_report_report_id = 1
-WHERE bike_evaluationid = 1 AND date_time = '2023-10-05 10:00:00';
+-- -- Update bike_evaluation to link to test_report
+-- UPDATE public.bike_evaluation
+-- SET test_report_report_id = 1
+-- WHERE bike_evaluationid = 1 AND date_time = '2023-10-05 10:00:00';
 
 -- Insert into users (adding 5 new customers)
 INSERT INTO public.users (user_id, email, first_name, last_name, password, authorized)

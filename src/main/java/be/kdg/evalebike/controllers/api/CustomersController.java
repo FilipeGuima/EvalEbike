@@ -41,11 +41,5 @@ public class CustomersController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-//    @GetMapping("/{customerName}/bikes")
-//    public ResponseEntity<List<CustomerSearchDto>> getCustomersBikes(@PathVariable("customerName") String nameSearch) {
-//
-//    }
-
-
 
 }
