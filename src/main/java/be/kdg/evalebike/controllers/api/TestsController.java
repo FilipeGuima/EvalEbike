@@ -69,9 +69,14 @@ public class TestsController {
 
     @GetMapping("{id}/report")
     public ResponseEntity<String> getTestReport(@PathVariable Long id) {
-        var test = testService.getTest(id);
-        TestReport testReport = test.getTestReport();
-        return testReportService.getTestReport(testReport.getReportId());
+        try{
+            var test = testService.getTest(id);
+            return testReportService.getTestReport(test.getTestReport());
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body("Error retrieving test status: " + e.getMessage());
+
+        }
+
     }
 
 }

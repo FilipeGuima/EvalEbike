@@ -88,20 +88,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 if (status === "COMPLETED") {
                     clearInterval(interval);
-                    console.log("Test completed. Fetching report...");
+                    console.log("Test completed. Waiting before fetching report...");
 
-                    // Get test report
-                    await fetchTestReport(testId);
+                    // Introduce a delay (e.g., 2 seconds) before fetching the test report
+                    setTimeout(async () => {
+                        await fetchTestReport(testId);
 
-                    // Restore button
-                    button.innerHTML = "Start Test";
-                    button.disabled = false;
+                        // Restore button
+                        button.innerHTML = "Start Test";
+                        button.disabled = false;
+                    }, 10000);  // 2-second delay before fetching the report
                 }
             } catch (error) {
                 console.error("Error fetching test status:", error);
             }
         }, 5000);
     }
+
 
     async function fetchTestReport(testId) {
         try {

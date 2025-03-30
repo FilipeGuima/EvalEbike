@@ -41,11 +41,11 @@ public class TestReportService {
     public TestReport addTestReport(TestReport report) {return reportRepository.save(report);}
 
     @Transactional
-    public ResponseEntity<String> getTestReport(long testId) {
+    public ResponseEntity<String> getTestReport(TestReport testReport) {
 
-        var test = testService.getTestWithReport(testId);
-        logger.info("Test: {}", test.get().getTestID());
-        TestReport testReport = test.get().getTestReport();
+//        var test = testService.getTestWithReport(testId);
+//        logger.info("Test: {}", test.get().getTestID());
+////        TestReport testReport = test.get().getTestReport();
         String genId = testReport.getGeneratedId();
 
         String apiUrl = "https://testbench.raoul.dev/api/test/" + genId + "/report";
