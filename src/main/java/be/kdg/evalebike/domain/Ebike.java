@@ -13,21 +13,21 @@ public class Ebike {
     private long ebikeId;
     private String chassisNumber;
     private LocalDate productionDate;
-    @OneToMany(mappedBy = "ebike")
-    private List<TestReport> testReports;
+    @OneToMany(mappedBy = "eBike")
+    private List<Test> tests;
     @ManyToOne
     private Customer customer;
-
-    public Ebike(Customer customer, List<TestReport> testReports, int motorTorque, int enginePowerNominal, int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage, String gear, String bikeSize, String motorType, LocalDate productionDate, String chassisNumber) {
-        this.customer = customer;
-        this.testReports = testReports;
-        this.productionDate = productionDate;
-        this.chassisNumber = chassisNumber;
-    }
 
     @ManyToOne
     @JoinColumn(name = "ebike_model_id")
     private EbikeModel ebikeModel;
+
+    public Ebike(Customer customer, List<Test> tests, int motorTorque, int enginePowerNominal, int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage, String gear, String bikeSize, String motorType, LocalDate productionDate, String chassisNumber) {
+        this.customer = customer;
+        this.tests = tests;
+        this.productionDate = productionDate;
+        this.chassisNumber = chassisNumber;
+    }
 
     public Ebike() {
     }
@@ -56,12 +56,12 @@ public class Ebike {
         this.productionDate = productionDate;
     }
 
-    public List<TestReport> getTestReports() {
-        return testReports;
+    public List<Test> getTests() {
+        return tests;
     }
 
-    public void setTestReports(List<TestReport> testReports) {
-        this.testReports = testReports;
+    public void setTests(List<Test> tests) {
+        this.tests = tests;
     }
 
     public Customer getCustomer() {

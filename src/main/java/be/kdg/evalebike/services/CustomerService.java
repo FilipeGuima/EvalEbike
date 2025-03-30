@@ -3,7 +3,8 @@ package be.kdg.evalebike.services;
 import be.kdg.evalebike.domain.Customer;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.repositories.CustomerRepository;
-import be.kdg.evalebike.repositories.EbikeRepository;
+import be.kdg.evalebike.repositories.EBikeRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,9 +13,9 @@ import java.util.Optional;
 @Service
 public class CustomerService {
     private final CustomerRepository customerRepository;
-    private final EbikeRepository ebikeRepository;
+    private final EBikeRepository ebikeRepository;
 
-    public CustomerService(CustomerRepository customerRepository, EbikeRepository ebikeRepository) {
+    public CustomerService(CustomerRepository customerRepository, EBikeRepository ebikeRepository) {
         this.customerRepository = customerRepository;
         this.ebikeRepository = ebikeRepository;
     }
@@ -31,6 +32,7 @@ public class CustomerService {
         return customerRepository.findById(id);
     }
 
+    @Transactional
     public Optional<List<Customer>> getCustomersByName(String nameSearch) {
         return customerRepository.findCustomersByFirstNameOrLastNameContainingIgnoreCase(nameSearch, nameSearch);
     }

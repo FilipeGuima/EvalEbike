@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="en"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
 <body>
 
 <header th:fragment="headerAdmin(page, admin, numberBenches, numberActiveBenches)" class="pb-3">
@@ -10,7 +12,9 @@
         <p class="m-0 text-muted" th:text="${admin.firstName}">Superadmin</p>
       </div>
       <div>
-        <a href="#" class="text-dark text-decoration-none">Log out</a>
+        <form method="post" th:action="@{/logout}">
+          <button type="submit" class="btn btn-danger fw-bold px-3 py-2 rounded">Log out</button>
+        </form>
       </div>
     </div>
   </nav>
@@ -52,8 +56,8 @@
 
     <nav class="nav nav-tabs mt-3">
       <a class="nav-link" th:classappend="${pages == 'bikes' ? 'active' : ''}" th:href="@{/technician/bikes}">Bikes</a>
-      <a class="nav-link" th:classappend="${pages == 'customers' ? 'active' : ''}" th:href="@{/technician/customer}">Customers</a>
-      <a class="nav-link" th:classappend="${pages == 'test' ? 'active' : ''}" th:href="@{/technician/test}">Test</a>
+      <a class="nav-link" th:classappend="${pages == 'customers' ? 'active' : ''}" th:href="@{/technician/viewCustomer}">Customers</a>
+      <a class="nav-link" th:classappend="${pages == 'test' ? 'active' : ''}" th:href="@{/test/pre-check}">Test</a>
       <a class="nav-link" th:classappend="${pages == 'profile' ? 'active' : ''}" th:href="@{/technician/profile}">Profile</a>
       <a class="nav-link ms-auto" href="#"><i class="bi bi-search"></i> Search</a>
     </nav>

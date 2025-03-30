@@ -11,7 +11,6 @@ import be.kdg.evalebike.services.TechnicianService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -39,8 +38,29 @@ public class TechnicianController {
         return "/technician/addCustomer";
     }
 
+    @PostMapping("/customer")
+    public String addCustomer(@RequestParam String firstName,
+                              @RequestParam String lastName,
+                              @RequestParam String email,
+                              @RequestParam String phone,
+                              @RequestParam String address) {
+
+        Customer customer = new Customer();
+        customer.setFirstName(firstName);
+        customer.setLastName(lastName);
+        customer.setEmail(email);
+        customer.setPhone(phone);
+        customer.setAddress(address);
+
+        customerService.createCustomer(customer);
+
+        return "redirect:/technician/viewCustomer";
+    }
+
     @GetMapping("/viewCustomer")
     public String viewCustomers(Model model) {
+        List<Customer> customers = customerService.getAllCustomers();
+        model.addAttribute("customers", customers);
         return "/technician/yourCustomer";
     }
 
@@ -95,7 +115,6 @@ public class TechnicianController {
 
         return "redirect:/technician/bikes";
     }
-
 
     @GetMapping("/bikes")
     public String getAllEBike(@RequestParam(defaultValue = "1") int page, Model model) {

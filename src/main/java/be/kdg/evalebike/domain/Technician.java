@@ -10,15 +10,13 @@ import java.time.LocalDate;
 @Table(name = "technician")
 @PrimaryKeyJoinColumn(name = "userId")
 public class Technician extends User{
-    @Column(nullable = false)
+    @Column
     private LocalDate trainingDate;
     @ManyToOne
     private WorkShop workshop;
 
-    public Technician(String password, String email, String lastName, String firstName, long userId, LocalDate trainingDate, WorkShop workshop) {
-        super(password, email, lastName, firstName, userId);
-        this.trainingDate = trainingDate;
-        this.workshop = workshop;
+    public Technician(String firstName, String lastName, String emailString, String password) {
+        super(firstName, lastName, emailString, password);
     }
 
     public Technician() {

@@ -3,6 +3,9 @@ package be.kdg.evalebike.domain;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "TestReport")
@@ -10,43 +13,58 @@ public class TestReport {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long reportId;
-    
-    @ManyToOne
-    private Ebike ebike;
-    
-    @OneToOne
-    private BikeEvaluation bikeEvaluation;
-    
-    private Boolean preTest;
-    
-    @ManyToOne
-    private TestBench testBench;
-    
-    @ManyToOne
-    private Technician technician;
-    
-    private int totalScore;
-    
-    private String comments;
-    
-    private LocalDate date;
-    
-    @ManyToOne
-    private WorkShop workShop;
 
-    public TestReport(Ebike ebike, BikeEvaluation bikeEvaluation, Boolean preTest, TestBench testBench, Technician technician, int totalScore, String comments, LocalDate date, WorkShop workShop) {
-        this.ebike = ebike;
-        this.bikeEvaluation = bikeEvaluation;
-        this.preTest = preTest;
-        this.testBench = testBench;
-        this.technician = technician;
-        this.totalScore = totalScore;
-        this.comments = comments;
-        this.date = date;
-        this.workShop = workShop;
-    }
+    @OneToOne
+    @JoinColumn(name = "test_id")
+    private Test test;
+
+    @Column(nullable = false)
+    private String generatedId;
+
+    @OneToMany(mappedBy = "testReport", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<BikeEvaluation> evaluations = new ArrayList<>();
+
+    @Column(nullable = false)
+    private Boolean preTest;
+//
+//    @ManyToOne
+//    @JoinColumn(name = "test_bench_id", nullable = false)
+//    private TestBench testBench;
+    
+//    @ManyToOne
+//    @JoinColumn(name = "technician_id")
+//    private Technician technician;
+
+    @Column
+    private int totalScore;
+
+    @Column
+    private String comments;
+
+    @Column(nullable = false)
+    private LocalDate date;
+
+    @Column(nullable = false)
+    private String type;
+
 
     public TestReport() {
+    }
+
+    public String getGeneratedId() {
+        return generatedId;
+    }
+
+    public void setGeneratedId(String generatedId) {
+        this.generatedId = generatedId;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
     }
 
     public Long getReportId() {
@@ -57,20 +75,12 @@ public class TestReport {
         this.reportId = reportId;
     }
 
-    public Ebike getEbike() {
-        return ebike;
+    public List<BikeEvaluation> getEvaluations() {
+        return evaluations;
     }
 
-    public void setEbike(Ebike ebike) {
-        this.ebike = ebike;
-    }
-
-    public BikeEvaluation getBikeEvaluationCSV() {
-        return bikeEvaluation;
-    }
-
-    public void setBikeEvaluationCSV(BikeEvaluation bikeEvaluation) {
-        this.bikeEvaluation = bikeEvaluation;
+    public void setEvaluations(List<BikeEvaluation> evaluations) {
+        this.evaluations = evaluations;
     }
 
     public Boolean getPreTest() {
@@ -81,21 +91,6 @@ public class TestReport {
         this.preTest = preTest;
     }
 
-    public TestBench getTestBench() {
-        return testBench;
-    }
-
-    public void setTestBench(TestBench testBench) {
-        this.testBench = testBench;
-    }
-
-    public Technician getTechnician() {
-        return technician;
-    }
-
-    public void setTechnician(Technician technician) {
-        this.technician = technician;
-    }
 
     public int getTotalScore() {
         return totalScore;
@@ -121,11 +116,12 @@ public class TestReport {
         this.date = date;
     }
 
-    public WorkShop getWorkShop() {
-        return workShop;
+
+    public Test getTest() {
+        return test;
     }
 
-    public void setWorkShop(WorkShop workShop) {
-        this.workShop = workShop;
+    public void setTest(Test test) {
+        this.test = test;
     }
 }
