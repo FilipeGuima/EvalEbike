@@ -1,19 +1,18 @@
 package be.kdg.evalebike.services;
 
-import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.EbikeModel;
-import be.kdg.evalebike.repositories.EbikeModelRepository;
+import be.kdg.evalebike.repositories.EBikeModelRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-public class EbikeModelService {
+public class EBikeModelService {
 
-    private final EbikeModelRepository ebikeModelRepository;
+    private final EBikeModelRepository ebikeModelRepository;
 
-    public EbikeModelService(EbikeModelRepository ebikeModelRepository) {
+    public EBikeModelService(EBikeModelRepository ebikeModelRepository) {
         this.ebikeModelRepository = ebikeModelRepository;
     }
 
@@ -26,9 +25,9 @@ public class EbikeModelService {
     }
 
     public List<String> getAllBikeTypes() {
-        return ebikeModelRepository.findDistinctByTypeNotNull()
+        return ebikeModelRepository.findDistinctByModelNotNull()
                 .stream()
-                .map(EbikeModel::getType)
+                .map(EbikeModel::getModel)
                 .distinct()
                 .collect(Collectors.toList());
     }

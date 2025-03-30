@@ -2,7 +2,7 @@ package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.Ebike;
 import org.springframework.stereotype.Service;
-import be.kdg.evalebike.repositories.EbikeRepository;
+import be.kdg.evalebike.repositories.EBikeRepository;
 
 
 import java.util.List;
@@ -10,17 +10,15 @@ import java.util.Optional;
 
 @Service
 public class EBikeService {
-    private final EbikeRepository ebikeRepository;
+    private final EBikeRepository ebikeRepository;
 
-    public EBikeService(EbikeRepository eBikeRepository) {
+    public EBikeService(EBikeRepository eBikeRepository) {
         this.ebikeRepository = eBikeRepository;
     }
 
-    public Ebike createEbike(Ebike eBike) {
+    public Ebike createEBike(Ebike eBike) {
         return ebikeRepository.save(eBike);
     }
-
-
 
     public List<Ebike> getAllEBikeByCustomer(Long userId) {
         return ebikeRepository.findByCustomer_UserId(userId);

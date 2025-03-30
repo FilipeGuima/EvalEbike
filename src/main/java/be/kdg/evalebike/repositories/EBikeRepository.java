@@ -8,8 +8,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface EbikeRepository extends JpaRepository<Ebike, Long> {
-
+public interface EBikeRepository extends JpaRepository<Ebike, Long> {
 
     List<Ebike> findByCustomer_UserId(Long userId);
 

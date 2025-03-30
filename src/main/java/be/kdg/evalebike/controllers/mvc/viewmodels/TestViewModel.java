@@ -1,4 +1,4 @@
-package be.kdg.evalebike.controllers.mvc.viewmodels;
+package be.kdg.evalebike.controllers.mvc.viewModels;
 
 import be.kdg.evalebike.domain.TestStatus;
 import jakarta.validation.constraints.*;

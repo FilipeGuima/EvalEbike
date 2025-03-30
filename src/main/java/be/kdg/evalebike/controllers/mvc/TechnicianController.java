@@ -6,7 +6,7 @@ import be.kdg.evalebike.domain.EbikeModel;
 import be.kdg.evalebike.domain.Technician;
 import be.kdg.evalebike.services.CustomerService;
 import be.kdg.evalebike.services.EBikeService;
-import be.kdg.evalebike.services.EbikeModelService;
+import be.kdg.evalebike.services.EBikeModelService;
 import be.kdg.evalebike.services.TechnicianService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,10 +21,10 @@ public class TechnicianController {
     private final TechnicianService technicianService;
     private final EBikeService eBikeService;
     private final CustomerService customerService;
-    private final EbikeModelService ebikeModelService;
+    private final EBikeModelService ebikeModelService;
 
     public TechnicianController(TechnicianService technicianService, EBikeService eBikeService,
-                                CustomerService customerService, EbikeModelService ebikeModelService) {
+                                CustomerService customerService, EBikeModelService ebikeModelService) {
         this.technicianService = technicianService;
         this.eBikeService = eBikeService;
         this.customerService = customerService;
@@ -111,7 +111,7 @@ public class TechnicianController {
             ebike.setProductionDate(null);
         }
 
-        eBikeService.createEbike(ebike);
+        eBikeService.createEBike(ebike);
 
         return "redirect:/technician/bikes";
     }
