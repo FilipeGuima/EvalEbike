@@ -11,23 +11,19 @@ public class Test {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long testId;
 
-    @ManyToOne
-    @JoinColumn(name = "ebike_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
     private Ebike eBike;
 
     @Column(nullable = false)
     private boolean preTest;
 
-    @ManyToOne
-    @JoinColumn(name = "test_bench_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
     private TestBench testBench;
 
-    @OneToOne
-    @JoinColumn(name = "test_report_id")
+    @OneToOne(mappedBy = "test", fetch = FetchType.LAZY)
     private TestReport testReport;
 
-    @ManyToOne
-    @JoinColumn(name = "technician_id")
+    @ManyToOne(fetch = FetchType.LAZY)
     private Technician technician;
 
     @Column(nullable = false)

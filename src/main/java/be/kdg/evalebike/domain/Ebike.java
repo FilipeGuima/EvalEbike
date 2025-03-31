@@ -13,13 +13,11 @@ public class Ebike {
     private long ebikeId;
     private String chassisNumber;
     private LocalDate productionDate;
-    @OneToMany(mappedBy = "eBike")
+    @OneToMany(mappedBy = "eBike", orphanRemoval = true)
     private List<Test> tests;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private Customer customer;
-
-    @ManyToOne
-    @JoinColumn(name = "ebike_model_id")
+    @ManyToOne(fetch = FetchType.LAZY)
     private EbikeModel ebikeModel;
 
     public Ebike(Customer customer, List<Test> tests, int motorTorque, int enginePowerNominal, int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage, String gear, String bikeSize, String motorType, LocalDate productionDate, String chassisNumber) {
