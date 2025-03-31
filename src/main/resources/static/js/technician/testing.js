@@ -90,21 +90,26 @@ document.addEventListener("DOMContentLoaded", function () {
                     clearInterval(interval);
                     console.log("Test completed. Waiting before fetching report...");
 
-                    // Introduce a delay (e.g., 2 seconds) before fetching the test report
+                    // Introduce a delay (e.g., 10 seconds) before fetching the test report
                     setTimeout(async () => {
                         await fetchTestReport(testId);
 
-                        // Restore button
-                        button.innerHTML = "Start Test";
+                        // Change button to "Complete Test" with redirect functionality
+                        button.innerHTML = "Complete Test";
                         button.disabled = false;
-                    }, 10000);  // 2-second delay before fetching the report
+
+                        // Add event listener to redirect when clicked
+                        button.addEventListener("click", function () {
+                            window.location.href = "/technician/bikes"; // Adjust Thymeleaf link as needed
+                        });
+
+                    }, 10000);  // 10-second delay before fetching the report
                 }
             } catch (error) {
                 console.error("Error fetching test status:", error);
             }
         }, 5000);
     }
-
 
     async function fetchTestReport(testId) {
         try {
