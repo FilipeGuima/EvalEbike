@@ -40,7 +40,7 @@ public class CustomerController {
                 .map(cus -> new CustomerViewModel(cus.getUserId(), cus.getFirstName(), cus.getLastName()))
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
         List<EBikeViewModel> bikes = ebikeService.getAllEBikeByCustomer(user.getUserId()).stream()
-                .map(ebike -> new EBikeViewModel(ebike.getEbikeId(),ebike.getChassisNumber(), ebike.getTests(), ebike.getBikeStatus().toString())).toList();
+                .map(ebike -> new EBikeViewModel(ebike.getEbikeId(),ebike.getChassisNumber(), ebike.getTests(), ebike.getBikeStatus().toString(), ebike.getEbikeModel().getBrand())).toList();
 
         // Store the last test reports in a map (Ebike ID → Last TestReport)
         Map<Long, TestVersionViewModel> lastTestReports = new HashMap<>();

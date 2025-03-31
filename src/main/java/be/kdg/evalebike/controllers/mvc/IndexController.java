@@ -28,7 +28,7 @@ public class IndexController {
 
         var userDetails = (UserDetailsImpl) auth.getPrincipal();
             
-        log.info("userDetails: {}", userDetails.getRole());
+//        log.info("userDetails: {}", userDetails.getRole());
         
         if (userDetails.getRole() == null) {
             return "login";

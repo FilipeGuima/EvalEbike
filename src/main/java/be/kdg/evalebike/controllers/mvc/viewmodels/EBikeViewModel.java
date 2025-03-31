@@ -8,6 +8,7 @@ public record EBikeViewModel(
         long ebikeId,
         String chassisNumber,
         List<Test> testReports,
-        String status
+        String status,
+        String brand
 ){
 }

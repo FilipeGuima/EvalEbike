@@ -5,6 +5,8 @@
 <head>
     <title>Bikes</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/customer/showingReportsPerBike.js" type="module"></script>
+    <link href="/css/customer/tableCursor.css" rel="stylesheet">
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerCustomer(${pages}, ${customer})}"></header>
@@ -24,39 +26,39 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="bike : ${bikes}">
-                <td>
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-bicycle me-2"></i>
-                        <div>
-                            <strong th:text="'Bike ' + ${bike.ebikeId}">Bike 1</strong><br>
-                            <small class="text-muted" th:text="'#' + ${bike.chassisNumber}">#34563</small>
+                <tr id="bikeRow" th:each="bike : ${bikes}">
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-bicycle me-2"></i>
+                            <div>
+                                <strong class="bike-brand" th:text="${bike.brand()}">Bike 1</strong><br>
+                                <small class="text-muted" th:text="'#' + ${bike.chassisNumber}">#34563</small>
+                            </div>
                         </div>
-                    </div>
-                </td>
-                <!-- Get the last test report safely -->
-<!--                <td -->
-<!--                        th:text="${lastTestReports.get(bike.ebikeId).date ?: 'Not available'}">-->
-<!--                </td>-->
-
-<!--                <td -->
-<!--                        th:text="${lastTestReports.get(bike.ebikeId).workShop()?.name ?: 'Bike Shop'}">-->
-<!--                </td>-->
-<!--                <p th:text="${lastTestReports.get(bike.ebikeId).workShop()}"></p>-->
-<!--                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"-->
-<!--                    th:text="${lastTestReports.get(bike.ebikeId).totalScore()}">95</td>-->
-<!--                Show a default value if no test report exists-->
-<!--                <td th:unless="${lastTestReports.containsKey(bike.ebikeId)}">No Report</td>-->
-                <td>
-                    <span class="badge rounded-pill"
-                    th:classappend="${bike.status == 'Ready' ? 'bg-warning text-dark' :
-                    (bike.status == 'Collected' ? 'bg-success' : 'bg-danger')}"
-                    th:text="${bike.status}">Ready</span>
-                </td>
-                <td>
-                    <i class="bi bi-three-dots-vertical"></i>
-                </td>
-            </tr>
+                    </td>
+                    <!-- Get the last test report safely -->
+                    <td 
+                            th:text="${lastTestReports.get(bike.ebikeId).date ?: 'Not available'}">
+                    </td>
+    
+                    <td 
+                            th:text="${lastTestReports.get(bike.ebikeId).workShop()?.name ?: 'Bike Shop'}">
+                    </td>
+                    <td>
+                        <span class="badge rounded-pill"
+                              th:classappend="${
+                                  bike.status == 'COLLECTED' ? 'bg-warning text-dark' :
+                                  bike.status == 'READY' ? 'bg-success' :
+                                  bike.status == 'IN_PROGRESS' ? 'bg-danger' : 'bg-secondary'}"
+                              th:text="${bike.status}">
+                            Status
+                        </span>
+    
+                    </td>
+                    <td>
+                        <i class="bi bi-three-dots-vertical"></i>
+                    </td>
+                </tr>
             </tbody>
         </table>
     </div>

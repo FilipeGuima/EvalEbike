@@ -1,0 +1,4 @@
+/* Target all table rows in tbody */
+.table tbody tr {
+    cursor: pointer;
+}
