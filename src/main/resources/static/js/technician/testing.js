@@ -11,15 +11,13 @@ document.addEventListener("DOMContentLoaded", function () {
         cell.addEventListener("click", function () {
             console.log("Cell clicked:", this.dataset.test); // Debugging check
 
-            // Remove 'selected' class from the previously selected cell
             if (selectedCell) {
                 selectedCell.classList.remove("selected");
             }
 
-            // Add 'selected' class to the clicked cell
             this.classList.add("selected");
             selectedCell = this;
-            selectedTestType = this.dataset.test; // Get test type
+            selectedTestType = this.dataset.test;
 
             // Enable the start button
             button.removeAttribute("disabled");
@@ -41,7 +39,6 @@ document.addEventListener("DOMContentLoaded", function () {
         button.disabled = true;
 
         try {
-            // Send POST request to start the test
             const response = await fetch("/api/test", {
                 method: "POST",
                 headers: {
@@ -94,14 +91,19 @@ document.addEventListener("DOMContentLoaded", function () {
                     setTimeout(async () => {
                         await fetchTestReport(testId);
 
-                        // Change button to "Complete Test" with redirect functionality
-                        button.innerHTML = "Complete Test";
-                        button.disabled = false;
+                        // Remove old button
+                        button.remove();
 
-                        // Add event listener to redirect when clicked
-                        button.addEventListener("click", function () {
-                            window.location.href = "/technician/bikes"; // Adjust Thymeleaf link as needed
+                        // Create new "Complete Test" button
+                        const completeButton = document.createElement("button");
+                        completeButton.textContent = "Complete Test";
+                        completeButton.className = "btn btn-success"; // Bootstrap styling if needed
+                        completeButton.addEventListener("click", function () {
+                            window.location.href = "/technician/bikes"; // Redirect
                         });
+
+                        // Append the new button where the old one was
+                        document.getElementById("buttonContainer").appendChild(completeButton);
 
                     }, 10000);  // 10-second delay before fetching the report
                 }
