@@ -11,10 +11,10 @@ public class BikeEvaluation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long bikeEvaluationid;
 
-    @ManyToOne
-    @JoinColumn(name = "test_report_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
     private TestReport testReport;
 
+    private String timeStamp;
     private Double batteryVoltage;
     private Double batteryCurrent;
     private Double batteryCapacity;
@@ -35,35 +35,16 @@ public class BikeEvaluation {
     private Integer loadPower;
     private Boolean statusPlug;
 
-
-    public BikeEvaluation(TestReport testReport, Double batteryVoltage, Double batteryCurrent, Double batteryCapacity, Double batteryTemperatureCelsius, Integer chargeStatus, Integer assistanceLevel, Double torqueCrankNm, Double bikeWheelSpeedKmh, Double cadenceRpm, Double engineRpm, Double enginePowerWatt, Double wheelPowerWatt, Double rollTorque, Double loadCellN, Double rolHz, Double horizontalInclination, Double verticalInclination, Integer loadPower, Boolean statusPlug) {
-        this.testReport = testReport;
-        this.batteryVoltage = batteryVoltage;
-        this.batteryCurrent = batteryCurrent;
-        this.batteryCapacity = batteryCapacity;
-        this.batteryTemperatureCelsius = batteryTemperatureCelsius;
-        this.chargeStatus = chargeStatus;
-        this.assistanceLevel = assistanceLevel;
-        this.torqueCrankNm = torqueCrankNm;
-        this.bikeWheelSpeedKmh = bikeWheelSpeedKmh;
-        this.cadenceRpm = cadenceRpm;
-        this.engineRpm = engineRpm;
-        this.enginePowerWatt = enginePowerWatt;
-        this.wheelPowerWatt = wheelPowerWatt;
-        this.rollTorque = rollTorque;
-        this.loadCellN = loadCellN;
-        this.rolHz = rolHz;
-        this.horizontalInclination = horizontalInclination;
-        this.verticalInclination = verticalInclination;
-        this.loadPower = loadPower;
-        this.statusPlug = statusPlug;
-    }
-
     public BikeEvaluation() {
     }
 
+    public String getTimeStamp() {
+        return timeStamp;
+    }
 
-
+    public void setTimeStamp(String timeStamp) {
+        this.timeStamp = timeStamp;
+    }
 
     public TestReport getTestReport() {
         return testReport;

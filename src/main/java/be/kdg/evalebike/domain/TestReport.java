@@ -14,8 +14,7 @@ public class TestReport {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long reportId;
 
-    @OneToOne
-    @JoinColumn(name = "test_id")
+    @OneToOne(fetch = FetchType.LAZY)
     private Test test;
 
     @Column(nullable = false)
