@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:replace="~{fragments/head :: meta_script_link}">
+<head>
     <title>Accept User</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/admin/technicianDetail.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin('users', ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
 
 <div class="container mt-4">
-    <h1>Michael Lukyanov</h1>
+    <h1 id="nameUser">Michael Lukyanov</h1>
 
     <!-- Centering Container -->
     <div class="d-flex justify-content-center">
@@ -23,17 +25,17 @@
                                     <p><strong>First Name:</strong></p>
                                     <p><strong>Last Name:</strong></p>
                                     <p><strong>E-mail:</strong></p>
-                                    <p><strong>Profile Created Date:</strong></p>
                                     <p><strong>Workshop:</strong></p>
+                                    <p><strong>Trainning Date:</strong></p>
                                     <p><strong>Role:</strong></p>
                                 </div>
                                 <div class="col-md-6">
-                                    <p>Michael</p>
-                                    <p>Lukyanov</p>
-                                    <p>michael.luk77@gmail.com</p>
-                                    <p>20/01/2025</p>
-                                    <p>Fiets Doctor</p>
-                                    <p>Admin</p>
+                                    <p id="firstNameUser">Michael</p>
+                                    <p id="lastNameUser">Lukyanov</p>
+                                    <p id="emailUser">michael.luk77@gmail.com</p>
+                                    <p id="workshopUser">mich</p>
+                                    <p id="trainingDate">02/03/2024</p>
+                                    <p>Technician</p>
                                 </div>
                             </div>
                         </div>
@@ -49,8 +51,15 @@
                             <h5 class="card-title">Confirm Approval</h5>
                             <form>
                                 <div class="mb-3">
+                                    <label>Workshop</label>
+                                    <input type="text" class="form-control" id="workshopInput" placeholder="Search for a workshop..." required>
+                                    <div id="workshopDropdown" class="dropdown-menu">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
                                     <label for="trainingDate" class="form-label">Enter Training Date</label>
-                                    <input type="text" class="form-control" id="trainingDate" placeholder="dd/mm/yyyy">
+                                    <input type="text" class="form-control" id="trainingDateInput" placeholder="dd/mm/yyyy">
                                 </div>
                                 <button type="submit" class="btn btn-primary">Confirm</button>
                             </form>

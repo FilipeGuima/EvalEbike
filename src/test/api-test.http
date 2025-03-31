@@ -17,3 +17,7 @@ GET http://localhost:8080/api/technician/Ali
 
 GET http://localhost:8080/api/customer/alice
 
+###
+
+GET http://localhost:8080/api/technicians/6
+

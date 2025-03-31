@@ -5,6 +5,7 @@
 <head>
     <title>Benches</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/admin/users.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
@@ -54,19 +55,21 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="technic : ${technicians}">
+            <tr th:each="technic : ${technicians}"  class="clickable-row" th:data-id="${technic.userId}">
                 <td>
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>
-                            <strong th:text="${technic.firstName} + ' ' + ${technic.lastName}">Bike 1</strong><br>
+                            <strong th:text="${technic.firstName} + ' ' + ${technic.lastName}">Bike 1</strong>
+                            <span th:classappend="${technic.authorized == false ? 'text-danger' : 'd-none'}">- Awaiting Approval</span>
+                            <br>
                             <small class="text-muted" th:text="'#' + ${technic.userId}">#34563</small>
                         </div>
                     </div>
                 </td>
-                <td th:text="${technic.workshop.name}">120W</td>
-                <td th:text="${technic.workshop.location}">85%</td>
-                <td th:text="${technic.trainingDate}">21,68Nm</td>
+                <td th:text="${technic.workshop != null ? technic.workshop.name : '-'}">120W</td>
+                <td th:text="${technic.workshop != null ? technic.workshop.location : '-'}">85%</td>
+                <td th:text="${technic.trainingDate != null ? technic.trainingDate : '-'}">21,68Nm</td>
 
                 <td>
                     <i class="bi bi-three-dots-vertical"></i>

@@ -132,7 +132,7 @@ public class AdminController {
         return "/admin/activeBenches";
     }
 
-    @GetMapping("/acceptuser")
+    @GetMapping("/technician")
     public String acceptUser(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
             return "redirect:/login";
@@ -140,6 +140,7 @@ public class AdminController {
 
         AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
                 adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+
         model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "users");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
@@ -147,6 +148,6 @@ public class AdminController {
 
         model.addAttribute("workshopOwners", workshopOwnerService.getAllWorkshopOwner());
 
-        return "/admin/acceptUser";
+        return "/admin/technicianDetail";
     }
 }

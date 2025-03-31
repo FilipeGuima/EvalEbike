@@ -46,7 +46,7 @@
       <div class="mb-3">
         <label for="owner" class="form-label">Workshop Owner</label>
         <select class="form-select" id="owner"  required>
-          <option disabled>Select Owner</option>
+          <option disabled selected>Select Owner</option>
           <option th:each="workshopOwner : ${workshopOwners}" th:value="${workshopOwner.getUserId()}" th:text="${workshopOwner.getFirstName()} + ' ' + ${workshopOwner.getLastName()}"/>
         </select>
       </div>
