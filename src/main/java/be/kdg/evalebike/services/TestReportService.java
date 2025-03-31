@@ -2,6 +2,7 @@ package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.BikeEvaluation;
 import be.kdg.evalebike.domain.TestReport;
+import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.repositories.BikeEvaluationRepository;
 import be.kdg.evalebike.repositories.TestReportRepository;
 import org.slf4j.Logger;
@@ -106,6 +107,7 @@ public class TestReportService {
 
                     bikeEvaluation.setTestReport(testReport);
                     bikeEvaluationRepository.save(bikeEvaluation);
+                    testService.updateTestStatus( testReport.getTest().getTestID(), TestStatus.COMPLETED);
                 }
 
                 return ResponseEntity.ok("Report saved successfully as " + filename);

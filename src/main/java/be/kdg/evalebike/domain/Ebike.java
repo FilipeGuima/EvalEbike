@@ -17,7 +17,8 @@ public class Ebike {
     private List<Test> tests;
     @ManyToOne(fetch = FetchType.LAZY)
     private Customer customer;
-    @ManyToOne(fetch = FetchType.LAZY)
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private EbikeModel ebikeModel;
 
     public Ebike(Customer customer, List<Test> tests, int motorTorque, int enginePowerNominal, int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage, String gear, String bikeSize, String motorType, LocalDate productionDate, String chassisNumber) {
