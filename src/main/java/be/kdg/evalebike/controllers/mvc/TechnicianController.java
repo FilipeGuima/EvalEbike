@@ -37,6 +37,7 @@ public class TechnicianController {
     public String customerDetails(Model model) {
         Technician technician = technicianService.getTechnicianById(1L).orElse(new Technician());
         model.addAttribute("Technician", technician);
+        model.addAttribute("pages", "customers");
         return "/technician/addCustomer";
     }
 
@@ -63,6 +64,7 @@ public class TechnicianController {
     public String viewCustomers(Model model) {
         List<Customer> customers = customerService.getAllCustomers();
         model.addAttribute("customers", customers);
+        model.addAttribute("pages", "customers");
         return "/technician/yourCustomer";
     }
 
