@@ -25,15 +25,9 @@ public class EbikeModel {
     @OneToMany(mappedBy = "ebikeModel", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Ebike> ebikes;
 
-
-    @ManyToOne
-    @JoinColumn(name = "customer_id", nullable = false)
-    private Customer customer;
-
-    public EbikeModel(Customer customer, int motorTorque, int enginePowerNominal,
+    public EbikeModel( int motorTorque, int enginePowerNominal,
                       int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage,
                       String gear, String bikeSize, String motorType,String model, String brand ) {
-        this.customer = customer;
         this.motorTorque = motorTorque;
         this.enginePowerNominal = enginePowerNominal;
         this.enginePowerMax = enginePowerMax;
@@ -152,14 +146,6 @@ public class EbikeModel {
 
     public void setMotorTorque(int motorTorque) {
         this.motorTorque = motorTorque;
-    }
-
-    public Customer getCustomer() {
-        return customer;
-    }
-
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
     }
 
 }
