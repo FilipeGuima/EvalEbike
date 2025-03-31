@@ -7,6 +7,7 @@ import java.util.List;
 public record EBikeViewModel(
         long ebikeId,
         String chassisNumber,
-        List<Test> testReports
+        List<Test> testReports,
+        String status
 ){
 }

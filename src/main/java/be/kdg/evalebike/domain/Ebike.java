@@ -21,6 +21,10 @@ public class Ebike {
     @ManyToOne
     @JoinColumn(name = "ebike_model_id")
     private EbikeModel ebikeModel;
+    
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private BikeStatus bikeStatus;
 
     public Ebike(Customer customer, List<Test> tests, int motorTorque, int enginePowerNominal, int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage, String gear, String bikeSize, String motorType, LocalDate productionDate, String chassisNumber) {
         this.customer = customer;
@@ -78,5 +82,13 @@ public class Ebike {
 
     public void setEbikeModel(EbikeModel ebikeModel) {
         this.ebikeModel = ebikeModel;
+    }
+
+    public BikeStatus getBikeStatus() {
+        return bikeStatus;
+    }
+
+    public void setBikeStatus(BikeStatus bikeStatus) {
+        this.bikeStatus = bikeStatus;
     }
 }

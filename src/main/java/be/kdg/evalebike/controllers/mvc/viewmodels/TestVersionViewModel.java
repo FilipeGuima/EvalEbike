@@ -8,7 +8,7 @@ import java.time.LocalDate;
 public record TestVersionViewModel(
         Long testId,
         Technician technician,
-        int totalScore,
+//        int totalScore,
         LocalDate date,
         WorkShop workShop
 ){

@@ -19,7 +19,7 @@
                 <th>Date Tested</th>
                <!-- <th>Technician</th>-->
                 <th>Workshop</th>
-                <th>Score</th>
+                <th>Status</th>
                 <th></th>
             </tr>
             </thead>
@@ -35,25 +35,24 @@
                     </div>
                 </td>
                 <!-- Get the last test report safely -->
-                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
-                    th:text="${lastTestReports.get(bike.ebikeId).date}">85</td>
+<!--                <td -->
+<!--                        th:text="${lastTestReports.get(bike.ebikeId).date ?: 'Not available'}">-->
+<!--                </td>-->
 
-               <!-- <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
-                    th:text="${lastTestReports.get(bike.ebikeId).technician().getFirstName()} + ' ' + ${lastTestReports.get(bike.ebikeId).technician.lastName}">Manolo</td>
--->
-                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
-                    th:text="${lastTestReports.get(bike.ebikeId).workShop().name}">Bike Shop</td>
-                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"
-                    th:text="${lastTestReports.get(bike.ebikeId).totalScore()}">95</td>
-                <!-- Show a default value if no test report exists
-                <td th:unless="${lastTestReports.containsKey(bike.ebikeId)}">No Report</td>
--->
-                <!--<td>
-                            <span class="badge rounded-pill"
-                                  th:classappend="${bike.status == 'Ready' ? 'bg-warning text-dark' :
-                                                  (bike.status == 'Collected' ? 'bg-success' : 'bg-danger')}"
-                                  th:text="${bike.status}">Ready</span>
-                </td>-->
+<!--                <td -->
+<!--                        th:text="${lastTestReports.get(bike.ebikeId).workShop()?.name ?: 'Bike Shop'}">-->
+<!--                </td>-->
+<!--                <p th:text="${lastTestReports.get(bike.ebikeId).workShop()}"></p>-->
+<!--                <td th:if="${lastTestReports.containsKey(bike.ebikeId)}"-->
+<!--                    th:text="${lastTestReports.get(bike.ebikeId).totalScore()}">95</td>-->
+<!--                Show a default value if no test report exists-->
+<!--                <td th:unless="${lastTestReports.containsKey(bike.ebikeId)}">No Report</td>-->
+                <td>
+                    <span class="badge rounded-pill"
+                    th:classappend="${bike.status == 'Ready' ? 'bg-warning text-dark' :
+                    (bike.status == 'Collected' ? 'bg-success' : 'bg-danger')}"
+                    th:text="${bike.status}">Ready</span>
+                </td>
                 <td>
                     <i class="bi bi-three-dots-vertical"></i>
                 </td>
