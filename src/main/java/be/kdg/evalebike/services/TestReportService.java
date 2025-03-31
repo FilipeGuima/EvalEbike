@@ -102,6 +102,7 @@ public class TestReportService {
                     bikeEvaluation.setVerticalInclination(Double.parseDouble(record.get("verticalInclination")));
                     bikeEvaluation.setLoadPower(Integer.parseInt(record.get("loadPower")));
                     bikeEvaluation.setStatusPlug(Boolean.parseBoolean(record.get("statusPlug")));
+                    bikeEvaluation.setTimeStamp(record.get("timestamp"));
 
                     bikeEvaluation.setTestReport(testReport);
                     bikeEvaluationRepository.save(bikeEvaluation);

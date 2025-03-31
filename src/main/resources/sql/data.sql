@@ -40,13 +40,13 @@ VALUES (4, 5000, 10000, 750, 500, 1000, 50, 'Large','Carrera', '10-speed', 'R 10
 
 
 -- Insert into e_bike
-INSERT INTO public.e_bike (chassis_number, production_date, customer_user_id, ebike_model_id)
+INSERT INTO public.e_bike (chassis_number, production_date, customer_user_id, ebike_model_ebike_model_id)
 VALUES
     (5000,  '2022-05-01', 4, 1);
 
 
 -- Insert into test_bench
-INSERT INTO public.test_bench (bench_status, creation_date, workshop_id)
+INSERT INTO public.test_bench (bench_status, creation_date, workshop_workshop_id)
 VALUES
     (1, '2023-10-01', 1);
 

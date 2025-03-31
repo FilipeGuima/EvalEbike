@@ -12,15 +12,14 @@ public class TestBench {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long serialNumber;
 
-    @ManyToOne
-    @JoinColumn(name = "workshop_id")
+    @ManyToOne(fetch = FetchType.LAZY)
     private WorkShop workshop;
 
     private BenchStatus benchStatus;
 
     private LocalDate creationDate;
 
-    @OneToMany(mappedBy = "testBench")
+    @OneToMany(mappedBy = "testBench", orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Test> testReports;
 
     public TestBench(long serialNumber, WorkShop workShop, BenchStatus benchStatus, LocalDate creationDate) {

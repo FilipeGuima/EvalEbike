@@ -120,7 +120,7 @@ public class TechnicianController {
 
     @GetMapping("/bikes")
     public String getAllEBike(@RequestParam(defaultValue = "1") int page, Model model) {
-        List<Ebike> bikes = eBikeService.getAllEbikes();
+        List<Ebike> bikes = eBikeService.getAllEBikesWithEBikeModel();
         int pageSize = 10; // bikes per page
 
         if (bikes.isEmpty()) {
