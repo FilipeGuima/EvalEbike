@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/admin/chart.js" type="module"></script>
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Metrics -->
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Monthly Use</h5>
+                <p class="fs-3">925 <span class="text-success">+2.5%</span></p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>New Customers</h5>
+                <p class="fs-3">159 <span class="text-danger">-1.2%</span></p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Monthly Error Reports</h5>
+                <p class="fs-3">89 <span class="text-success">+11%</span></p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Total Processed Bicycles</h5>
+                <p class="fs-3">2,540 <span class="text-success">+5.2%</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Notifications -->
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h5>Notifications</h5>
+                <ul>
+                    <li>Test bench 'E-bis 2' pending approval</li>
+                    <li>Test bench 'E-bis 1' needs Maintenance</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Error Log -->
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h5>Error Log</h5>
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Error Code</th>
+                        <th>Work Bench</th>
+                        <th>Error Message</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="text-warning">⚠ Error 204</td>
+                        <td>E-bis 1</td>
+                        <td>Tire Pressure is low</td>
+                    </tr>
+                    <tr>
+                        <td class="text-danger">⛔ Error 107</td>
+                        <td>E-bis 2</td>
+                        <td>Battery temp. exceeds limit</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="row mt-4">
+        <!-- Test Bench Activity Chart -->
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h5>Test Bench Activity</h5>
+                <canvas id="activityChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Uptime Chart -->
+        <div class="col-md-3">
+            <div class="card p-3 text-center">
+                <h4>Uptime</h4>
+                <canvas id="uptimeChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
