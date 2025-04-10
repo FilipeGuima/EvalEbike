@@ -1,7 +1,6 @@
 package be.kdg.evalebike.controllers.api;
 
-import be.kdg.evalebike.controllers.api.dtos.NewWorkshopDto;
-import be.kdg.evalebike.controllers.api.dtos.WorkshopDto;
+import be.kdg.evalebike.controllers.api.dtos.*;
 import be.kdg.evalebike.domain.WorkShop;
 import be.kdg.evalebike.domain.WorkShopOwner;
 import be.kdg.evalebike.services.AdminService;
@@ -11,10 +10,10 @@ import be.kdg.evalebike.services.WorkshopService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/workshops")
@@ -40,5 +39,19 @@ public class WorkshopsController {
         workshopService.addWorkshop(new WorkShop(workshopDto.name(), workshopDto.location(), workShopOwner));
 
         return new ResponseEntity<>(workShop, HttpStatus.CREATED);
+    }
+
+
+    @GetMapping("/{workshopName}")
+    public ResponseEntity<List<WorkshopSearchDto>> getCustomerByName(@PathVariable("workshopName") String nameSearch) {
+        return workshopService.getWorkshopsByName(nameSearch)
+                .map(workshopList -> {
+                    List<WorkshopSearchDto> workshopDtos = workshopList.stream()
+                            .map(workshop -> new WorkshopSearchDto(
+                                    workshop.getWorkshopId(),
+                                    workshop.getName())).collect(Collectors.toList());
+                    return ResponseEntity.ok(workshopDtos);
+                })
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

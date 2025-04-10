@@ -30,5 +30,7 @@ public class WorkshopService {
         workshopRepository.deleteById(workshopId);
     }
 
+    public Optional<List<WorkShop>> getWorkshopsByName(String name) { return workshopRepository.findAllByNameContainingIgnoreCase(name);}
+
 }
 

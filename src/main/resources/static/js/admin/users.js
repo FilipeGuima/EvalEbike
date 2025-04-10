@@ -12,7 +12,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const technician = await response.json();
                 sessionStorage.setItem("selectedTechnician", JSON.stringify(technician));
-                window.location.href = "/admin/technician";
+                console.log(technician)
+                if (technician.workshop == null){
+                    window.location.href = "/admin/approvetechnician";
+                } else {
+                    window.location.href = "/admin/technician";
+                }
             } catch (error) {
                 console.error("Error fetching technician data:", error);
             }

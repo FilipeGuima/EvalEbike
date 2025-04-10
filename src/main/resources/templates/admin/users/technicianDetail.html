@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Accept User</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/admin/technicianDetail.js" type="module"></script>
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerAdmin('users', ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+
+<div class="container mt-4">
+    <h1 id="nameUser">Michael Lukyanov</h1>
+
+    <!-- Centering Container -->
+    <div class="d-flex justify-content-center">
+        <div class="col-md-8"> <!-- Constrain width to col-md-8 -->
+            <!-- First Row -->
+            <div class="row mt-4">
+                <div class="col">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Personal Details</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>First Name:</strong></p>
+                                    <p><strong>Last Name:</strong></p>
+                                    <p><strong>E-mail:</strong></p>
+                                    <p><strong>Workshop:</strong></p>
+                                    <p><strong>Trainning Date:</strong></p>
+                                    <p><strong>Role:</strong></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p id="firstNameUser">Michael</p>
+                                    <p id="lastNameUser">Lukyanov</p>
+                                    <p id="emailUser">michael.luk77@gmail.com</p>
+                                    <p id="workshopUser">mich</p>
+                                    <p id="trainingDate">02/03/2024</p>
+                                    <p>Technician</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Go back button -->
+    <div class="row mt-4">
+        <div class="col">
+            <button class="btn btn-primary hBack" type="button"><i class="bi bi-arrow-left"></i></button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -14,5 +14,13 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("emailUser").textContent = technician.email;
     document.getElementById("workshopUser").textContent = technician.workshop ? technician.workshop.name : "-";
     document.getElementById("trainingDate").textContent = technician.trainingDate || "-";
-});
 
+    const backButton = document.querySelector(".hBack");
+
+    if (backButton) {
+        backButton.addEventListener("click", function (e) {
+            e.preventDefault();
+            window.history.back();
+        });
+    }
+});

@@ -13,6 +13,7 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
     @Query("""
         select t from Technician t
         left join t.workshop workshop
+        order by t.trainingDate desc
 """)
     List<Technician> findAllWithWorkshop();
 }

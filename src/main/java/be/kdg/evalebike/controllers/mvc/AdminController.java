@@ -133,10 +133,11 @@ public class AdminController {
     }
 
     @GetMapping("/technician")
-    public String acceptUser(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+    public String detailUser(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
             return "redirect:/login";
-        }        log.info("user id: " +user.getUserId());
+        }
+        log.info("user id: " +user.getUserId());
 
         AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
                 adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
@@ -148,6 +149,25 @@ public class AdminController {
 
         model.addAttribute("workshopOwners", workshopOwnerService.getAllWorkshopOwner());
 
-        return "/admin/technicianDetail";
+        return "/admin/users/technicianDetail";
+    }
+    @GetMapping("/approvetechnician")
+    public String acceptUser(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        log.info("user id: " +user.getUserId());
+
+        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
+                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
+        model.addAttribute("pages", "users");
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+
+        model.addAttribute("workshopOwners", workshopOwnerService.getAllWorkshopOwner());
+
+        return "/admin/users/approveTechnician";
     }
 }

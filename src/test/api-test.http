@@ -21,3 +21,16 @@ GET http://localhost:8080/api/customer/alice
 
 GET http://localhost:8080/api/technicians/6
 
+
+###
+
+PATCH http://localhost:8080/api/technician/6
+Accept: application/json
+Content-Type: application/json
+
+{
+
+}
+
+###
+GET http://localhost:8080/api/workshops/b
