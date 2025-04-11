@@ -22,4 +22,8 @@ public class WorkshopOwnerService {
     public List<WorkShopOwner> getAllWorkshopOwner() {
         return workshopOwnerRepository.findAll();
     }
+
+    public Optional<WorkShopOwner> getWorkshopOwnerByUserId(long userId) {
+        return workshopOwnerRepository.findById(userId);
+    }
 }
