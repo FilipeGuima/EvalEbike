@@ -31,6 +31,8 @@ document.addEventListener("DOMContentLoaded", function () {
         dropdownElement.style.left = `${inputElement.offsetLeft}px`;
     }
 
+    let workshopIdSelected =null;
+
     searchInput.addEventListener("input", function() {
         const query = searchInput.value.trim();
         console.log('Workshop search input:', query);  // Log search input
@@ -50,6 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             item.addEventListener("click", function() {
                                 searchInput.value = `${workshop.name}`;
                                 searchDropdown.style.display = "none";
+                                workshopIdSelected = workshop.workshopId;
                             });
 
                             searchDropdown.appendChild(item);
@@ -70,6 +73,48 @@ document.addEventListener("DOMContentLoaded", function () {
         adjustDropdownWidth(searchInput, searchDropdown);
     });
 
+    /**
+     * @type {HTMLButtonElement}
+     */
+    const updateButton = document.getElementById("confirmTechnician");
+
+    async function updateTechnician() {
+        const trainingDateInput = document.getElementById("trainingDateInput").value;
+        if (!workshopIdSelected) {
+            alert("Please select a workshop first!");
+            return;
+        }
+        try {
+            const response = await fetch(`/api/technicians/${technician.userId}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    trainingDate: trainingDateInput,
+                    workshop: workshopIdSelected
+                })
+            });
+
+            if (response.status === 204) {
+                alert("Technician updated successfully!");
+                window.location.href = "/admin/users";
+            } else if (response.status === 404) {
+                alert("Technician or workshop not found!");
+            } else {
+                const errorData = await response.json();
+                alert(`Error: ${errorData.message || "Something went wrong!"}`);
+            }
+        } catch (error) {
+            console.error("Network error:", error);
+            alert("Network error occurred. Please check your connection.");
+        }
+    }
+
+    updateButton.addEventListener("click", async function(e) {
+        e.preventDefault();  // Add this line
+        await updateTechnician();
+    });
 });
 
 

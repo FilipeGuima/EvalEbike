@@ -24,12 +24,14 @@ GET http://localhost:8080/api/technicians/6
 
 ###
 
-PATCH http://localhost:8080/api/technician/6
+PATCH http://localhost:8080/api/technicians/8
 Accept: application/json
 Content-Type: application/json
+Cookie: JSESSIONID=4DF94D03B0BD0E295D7548DA74381326
 
 {
-
+  "trainingDate": "2024-10-02",
+  "workshop": 1
 }
 
 ###
