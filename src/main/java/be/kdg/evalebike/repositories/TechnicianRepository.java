@@ -15,4 +15,9 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
         left join t.workshop workshop
 """)
     List<Technician> findAllWithWorkshop();
+
+    List<Technician> findByWorkshopWorkshopIdIn(List<Long> workshopIds);
+
+
 }
+

@@ -5,7 +5,7 @@
 <head>
   <title>Workshop</title>
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
-  <script src="/js/admin/workshop.js" type="module"></script>
+  <script src="/js/workShopOwner/workshop.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerWorkshopOwner(${pages}, ${workshopOwner}, ${numberBenches}, ${numberActiveBenches})}"></header>
@@ -19,7 +19,6 @@
       <tr>
         <th>Workshop</th>
         <th>Location</th>
-        <th>Owner</th>
         <th></th>
       </tr>
       </thead>
@@ -27,7 +26,6 @@
       <tr th:each="workshop: ${workshops}">
         <td th:text="${workshop.getName()}"></td>
         <td th:text="${workshop.getLocation()}"></td>
-        <td th:text="${workshop.getOwner().getFirstName()} + ' ' + ${workshop.getOwner().getLastName()}"></td>
         <td>⋮</td>
       </tr>
 
@@ -44,10 +42,7 @@
       </div>
       <div class="mb-3">
         <label for="owner" class="form-label">Workshop Owner</label>
-        <select class="form-select" id="owner"  required>
-          <option disabled>Select Owner</option>
-          <option th:each="workshopOwner : ${workshopOwners}" th:value="${workshopOwner.getUserId()}" th:text="${workshopOwner.getFirstName()} + ' ' + ${workshopOwner.getLastName()}"/>
-        </select>
+        <input type="text" class="form-control" id="owner" th:value="${workshopOwner}" readonly>
       </div>
       <div class="mb-3">
         <label for="location" class="form-label">Workshop Location</label>

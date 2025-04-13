@@ -34,4 +34,9 @@ public class TechnicianService {
     public List<Technician> getAllTechniciansWithWorkshop() {
         return technicianRepository.findAllWithWorkshop();
     }
+
+    public List<Technician> getTechniciansByOwnerWorkshops(List<Long> workshopIds) {
+        return technicianRepository.findByWorkshopWorkshopIdIn(workshopIds);
+    }
+
 }
