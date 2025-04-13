@@ -83,9 +83,13 @@ public class WorkShopOwnerController {
                 .map(owner -> new WorkshopOwnerViewModel(owner.getUserId(), owner.getFirstName(), owner.getLastName()))
                 .orElseThrow();
 
+        Long ownerId = user.getUserId();
+        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(ownerId);
+        List<Long> workshopIds = workshops.stream().map(WorkShop::getWorkshopId).toList();
+        List<Technician> technicians = technicianService.getTechniciansByOwnerWorkshops(workshopIds);
+
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
-        model.addAttribute("customers", customerService.getAllCustomers());
-        model.addAttribute("technicians", technicianService.getAllTechniciansWithWorkshop());
+        model.addAttribute("technicians", technicians);
         model.addAttribute("pages", "customers");
         model.addAttribute("title", "Customers");
         return "workShopOwner/workShopOwnerUsers";
@@ -115,27 +119,6 @@ public class WorkShopOwnerController {
         ebikeService.deleteEBike(id);
         return "redirect:/workshopowner/workShopOwnerBikes";
     }
-
-//    @GetMapping("/workshop")
-//    public String showWorkshop(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
-//        if (user == null) {
-//            return "redirect:/login";
-//        }
-//
-//        WorkshopOwnerViewModel workshopOwner = workshopOwnerService.getWorkshopOwnerByUserId(user.getUserId())
-//                .map(owner -> new WorkshopOwnerViewModel(owner.getUserId(), owner.getFirstName(), owner.getLastName()))
-//                .orElseThrow();
-//
-//        model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
-//        model.addAttribute("pages", "workshop");
-//        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
-//        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
-//
-//        model.addAttribute("workshopOwners", workshopOwnerService.getAllWorkshopOwner());
-//        model.addAttribute("workshops", workshopService.findAll());
-//
-//        return "/workshopowner/workshopownerworkshop";
-//    }
 
     @GetMapping("/workshop")
     public String showWorkshops(@AuthenticationPrincipal UserDetailsImpl user, Model model) {

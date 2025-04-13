@@ -3,7 +3,7 @@
       xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Benches</title>
+    <title>Technicians</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
 </head>
 <body>
@@ -28,15 +28,14 @@
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>
-                            <strong th:text="${technic.firstName} + ' ' + ${technic.lastName}">Bike 1</strong><br>
-                            <small class="text-muted" th:text="'#' + ${technic.userId}">#34563</small>
+                            <strong th:text="${technic.firstName} + ' ' + ${technic.lastName}">John Doe</strong><br>
+                            <small class="text-muted" th:text="'#' + ${technic.userId}">#12345</small>
                         </div>
                     </div>
                 </td>
-                <td th:text="${technic.workshop.name}">120W</td>
-                <td th:text="${technic.workshop.location}">85%</td>
-                <td th:text="${technic.trainingDate}">21,68Nm</td>
-
+                <td th:text="${technic.workshop.name}">Workshop Name</td>
+                <td th:text="${technic.workshop.location}">Workshop Location</td>
+                <td th:text="${technic.trainingDate}">2022-01-15</td>
                 <td>
                     <i class="bi bi-three-dots-vertical"></i>
                 </td>

@@ -13,6 +13,4 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     boolean existsByEmailIgnoreCase(final String email);
 
-//    @Query("SELECT u FROM User u WHERE u.userRole = :role AND u.workshop.id = :workshopId")
-//    List<User> findTechniciansByWorkshopId(@Param("role") Role role, @Param("workshopId") Long workshopId);
 }
