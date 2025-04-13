@@ -3,14 +3,13 @@
       xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Benches</title>
+    <title>Administrators and Technicians</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
 <div class="container mt-4">
     <h2>All Administrators</h2>
-    <!-- Table -->
     <div class="table-responsive mt-3">
         <table class="table table-hover align-middle">
             <thead class="table-light">
@@ -26,12 +25,12 @@
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>
-                            <strong th:text="${workshopOwner.firstName} + ' ' + ${workshopOwner.lastName}">Bike 1</strong><br>
-                            <small class="text-muted" th:text="'#' + ${workshopOwner.userId}">#34563</small>
+                            <strong th:text="${workshopOwner.firstName} + ' ' + ${workshopOwner.lastName}">Name</strong><br>
+                            <small class="text-muted" th:text="'#' + ${workshopOwner.userId}">#ID</small>
                         </div>
                     </div>
                 </td>
-                <td th:text="${workshopOwner.email}">85%</td>
+                <td th:text="${workshopOwner.email}">Email</td>
                 <td>
                     <i class="bi bi-three-dots-vertical"></i>
                 </td>
@@ -41,7 +40,6 @@
     </div>
 
     <h2>All Technicians</h2>
-    <!-- Table -->
     <div class="table-responsive mt-3">
         <table class="table table-hover align-middle">
             <thead class="table-light">
@@ -59,15 +57,14 @@
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>
-                            <strong th:text="${technic.firstName} + ' ' + ${technic.lastName}">Bike 1</strong><br>
-                            <small class="text-muted" th:text="'#' + ${technic.userId}">#34563</small>
+                            <strong th:text="${technic.firstName} + ' ' + ${technic.lastName}">Name</strong><br>
+                            <small class="text-muted" th:text="'#' + ${technic.userId}">#ID</small>
                         </div>
                     </div>
                 </td>
-                <td th:text="${technic.workshop.name}">120W</td>
-                <td th:text="${technic.workshop.location}">85%</td>
-                <td th:text="${technic.trainingDate}">21,68Nm</td>
-
+                <td th:text="${technic.workshop != null ? technic.workshop.name : 'Unassigned'}">Workshop</td>
+                <td th:text="${technic.workshop != null ? technic.workshop.location : 'N/A'}">Location</td>
+                <td th:text="${technic.trainingDate}">Training Date</td>
                 <td>
                     <i class="bi bi-three-dots-vertical"></i>
                 </td>

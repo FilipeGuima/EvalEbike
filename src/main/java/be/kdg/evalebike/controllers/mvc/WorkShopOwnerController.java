@@ -73,7 +73,7 @@ public class WorkShopOwnerController {
         return "workShopOwner/workShopOwnerDashboard";
     }
 
-    @GetMapping("/customers")
+    @GetMapping("/technicians")
     public String showCustomers(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
             return "redirect:/login";
@@ -84,10 +84,13 @@ public class WorkShopOwnerController {
                 .orElseThrow();
 
         Long ownerId = user.getUserId();
-        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(ownerId);
+        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(ownerId); // Fetch workshops for the owner
         List<Long> workshopIds = workshops.stream().map(WorkShop::getWorkshopId).toList();
         List<Technician> technicians = technicianService.getTechniciansByOwnerWorkshops(workshopIds);
+        List<Technician> unassignedTechnicians = technicianService.getUnassignedTechnicians();
 
+        model.addAttribute("unassignedTechnicians", unassignedTechnicians);
+        model.addAttribute("workshops", workshops); // Add workshops to the model
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("technicians", technicians);
         model.addAttribute("pages", "customers");
@@ -173,5 +176,29 @@ public class WorkShopOwnerController {
         } else {
             return "redirect:/login";
         }
+    }
+
+    @GetMapping("/technicians/unassigned")
+    public String showUnassignedTechnicians(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        WorkshopOwnerViewModel workshopOwner = workshopOwnerService.getWorkshopOwnerByUserId(user.getUserId())
+                .map(owner -> new WorkshopOwnerViewModel(owner.getUserId(), owner.getFirstName(), owner.getLastName()))
+                .orElseThrow();
+
+        List<Technician> unassignedTechnicians = technicianService.getUnassignedTechnicians();
+
+        model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
+        model.addAttribute("unassignedTechnicians", unassignedTechnicians);
+        model.addAttribute("pages", "technicians");
+        return "workShopOwner/workShopOwnerUsers";
+    }
+
+    @PostMapping("/technicians/assign")
+    public String assignTechnicianToWorkshop(@RequestParam Long technicianId, @RequestParam Long workshopId) {
+        technicianService.assignTechnicianToWorkshop(technicianId, workshopId);
+        return "redirect:/workshopowner/technicians";
     }
 }

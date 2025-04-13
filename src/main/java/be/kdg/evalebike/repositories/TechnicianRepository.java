@@ -20,7 +20,5 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
 
     List<Technician> findByWorkshopWorkshopIdIn(List<Long> workshopIds);
 
-    @Query("SELECT u FROM User u JOIN Technician t ON u.userId = t.userId JOIN WorkShop w ON t.workshop.workshopId = w.workshopId WHERE w.workshopId = :workshopId")
-    List<Technician> findByWorkshopId(@Param("workshopId") Long workshopId);
 }
 
