@@ -9,38 +9,7 @@
 <body>
 <header th:replace="~{fragments/header :: headerWorkshopOwner(${pages}, ${workshopOwner}, ${numberBenches}, ${numberActiveBenches})}"></header>
 <div class="container mt-4">
-    <h2>All Administrators</h2>
-    <!-- Table -->
-    <div class="table-responsive mt-3">
-        <table class="table table-hover align-middle">
-            <thead class="table-light">
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="workshopOwner : ${workshopOwners}">
-                <td>
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-person-circle me-2"></i>
-                        <div>
-                            <strong th:text="${workshopOwner.firstName} + ' ' + ${workshopOwner.lastName}">Bike 1</strong><br>
-                            <small class="text-muted" th:text="'#' + ${workshopOwner.userId}">#34563</small>
-                        </div>
-                    </div>
-                </td>
-                <td th:text="${workshopOwner.email}">85%</td>
-                <td>
-                    <i class="bi bi-three-dots-vertical"></i>
-                </td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <h2>All Technicians</h2>
+    <h2>Your Technicians</h2>
     <!-- Table -->
     <div class="table-responsive mt-3">
         <table class="table table-hover align-middle">

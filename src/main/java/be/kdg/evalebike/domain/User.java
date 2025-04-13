@@ -26,6 +26,7 @@ public abstract class User {
     public User() {
     }
 
+
     abstract void testReport();
     abstract void downloadReport();
 
