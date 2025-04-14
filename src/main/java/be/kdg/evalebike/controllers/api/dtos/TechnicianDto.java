@@ -8,6 +8,7 @@ public record TechnicianDto(
         String firstName,
         String lastName,
         LocalDate trainingDate,
-        WorkshopDto workshop
+        WorkshopDto workshop,
+        Boolean authorized
 ) {
 }

@@ -22,12 +22,14 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="workshopOwner : ${workshopOwners}">
+            <tr th:each="workshopOwner : ${workshopOwners}" class="clickable-row-workshopOwner" th:data-id="${workshopOwner.userId}">
                 <td>
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>
-                            <strong th:text="${workshopOwner.firstName} + ' ' + ${workshopOwner.lastName}">Bike 1</strong><br>
+                            <strong th:text="${workshopOwner.firstName} + ' ' + ${workshopOwner.lastName}">Workshop Owner</strong><br>
+                            <span th:classappend="${workshopOwner.authorized == false ? 'text-danger' : 'd-none'}">- Awaiting Approval</span>
+                            <br>
                             <small class="text-muted" th:text="'#' + ${workshopOwner.userId}">#34563</small>
                         </div>
                     </div>
@@ -55,7 +57,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="technic : ${technicians}"  class="clickable-row" th:data-id="${technic.userId}">
+            <tr th:each="technic : ${technicians}"  class="clickable-row-technician" th:data-id="${technic.userId}">
                 <td>
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>

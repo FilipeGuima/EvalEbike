@@ -1,9 +1,11 @@
 package be.kdg.evalebike.services;
 
+import be.kdg.evalebike.domain.WorkShop;
 import be.kdg.evalebike.domain.WorkShopOwner;
 import be.kdg.evalebike.repositories.WorkshopOwnerRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,5 +23,20 @@ public class WorkshopOwnerService {
 
     public List<WorkShopOwner> getAllWorkshopOwner() {
         return workshopOwnerRepository.findAll();
+    }
+
+    public boolean approveWorkshopOwner(long workshopOwnerId) {
+        var workShopOwnerOptional = workshopOwnerRepository.findById(workshopOwnerId);
+        if (workShopOwnerOptional.isEmpty()) {
+            return false;
+        }
+        var workShopOwner = workShopOwnerOptional.get();
+        workShopOwner.setAuthorized(true);
+        workshopOwnerRepository.save(workShopOwner);
+        return true;
+    }
+
+    public Optional<WorkShopOwner> getWorkshopOwnerWithWorkshops(long workshopOwnerId) {
+        return workshopOwnerRepository.findByIdWithWorkshops(workshopOwnerId);
     }
 }

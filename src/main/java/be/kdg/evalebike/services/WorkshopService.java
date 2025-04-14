@@ -3,6 +3,7 @@ package be.kdg.evalebike.services;
 import be.kdg.evalebike.domain.WorkShop;
 import be.kdg.evalebike.repositories.WorkshopRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -22,10 +23,12 @@ public class WorkshopService {
         return workshopRepository.findAll();
     }
 
+    @Transactional
     public WorkShop addWorkshop(WorkShop workshop) {
         return workshopRepository.save(workshop);
     }
 
+    @Transactional
     public void deleteWorkshop(Long workshopId) {
         workshopRepository.deleteById(workshopId);
     }

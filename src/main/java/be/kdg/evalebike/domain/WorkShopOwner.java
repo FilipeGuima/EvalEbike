@@ -10,7 +10,7 @@ import java.util.List;
 @Table(name = "workshopOwner")
 @PrimaryKeyJoinColumn(name = "userId")
 public class WorkShopOwner extends User {
-    @OneToMany(mappedBy = "owner", orphanRemoval = true)
+    @OneToMany(orphanRemoval = true)
     private List<WorkShop> workShops;
 
     public WorkShopOwner(String firstName, String lastName, String emailString, String password) {
@@ -21,15 +21,19 @@ public class WorkShopOwner extends User {
         super();
     }
 
-
     @Override
     void testReport() {
-
     }
 
     @Override
     void downloadReport() {
-
     }
 
+    public List<WorkShop> getWorkShops() {
+        return workShops;
+    }
+
+    public void setWorkShops(List<WorkShop> workShops) {
+        this.workShops = workShops;
+    }
 }
