@@ -1,7 +1,6 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const rows = document.querySelectorAll(".clickable-row-technician");
-
-    rows.forEach(row => {
+window.onload = function () {
+    const technicianRows = document.querySelectorAll(".clickable-row-technician");
+    technicianRows.forEach(row => {
         row.addEventListener("click", async function () {
             const technicianId = row.getAttribute("data-id");
             if (!technicianId) return;
@@ -12,8 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const technician = await response.json();
                 sessionStorage.setItem("selectedTechnician", JSON.stringify(technician));
-                console.log(technician)
-                if (technician.authorized == false){
+                if (!technician.authorized) {
                     window.location.href = "/admin/approvetechnician";
                 } else {
                     window.location.href = "/admin/technician";
@@ -24,9 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    const rowsWorkshopOwner = document.querySelectorAll(".clickable-row-workshopOwner");
-
-    rowsWorkshopOwner.forEach(row => {
+    const ownerRows = document.querySelectorAll(".clickable-row-workshopOwner");
+    ownerRows.forEach(row => {
         row.addEventListener("click", async function () {
             const workshopOwnerId = row.getAttribute("data-id");
             if (!workshopOwnerId) return;
@@ -37,15 +34,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const workshopOwner = await response.json();
                 sessionStorage.setItem("selectedWorkshopOwner", JSON.stringify(workshopOwner));
-                console.log(workshopOwner)
-                if (workshopOwner.authorized == false){
+                if (!workshopOwner.authorized) {
                     window.location.href = "/admin/approveworkshopowner";
                 } else {
                     window.location.href = "/admin/workshopowner";
                 }
             } catch (error) {
-                console.error("Error fetching technician data:", error);
+                console.error("Error fetching workshop owner data:", error);
             }
         });
     });
-});
+};

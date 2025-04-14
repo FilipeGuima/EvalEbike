@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <title>Accept User</title>
+    <title>Approve Admin</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
-    <script src="/js/admin/workshopOwnerApprove .js" type="module"></script>
+    <script src="/js/admin/workshopOwnerApprove.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin('users', ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
@@ -46,7 +46,7 @@
                 <div class="col">
                     <div class="card">
                         <div class="card-body">
-                            <button type="submit" class="btn btn-primary" id="confirmTechnician">Confirm Approval</button>
+                            <button type="submit" class="btn btn-primary" id="confirmWorkshopOwner">Confirm Approval</button>
                         </div>
                     </div>
                 </div>

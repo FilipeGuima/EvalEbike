@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const workshopOwnerData = sessionStorage.getItem("selectedTechnician");
+    const workshopOwnerData = sessionStorage.getItem("selectedWorkshopOwner");
 
     if (!workshopOwnerData) {
         console.error("No technician data found");
@@ -22,4 +22,5 @@ document.addEventListener("DOMContentLoaded", function () {
             window.history.back();
         });
     }
+
 });

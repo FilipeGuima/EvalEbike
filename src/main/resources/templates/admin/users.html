@@ -3,7 +3,7 @@
       xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Benches</title>
+    <title>Users</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
     <script src="/js/admin/users.js" type="module"></script>
 </head>
@@ -27,7 +27,7 @@
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>
-                            <strong th:text="${workshopOwner.firstName} + ' ' + ${workshopOwner.lastName}">Workshop Owner</strong><br>
+                            <strong th:text="${workshopOwner.firstName} + ' ' + ${workshopOwner.lastName}">Workshop Owner</strong>
                             <span th:classappend="${workshopOwner.authorized == false ? 'text-danger' : 'd-none'}">- Awaiting Approval</span>
                             <br>
                             <small class="text-muted" th:text="'#' + ${workshopOwner.userId}">#34563</small>
