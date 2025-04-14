@@ -92,7 +92,6 @@ public class TestService {
         }
     }
 
-
     public Test getTest(long testId) {return testRepository.findById(testId).get();}
 
     public void deleteTest(long testId) {testRepository.deleteById(testId);}
@@ -101,4 +100,8 @@ public class TestService {
         return testRepository.findByIdWithReport(testId);
     }
 
+    public Test getTestById(Long testId) {
+        return testRepository.findById(testId)
+                .orElseThrow(() -> new RuntimeException("Test not found with id: " + testId));
+    }
 }
