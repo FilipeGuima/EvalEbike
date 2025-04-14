@@ -71,4 +71,12 @@ public class TestBench {
     public void setCreationDate(LocalDate creationDate) {
         this.creationDate = creationDate;
     }
+
+    public List<Test> getTestReports() {
+        return testReports;
+    }
+
+    public void setTestReports(List<Test> testReports) {
+        this.testReports = testReports;
+    }
 }

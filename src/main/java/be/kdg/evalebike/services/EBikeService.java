@@ -49,4 +49,7 @@ public class EBikeService {
 
     public Ebike getEbikebyIdWithEBikeModel(Long ebikeId) {return ebikeRepository.findbyIdWithEBikeModel(ebikeId);}
 
+    public List<Test> getActiveTestsInOwnerWorkshops(Long ownerId) {
+        return ebikeRepository.findActiveTestsInOwnerWorkshops(ownerId);
+    }
 }

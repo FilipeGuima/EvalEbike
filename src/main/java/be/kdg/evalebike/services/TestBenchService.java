@@ -8,6 +8,7 @@ import be.kdg.evalebike.domain.WorkShop;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class TestBenchService {
@@ -33,7 +34,7 @@ public class TestBenchService {
         return testBenchRepository.findByWorkshop(workshop);
     }
 
-    public List<TestBench> getActiveTestBenchesByWorkshop(WorkShop workshop) {
-        return testBenchRepository.findByWorkshopAndBenchStatus(workshop, BenchStatus.ACTIVE);
+    public List<TestBench> getDetailedTestBenchesByWorkshopIds(List<Long> workshopIds) {
+        return testBenchRepository.findDetailedByWorkshopIds(workshopIds);
     }
 }

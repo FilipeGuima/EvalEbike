@@ -1,16 +1,12 @@
 package be.kdg.evalebike.controllers.mvc;
 
-import be.kdg.evalebike.controllers.api.dtos.NewWorkshopDto;
-import be.kdg.evalebike.controllers.mvc.viewmodels.AdminViewModel;
 import be.kdg.evalebike.controllers.mvc.viewmodels.WorkshopOwnerViewModel;
 import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
 import be.kdg.evalebike.services.WorkshopOwnerService;
-import jakarta.validation.Valid;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -84,13 +80,13 @@ public class WorkShopOwnerController {
                 .orElseThrow();
 
         Long ownerId = user.getUserId();
-        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(ownerId); // Fetch workshops for the owner
+        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(ownerId);
         List<Long> workshopIds = workshops.stream().map(WorkShop::getWorkshopId).toList();
         List<Technician> technicians = technicianService.getTechniciansByOwnerWorkshops(workshopIds);
         List<Technician> unassignedTechnicians = technicianService.getUnassignedTechnicians();
 
         model.addAttribute("unassignedTechnicians", unassignedTechnicians);
-        model.addAttribute("workshops", workshops); // Add workshops to the model
+        model.addAttribute("workshops", workshops);
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("technicians", technicians);
         model.addAttribute("pages", "customers");
@@ -103,16 +99,19 @@ public class WorkShopOwnerController {
         if (user == null) {
             return "redirect:/login";
         }
+
         WorkshopOwnerViewModel workshopOwner = workshopOwnerService.getWorkshopOwnerByUserId(user.getUserId())
                 .map(owner -> new WorkshopOwnerViewModel(owner.getUserId(), owner.getFirstName(), owner.getLastName()))
                 .orElseThrow();
 
+        List<Test> activeTests = ebikeService.getActiveTestsInOwnerWorkshops(workshopOwner.id());
+        if (activeTests == null) {
+            activeTests = List.of();
+        }
+
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("pages", "bikes");
-   //       model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
-   //     model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
-        model.addAttribute("bikes", ebikeService.getAllEBikesWithEBikeModel());
-
+        model.addAttribute("activeTests", activeTests);
         model.addAttribute("title", "Bikes");
         return "workShopOwner/workShopOwnerBikes";
     }
@@ -144,22 +143,29 @@ public class WorkShopOwnerController {
         return "workShopOwner/workShopOwnerWorkshop";
     }
 
-
-
     @GetMapping("/benches")
     public String showBenches(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
             return "redirect:/login";
-        } Optional<WorkShopOwner> workshopOwner = workshopOwnerService.getWorkshopOwnerByUserId(user.getUserId());
-        if (workshopOwner.isPresent()) {
-
-            model.addAttribute("workshopOwner", workshopOwner.get());
-            model.addAttribute("pages", "benches");
-            model.addAttribute("title", "Benches");
-            return "workShopOwner/workShopOwnerBenches";
-        } else {
-            return "redirect:/login";
         }
+
+        WorkshopOwnerViewModel workshopOwner = workshopOwnerService.getWorkshopOwnerByUserId(user.getUserId())
+                .map(owner -> new WorkshopOwnerViewModel(owner.getUserId(), owner.getFirstName(), owner.getLastName()))
+                .orElseThrow();
+
+        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(workshopOwner.id());
+        List<Long> workshopIds = workshops.stream()
+                .map(WorkShop::getWorkshopId)
+                .toList();
+        List<TestBench> testBenches = testBenchService.getDetailedTestBenchesByWorkshopIds(workshopIds);
+
+        model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
+        model.addAttribute("testBenches", testBenches);
+        model.addAttribute("pages", "benches");
+        model.addAttribute("title", "Benches");
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+        return "workShopOwner/workShopOwnerBenches";
     }
 
     @GetMapping("/activeBenches")
