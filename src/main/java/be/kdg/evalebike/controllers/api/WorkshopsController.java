@@ -42,9 +42,9 @@ public class WorkshopsController {
     }
 
 
-    @GetMapping("/{workshopName}")
-    public ResponseEntity<List<WorkshopSearchDto>> getCustomerByName(@PathVariable("workshopName") String nameSearch) {
-        return workshopService.getWorkshopsByName(nameSearch)
+    @GetMapping()
+    public ResponseEntity<List<WorkshopSearchDto>> getWorkshopByName(@RequestParam String search) {
+        return workshopService.getWorkshopsByName(search)
                 .map(workshopList -> {
                     List<WorkshopSearchDto> workshopDtos = workshopList.stream()
                             .map(workshop -> new WorkshopSearchDto(
@@ -54,4 +54,18 @@ public class WorkshopsController {
                 })
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
+
+    @GetMapping("/{workshopOwnerId}")
+    public ResponseEntity<List<WorkshopSearchDto>> getWorkshopsByOwner(@PathVariable("workshopOwnerId") Long workshopOwnerId) {
+        return workshopService.getWorkshopsByWorkshopOwner(workshopOwnerId)
+                .map(workshopList -> {
+                    List<WorkshopSearchDto> workshopDtos = workshopList.stream()
+                            .map(workshop -> new WorkshopSearchDto(
+                                    workshop.getWorkshopId(),
+                                    workshop.getName())).collect(Collectors.toList());
+                    return ResponseEntity.ok(workshopDtos);
+                })
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
 }

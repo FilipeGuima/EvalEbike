@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const query = searchInput.value.trim();
         console.log('Workshop search input:', query);  // Log search input
         if (query.length > 0) {
-            fetch(`/api/workshops/${query}`)
+            fetch(`/api/workshops?search=${query}`)
                 .then(response => response.json())
                 .then(data => {
                     searchDropdown.innerHTML = "";

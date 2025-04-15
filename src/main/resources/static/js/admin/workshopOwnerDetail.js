@@ -12,8 +12,22 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("firstNameOwner").textContent = workshopOwner.firstName;
     document.getElementById("lastNameOwner").textContent = workshopOwner.lastName;
     document.getElementById("emailOwner").textContent = workshopOwner.email;
-    document.getElementById("workshopOwner").textContent = workshopOwner.workshop ? workshopOwner.workshop.name : "-";
+    var workshops = document.getElementById("workshopOwner");
 
+    fetch(`/api/workshops/${workshopOwner.userId}`)
+         .then(response => response.json())
+         .then(data => {
+             workshops.innerHTML = "";
+             if (data.length > 0) {
+                data.forEach( workshop => {
+                    const item = document.createElement("p")
+                    item.textContent = `${workshop.name}`;
+                    workshops.appendChild(item);
+                })
+             } else {
+                 workshops.textContent = "-";
+             }
+         });
     const backButton = document.querySelector(".hBack");
 
     if (backButton) {
@@ -22,5 +36,6 @@ document.addEventListener("DOMContentLoaded", function () {
             window.history.back();
         });
     }
+
 
 });

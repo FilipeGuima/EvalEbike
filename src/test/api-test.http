@@ -35,4 +35,11 @@ Cookie: JSESSIONID=4DF94D03B0BD0E295D7548DA74381326
 }
 
 ###
-GET http://localhost:8080/api/workshops/b
+GET http://localhost:8080/api/workshops?search=b
+Accept: application/json
+Cookie: JSESSIONID=B09B93EEA1BE84C2AE4C9AE2FAD3E3AD
+
+###
+GET http://localhost:8080/api/workshops/5
+Content-Type: application/json
+Cookie: JSESSIONID=B09B93EEA1BE84C2AE4C9AE2FAD3E3AD

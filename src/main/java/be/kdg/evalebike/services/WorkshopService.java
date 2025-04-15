@@ -35,5 +35,8 @@ public class WorkshopService {
 
     public Optional<List<WorkShop>> getWorkshopsByName(String name) { return workshopRepository.findAllByNameContainingIgnoreCase(name);}
 
+    public Optional<List<WorkShop>> getWorkshopsByWorkshopOwner(Long workshopOwnerId) {
+        return workshopRepository.findAllByOwner(workshopOwnerId);
+    }
 }
 
