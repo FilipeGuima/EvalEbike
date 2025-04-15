@@ -2,6 +2,7 @@ package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.BikeEvaluation;
 import be.kdg.evalebike.domain.TestReport;
+import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.repositories.BikeEvaluationRepository;
 import be.kdg.evalebike.repositories.TestReportRepository;
 import org.slf4j.Logger;
@@ -69,11 +70,11 @@ public class TestReportService {
 
                 // Get the binary data (byte array) from the response
                 byte[] fileData = response.getBody();
-
-                // Save file to disk
-                Path filePath = Paths.get(filename);
-                Files.write(filePath, fileData);
-                System.out.println("File saved: " + filePath.toAbsolutePath());
+//
+//                // Save file to disk
+//                Path filePath = Paths.get(filename);
+//                Files.write(filePath, fileData);
+//                System.out.println("File saved: " + filePath.toAbsolutePath());
 
                 // Process CSV
                 InputStreamReader reader = new InputStreamReader(new ByteArrayInputStream(fileData));
@@ -102,9 +103,11 @@ public class TestReportService {
                     bikeEvaluation.setVerticalInclination(Double.parseDouble(record.get("verticalInclination")));
                     bikeEvaluation.setLoadPower(Integer.parseInt(record.get("loadPower")));
                     bikeEvaluation.setStatusPlug(Boolean.parseBoolean(record.get("statusPlug")));
+                    bikeEvaluation.setTimeStamp(record.get("timestamp"));
 
                     bikeEvaluation.setTestReport(testReport);
                     bikeEvaluationRepository.save(bikeEvaluation);
+                    testService.updateTestStatus( testReport.getTest().getTestID(), TestStatus.COMPLETED);
                 }
 
                 return ResponseEntity.ok("Report saved successfully as " + filename);

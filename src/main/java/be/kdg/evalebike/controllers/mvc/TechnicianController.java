@@ -37,6 +37,7 @@ public class TechnicianController {
     public String customerDetails(Model model) {
         Technician technician = technicianService.getTechnicianById(1L).orElse(new Technician());
         model.addAttribute("Technician", technician);
+        model.addAttribute("pages", "customers");
         return "/technician/addCustomer";
     }
 
@@ -63,6 +64,7 @@ public class TechnicianController {
     public String viewCustomers(Model model) {
         List<Customer> customers = customerService.getAllCustomers();
         model.addAttribute("customers", customers);
+        model.addAttribute("pages", "customers");
         return "/technician/yourCustomer";
     }
 
@@ -120,7 +122,7 @@ public class TechnicianController {
 
     @GetMapping("/bikes")
     public String getAllEBike(@RequestParam(defaultValue = "1") int page, Model model) {
-        List<Ebike> bikes = eBikeService.getAllEbikes();
+        List<Ebike> bikes = eBikeService.getAllEBikesWithEBikeModel();
         int pageSize = 10; // bikes per page
 
         if (bikes.isEmpty()) {

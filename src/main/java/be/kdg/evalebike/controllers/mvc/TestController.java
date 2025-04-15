@@ -44,7 +44,7 @@ public class TestController {
         test.setDate(LocalDate.now());
         test.setStatus(TestStatus.NOT_STARTED);
 
-        model.addAttribute("page", "test");
+        model.addAttribute("pages", "test");
         model.addAttribute("newTest", test);
         return "technician/preTestCheck";
     }

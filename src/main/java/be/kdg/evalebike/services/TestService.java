@@ -3,6 +3,7 @@ package be.kdg.evalebike.services;
 import be.kdg.evalebike.controllers.mvc.TestController;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Test;
+import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.repositories.EBikeRepository;
 import be.kdg.evalebike.repositories.TestRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -34,6 +35,8 @@ public class TestService {
         this.testRepository = testRepository;
         this.restTemplate = restTemplate;
     }
+
+    public void updateTestStatus(long testId, TestStatus status){ testRepository.updateTestStatus(testId, status);}
 
     @Transactional
     public Test addTest(Test test) {
