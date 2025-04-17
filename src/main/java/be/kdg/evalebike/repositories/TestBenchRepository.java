@@ -15,6 +15,12 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Long> {
        select tb from TestBench tb
        left join fetch tb.workshop workshop
 """)
-    List<TestBench> findAllWithWorkshops();
-    List<TestBench> findByBenchStatus(BenchStatus benchStatus);
+    List<TestBench> findAllWithWorkshop();
+
+    @Query("""
+       select tb from TestBench tb
+       left join fetch tb.workshop workshop
+       where tb.benchStatus = :benchStatus
+""")
+    List<TestBench> findByBenchStatusWithWorkshop(BenchStatus benchStatus);
 }

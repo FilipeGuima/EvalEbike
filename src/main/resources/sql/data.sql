@@ -47,7 +47,7 @@ VALUES
 -- Insert into test_bench
 INSERT INTO public.test_bench (bench_status, creation_date, workshop_workshop_id)
 VALUES
-    (1, '2023-10-01', 1);
+    (0, '2023-10-01', 1);
 
 
 INSERT INTO public.test (date, pre_test, e_bike_ebike_id, technician_user_id, test_bench_serial_number, test_id, status)
