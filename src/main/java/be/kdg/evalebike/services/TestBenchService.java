@@ -17,7 +17,7 @@ public class TestBenchService {
     }
 
     public List<TestBench> getAllBenches() {
-        return testBenchRepository.findAll();
+        return testBenchRepository.findAllWithWorkshops();
     }
 
     public Optional<TestBench> getBenchById(Long id) {
