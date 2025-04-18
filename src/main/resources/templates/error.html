@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Error</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+</head>
+<body>
+
+<div class="container-fluid px-4">
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-exclamation-triangle me-1"></i>
+            Error Details
+        </div>
+        <div class="card-body">
+            <div class="alert alert-danger">
+                <h4 class="alert-heading">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    Error <span th:text="${status}"></span>
+                </h4>
+                <p><strong>Path:</strong> <span th:text="${path}"></span></p>
+                <p><strong>Error:</strong> <span th:text="${error}"></span></p>
+                <p><strong>Message:</strong> <span th:text="${message}"></span></p>
+                <hr>
+                <p class="mb-0">Please try again or contact support if the problem persists.</p>
+            </div>
+            <a href="javascript:history.back()" class="btn btn-primary">
+                <i class="fas fa-arrow-left me-1"></i>
+                Go Back
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

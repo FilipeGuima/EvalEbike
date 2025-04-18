@@ -4,13 +4,12 @@ import jakarta.persistence.*;
 
 import java.util.List;
 
-//@Entity
-//@Table(name = "workshopOwner")
+
 @Entity
 @Table(name = "workshopOwner")
 @PrimaryKeyJoinColumn(name = "userId")
 public class WorkShopOwner extends User {
-    @OneToMany(orphanRemoval = true)
+    @OneToMany(mappedBy = "owner", orphanRemoval = true)
     private List<WorkShop> workShops;
 
     public WorkShopOwner(String firstName, String lastName, String emailString, String password) {
@@ -25,10 +24,6 @@ public class WorkShopOwner extends User {
     void testReport() {
     }
 
-    @Override
-    void downloadReport() {
-    }
-
     public List<WorkShop> getWorkShops() {
         return workShops;
     }
@@ -36,4 +31,13 @@ public class WorkShopOwner extends User {
     public void setWorkShops(List<WorkShop> workShops) {
         this.workShops = workShops;
     }
+
+    @Override
+    void downloadReport() {
+    }
+
+
+
+   public Object getWorkshop() {
+        return workShops;}
 }

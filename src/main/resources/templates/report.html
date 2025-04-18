@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Report</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/admin/chart.js" type="module"></script>
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card p-3">
+                <h5>Test Report Details</h5>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Details</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Test ID</td>
+                            <td th:text="${report.testId}"></td>
+                        </tr>
+                        <tr>
+                            <td>Bicycle ID</td>
+                            <td th:text="${report.bicycleId}"></td>
+                        </tr>
+                        <tr>
+                            <td>Test Date</td>
+                            <td th:text="${#temporals.format(report.testDate, 'dd-MM-yyyy HH:mm')}"></td>
+                        </tr>
+                        <tr>
+                            <td>Test Status</td>
+                            <td th:text="${report.testStatus}"></td>
+                        </tr>
+                        <tr>
+                            <td>Battery Health</td>
+                            <td th:text="${report.batteryHealth}"></td>
+                        </tr>
+                        <tr>
+                            <td>Motor Performance</td>
+                            <td th:text="${report.motorPerformance}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

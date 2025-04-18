@@ -23,4 +23,5 @@ public interface WorkshopRepository extends JpaRepository<WorkShop, Long> {
         where owner.userId = :ownerId
 """)
     Optional<List<WorkShop>> findAllByOwner(long ownerId);
+    List<WorkShop> findByOwnerUserId(Long ownerUserId);
 }

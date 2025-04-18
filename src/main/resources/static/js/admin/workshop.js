@@ -26,7 +26,7 @@ async function addWorkshop(event){
 
     if (response.status == 201) {
         const createdWorkshop = await response.json();
-        addWorkshopTable(createdWorkshop)
+        addWorkshopTable(createdWorkshop);
     }
 
 }

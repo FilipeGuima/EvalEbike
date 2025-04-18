@@ -1,7 +1,9 @@
 package be.kdg.evalebike.repositories;
 
 import be.kdg.evalebike.domain.Technician;
+import be.kdg.evalebike.domain.User;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import be.kdg.evalebike.domain.Admin;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,4 +18,8 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
         order by t.trainingDate desc
 """)
     List<Technician> findAllWithWorkshop();
+
+    List<Technician> findByWorkshopWorkshopIdIn(List<Long> workshopIds);
+
 }
+

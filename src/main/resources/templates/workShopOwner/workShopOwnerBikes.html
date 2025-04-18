@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bikes</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerWorkshopOwner(${pages}, ${workshopOwner}, ${numberBenches}, ${numberActiveBenches})}"></header>
+
+<div class="container-fluid px-4">
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-bicycle me-1"></i>
+            Bikes That Have Completed Testing
+        </div>
+        <div class="card-body">
+            <div th:if="${activeTests != null and not activeTests.empty}">
+                <table class="table table-striped table-hover table-bordered">
+                    <thead>
+                    <tr>
+                        <th>Bike ID</th>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Chassis Number</th>
+                        <th>Assigned Technician</th>
+                        <th>Completion Date</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="test : ${activeTests}">
+                        <td th:text="${test.eBike.ebikeId}"></td>
+                        <td th:text="${test.eBike.ebikeModel.brand}"></td>
+                        <td th:text="${test.eBike.ebikeModel.model}"></td>
+                        <td th:text="${test.eBike.chassisNumber}"></td>
+                        <td th:text="${test.technician.firstName + ' ' + test.technician.lastName}"></td>
+                        <td th:text="${#temporals.format(test.date, 'dd-MM-yyyy')}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${activeTests == null or activeTests.empty}" class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>No bikes have completed testing in your workshops.
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

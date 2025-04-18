@@ -4,9 +4,11 @@ import be.kdg.evalebike.domain.BenchStatus;
 import be.kdg.evalebike.domain.TestBench;
 import be.kdg.evalebike.repositories.TestBenchRepository;
 import org.springframework.stereotype.Service;
+import be.kdg.evalebike.domain.WorkShop;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class TestBenchService {
@@ -26,5 +28,13 @@ public class TestBenchService {
 
     public List<TestBench> getBenchesActive(BenchStatus benchStatus) {
         return testBenchRepository.findByBenchStatusWithWorkshop(benchStatus);
+    }
+
+    public List<TestBench> getTestBenchesByWorkshop(WorkShop workshop) {
+        return testBenchRepository.findByWorkshop(workshop);
+    }
+
+    public List<TestBench> getDetailedTestBenchesByWorkshopIds(List<Long> workshopIds) {
+        return testBenchRepository.findDetailedByWorkshopIds(workshopIds);
     }
 }

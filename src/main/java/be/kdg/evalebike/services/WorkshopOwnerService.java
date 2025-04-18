@@ -39,4 +39,13 @@ public class WorkshopOwnerService {
     public Optional<WorkShopOwner> getWorkshopOwnerWithWorkshops(long workshopOwnerId) {
         return workshopOwnerRepository.findByIdWithWorkshops(workshopOwnerId);
     }
+
+    public Optional<WorkShopOwner> getWorkshopOwnerByUserId(long userId) {
+        return workshopOwnerRepository.findById(userId);
+    }
+
+    //    public List<WorkshopOwner> getTechniciansByWorkshopId(Long workshopId) {
+//        return workshopownerRepository.findTechniciansByWorkshopId(workshopId);
+//    }
+
 }

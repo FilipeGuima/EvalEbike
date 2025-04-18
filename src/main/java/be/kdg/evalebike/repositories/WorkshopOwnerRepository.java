@@ -10,6 +10,7 @@ import java.util.Optional;
 
 @Repository
 public interface WorkshopOwnerRepository extends JpaRepository<WorkShopOwner, Long> {
+    Optional<WorkShopOwner> findByUserId(Long userId);
     @Query("""
     select ws from WorkShopOwner ws
     left join fetch ws.workShops 

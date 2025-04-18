@@ -30,7 +30,7 @@ public class SecurityConfig {
                                 case ADMIN -> resp.sendRedirect("/admin");
                                 case TECHNICIAN -> resp.sendRedirect("/technician/bikes");
                                 case USER -> resp.sendRedirect("/customer");
-                                case WORKSHOP_OWNER -> resp.sendRedirect("/workshop");
+                                case WORKSHOP_OWNER -> resp.sendRedirect("/workshopowner");
                                 default -> throw new IllegalArgumentException("Invalid role: " + userDetails.getRole());
                             }
                         })

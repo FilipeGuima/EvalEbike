@@ -2,6 +2,7 @@ package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.WorkShop;
 import be.kdg.evalebike.repositories.WorkshopRepository;
+import org.hibernate.jdbc.Work;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,10 +34,11 @@ public class WorkshopService {
         workshopRepository.deleteById(workshopId);
     }
 
-    public Optional<List<WorkShop>> getWorkshopsByName(String name) { return workshopRepository.findAllByNameContainingIgnoreCase(name);}
-
-    public Optional<List<WorkShop>> getWorkshopsByWorkshopOwner(Long workshopOwnerId) {
-        return workshopRepository.findAllByOwner(workshopOwnerId);
+    public List<WorkShop> getWorkshopsByOwner(Long ownerUserId) {
+        return workshopRepository.findByOwnerUserId(ownerUserId);
     }
+
+
+
 }
 

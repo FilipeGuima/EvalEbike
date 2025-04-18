@@ -4,6 +4,7 @@ import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Test;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -35,4 +36,18 @@ LEFT JOIN FETCH ebike.ebikeModel
 """)
     Ebike findbyIdWithEBikeModel(Long ebikeId);
 
+    @Query("""
+    SELECT DISTINCT t FROM Test t
+    JOIN FETCH t.eBike e
+    JOIN FETCH e.ebikeModel m
+    JOIN FETCH t.technician tech
+    JOIN FETCH t.testBench tb
+    JOIN tb.workshop w
+    JOIN w.owner o
+    WHERE o.userId = :ownerId
+    AND t.status = 'COMPLETED'
+""")
+    List<Test> findActiveTestsInOwnerWorkshops(@Param("ownerId") Long ownerId);
+//WORKS BUT WHEN TEST IS MADE USER_ID IS NULL
 }
+

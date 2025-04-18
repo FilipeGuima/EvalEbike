@@ -45,6 +45,8 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation ("org.apache.commons:commons-csv:1.9.0")
+    implementation ("com.google.zxing:core:3.5.2")
+    implementation ("com.google.zxing:javase:3.5.2")
     implementation("org.mapstruct:mapstruct:1.6.3")
     annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
 
