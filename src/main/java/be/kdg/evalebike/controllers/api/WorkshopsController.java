@@ -30,22 +30,18 @@ public class WorkshopsController {
     @PostMapping()
     public ResponseEntity<WorkShop> addWorkshop(@RequestBody @Valid NewWorkshopDto newWorkshopDto) {
         var owner = workshopOwnerService.getWorkshopOwnerWithWorkshops(newWorkshopDto.ownerId());
-        if (newWorkshopDto.ownerId() == null) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
-        }
-
-        var owner = workshopOwnerService.getWorkshopOwner(newWorkshopDto.ownerId());
         if (owner.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+            return ResponseEntity.badRequest().build();
         }
-
         WorkShopOwner workShopOwner = owner.get();
-        WorkShop workShop = new WorkShop(newWorkshopDto.name(), newWorkshopDto.location(), workShopOwner);
 
-        workshopService.addWorkshop(workShop);
+        WorkshopDto workshopDto = new WorkshopDto(newWorkshopDto.name(), newWorkshopDto.location(), workShopOwner);
+        WorkShop workShop = new WorkShop(workshopDto.name(), workshopDto.location(), workShopOwner);
+        workshopService.addWorkshop(new WorkShop(workshopDto.name(), workshopDto.location(), workShopOwner));
 
         return new ResponseEntity<>(workShop, HttpStatus.CREATED);
     }
+
 
 
     @PostMapping("/owner")
@@ -81,7 +77,7 @@ public class WorkshopsController {
 
     @GetMapping("/{workshopOwnerId}")
     public ResponseEntity<List<WorkshopSearchDto>> getWorkshopsByOwner(@PathVariable("workshopOwnerId") Long workshopOwnerId) {
-        return workshopService.getWorkshopsByWorkshopOwner(workshopOwnerId)
+        return workshopService.getWorkshopsByOwner(workshopOwnerId)
                 .map(workshopList -> {
                     List<WorkshopSearchDto> workshopDtos = workshopList.stream()
                             .map(workshop -> new WorkshopSearchDto(

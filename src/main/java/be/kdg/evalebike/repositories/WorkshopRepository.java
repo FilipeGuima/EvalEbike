@@ -17,11 +17,6 @@ public interface WorkshopRepository extends JpaRepository<WorkShop, Long> {
 
     Optional<List<WorkShop>> findAllByOwner(WorkShopOwner owner);
 
-    @Query("""
-        select w from WorkShop w
-        left join fetch w.owner owner
-        where owner.userId = :ownerId
-""")
-    Optional<List<WorkShop>> findAllByOwner(long ownerId);
-    List<WorkShop> findByOwnerUserId(Long ownerUserId);
+
+    Optional<List<WorkShop>> findByOwnerUserId(Long ownerUserId);
 }

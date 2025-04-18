@@ -34,9 +34,14 @@ public class WorkshopService {
         workshopRepository.deleteById(workshopId);
     }
 
-    public List<WorkShop> getWorkshopsByOwner(Long ownerUserId) {
+    public Optional<List<WorkShop>> getWorkshopsByName(String name) { return workshopRepository.findAllByNameContainingIgnoreCase(name);}
+
+
+    public Optional<List<WorkShop>> getWorkshopsByOwner(Long ownerUserId) {
         return workshopRepository.findByOwnerUserId(ownerUserId);
     }
+
+
 
 
 

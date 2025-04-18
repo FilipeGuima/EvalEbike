@@ -9,6 +9,6 @@ public record NewWorkshopDto (
         @NotBlank
         String location,
         @NotNull
-        Long ownerId
+        long ownerId
 ){
 }

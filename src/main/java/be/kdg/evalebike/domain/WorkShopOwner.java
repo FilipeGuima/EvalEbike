@@ -1,5 +1,6 @@
 package be.kdg.evalebike.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -9,6 +10,7 @@ import java.util.List;
 @Table(name = "workshopOwner")
 @PrimaryKeyJoinColumn(name = "userId")
 public class WorkShopOwner extends User {
+
     @OneToMany(mappedBy = "owner", orphanRemoval = true)
     private List<WorkShop> workShops;
 
