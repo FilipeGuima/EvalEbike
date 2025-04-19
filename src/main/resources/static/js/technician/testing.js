@@ -91,6 +91,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     setTimeout(async () => {
                         await fetchTestReport(testId);
 
+                        const ebikeId = document.getElementById("bikeIdHolder").dataset.bikeid;
+
                         // Remove old button
                         button.remove();
 
@@ -99,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         completeButton.textContent = "Complete Test";
                         completeButton.className = "btn btn-success"; // Bootstrap styling if needed
                         completeButton.addEventListener("click", function () {
-                            window.location.href = "/technician/bikes"; // Redirect
+                            window.location.href = "/evaluation/" + ebikeId + "/2"; // Redirect
                         });
 
                         // Append the new button where the old one was

@@ -2,6 +2,7 @@ package be.kdg.evalebike.repositories;
 
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Test;
+import be.kdg.evalebike.domain.TestReport;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -27,6 +28,15 @@ LEFT JOIN FETCH ebike.ebikeModel
     ORDER BY test.date DESC LIMIT 1
 """)
     Optional<Test> findLastTestFromEbike(Long ebikeId);
+
+    @Query("""
+    SELECT tr FROM TestReport tr
+                JOIN FETCH tr.test t
+                JOIN FETCH t.eBike ebike
+                WHERE ebike.ebikeId = :ebikeId
+                ORDER BY t.date DESC
+""")
+    Optional<TestReport> findLastTestReportFromEbike(Long ebikeId);
 
     @Query("""
     SELECT ebike FROM Ebike ebike
