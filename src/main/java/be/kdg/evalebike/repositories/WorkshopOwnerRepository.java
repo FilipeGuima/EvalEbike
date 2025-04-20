@@ -2,6 +2,8 @@ package be.kdg.evalebike.repositories;
 
 import be.kdg.evalebike.domain.WorkShopOwner;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -9,4 +11,7 @@ import java.util.Optional;
 @Repository
 public interface WorkshopOwnerRepository extends JpaRepository<WorkShopOwner, Long> {
     Optional<WorkShopOwner> findByUserId(Long userId);
+
+    @Query("SELECT w FROM WorkShopOwner w JOIN FETCH w.workShops WHERE w.userId = :id")
+    WorkShopOwner findByIdWithWorkShops(@Param("id") Long id);
 }

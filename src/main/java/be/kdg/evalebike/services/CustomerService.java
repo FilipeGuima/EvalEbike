@@ -30,6 +30,10 @@ public class CustomerService {
         return customerRepository.findById(id);
     }
 
+    public Optional<Customer> getCustomerWithEbikesById(Long id) {
+        return customerRepository.findByIdWithEbikes(id);
+    }
+
     @Transactional
     public Optional<List<Customer>> getCustomersByName(String nameSearch) {
         return customerRepository.findCustomersByFirstNameOrLastNameContainingIgnoreCase(nameSearch, nameSearch);

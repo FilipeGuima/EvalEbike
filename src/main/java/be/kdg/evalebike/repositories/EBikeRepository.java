@@ -15,6 +15,9 @@ public interface EBikeRepository extends JpaRepository<Ebike, Long> {
 
     List<Ebike> findByCustomer_UserId(Long userId);
 
+    @Query("SELECT e FROM Ebike e JOIN FETCH e.customer")
+    List<Ebike> findAllWithCustomers();
+
     @Query("""
 SELECT ebike FROM Ebike ebike
 LEFT JOIN FETCH ebike.ebikeModel        
