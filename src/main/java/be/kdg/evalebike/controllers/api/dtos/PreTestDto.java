@@ -29,4 +29,5 @@ public class PreTestDto {
     }
 
     public void setBikeId(Long bikeId) {this.bikeId = bikeId;}
+
 }

@@ -26,8 +26,8 @@ public class EBikeService {
         return ebikeRepository.findByCustomer_UserId(userId);
     }
 
-    public List<Ebike> getAllEBikesWithEBikeModel() {
-        return ebikeRepository.findAllByEbikeModel();
+    public List<Ebike> getAllEBikesWithEBikeModelAndTests() {
+        return ebikeRepository.findAllByEbikeModelAndTests();
     }
 
     public List<Ebike> getAllEbikes() {
@@ -48,9 +48,7 @@ public class EBikeService {
         return ebikeRepository.findLastTestFromEbike(ebikeId);
     }
 
-    public Optional<TestReport> getLastTestReportFromEbike(Long ebikeId) {
-        return ebikeRepository.findLastTestReportFromEbike(ebikeId);
-    }
+    public Ebike getEbikeWithTests(Long ebikeId) {return ebikeRepository.findByIdWithTests(ebikeId);}
 
     public Ebike getEbikebyIdWithEBikeModel(Long ebikeId) {return ebikeRepository.findbyIdWithEBikeModel(ebikeId);}
 

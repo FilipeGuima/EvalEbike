@@ -1,14 +1,8 @@
 package be.kdg.evalebike.controllers.mvc;
 
-import be.kdg.evalebike.domain.Customer;
-import be.kdg.evalebike.domain.Ebike;
-import be.kdg.evalebike.domain.EbikeModel;
-import be.kdg.evalebike.domain.Technician;
+import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
-import be.kdg.evalebike.services.CustomerService;
-import be.kdg.evalebike.services.EBikeService;
-import be.kdg.evalebike.services.EBikeModelService;
-import be.kdg.evalebike.services.TechnicianService;
+import be.kdg.evalebike.services.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,7 +20,7 @@ public class TechnicianController {
     private final EBikeModelService ebikeModelService;
 
     public TechnicianController(TechnicianService technicianService, EBikeService eBikeService,
-                                CustomerService customerService, EBikeModelService ebikeModelService) {
+                                CustomerService customerService, EBikeModelService ebikeModelService, TestService testService) {
         this.technicianService = technicianService;
         this.eBikeService = eBikeService;
         this.customerService = customerService;
@@ -120,7 +114,7 @@ public class TechnicianController {
 
     @GetMapping("/bikes")
     public String getAllEBike(@RequestParam(defaultValue = "1") int page, Model model) {
-        List<Ebike> bikes = eBikeService.getAllEBikesWithEBikeModel();
+        List<Ebike> bikes = eBikeService.getAllEBikesWithEBikeModelAndTests();
         int pageSize = 10; // bikes per page
 
         if (bikes.isEmpty()) {

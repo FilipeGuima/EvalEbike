@@ -80,35 +80,36 @@ document.addEventListener("DOMContentLoaded", function () {
                     throw new Error("Failed to fetch test status");
                 }
 
-                const status = await response.text();
+                const data = await response.json();
+
+                const status = data.status;
+                const testReportId = data.testReportId;
+
                 console.log("Test status:", status);
+                console.log("Test Report ID:", testReportId);
+
 
                 if (status === "COMPLETED") {
                     clearInterval(interval);
                     console.log("Test completed. Waiting before fetching report...");
-
-                    // Introduce a delay (e.g., 10 seconds) before fetching the test report
-                    setTimeout(async () => {
-                        await fetchTestReport(testId);
-
-                        const ebikeId = document.getElementById("bikeIdHolder").dataset.bikeid;
+                     await fetchTestReport(testId);
 
                         // Remove old button
                         button.remove();
 
                         // Create new "Complete Test" button
                         const completeButton = document.createElement("button");
-                        completeButton.textContent = "Complete Test";
-                        completeButton.className = "btn btn-success"; // Bootstrap styling if needed
+                        completeButton.textContent = "View Test";
+                        completeButton.className = "btn btn-success";
                         completeButton.addEventListener("click", function () {
-                            window.location.href = "/evaluation/" + ebikeId + "/2"; // Redirect
+                            window.location.href = "/evaluation/" + testReportId + "/2"; // Redirect
                         });
 
                         // Append the new button where the old one was
                         document.getElementById("buttonContainer").appendChild(completeButton);
 
-                    }, 10000);  // 10-second delay before fetching the report
-                }
+                    }
+
             } catch (error) {
                 console.error("Error fetching test status:", error);
             }
@@ -127,7 +128,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const reportData = await response.text();
             console.log("Test report:", reportData);
-            alert("Test completed! Report downloaded.");
         } catch (error) {
             console.error("Error fetching test report:", error);
         }

@@ -4,10 +4,7 @@ import be.kdg.evalebike.controllers.api.dtos.PreTestDto;
 import be.kdg.evalebike.controllers.mvc.viewmodels.TestViewModel;
 import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
-import be.kdg.evalebike.services.EBikeService;
-import be.kdg.evalebike.services.TechnicianService;
-import be.kdg.evalebike.services.TestBenchService;
-import be.kdg.evalebike.services.TestService;
+import be.kdg.evalebike.services.*;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,12 +25,14 @@ public class TestController {
     private final EBikeService eBikeService;
     private final TestBenchService testBenchService;
     private final TechnicianService technicianService;
+    private final TestReportService testReportService;
 
-    public TestController(TestService testService, EBikeService eBikeService, TestBenchService testBenchService, TechnicianService technicianService) {
+    public TestController(TestService testService, EBikeService eBikeService, TestBenchService testBenchService, TechnicianService technicianService, TestReportService testReportService) {
         this.testService = testService;
         this.eBikeService = eBikeService;
         this.testBenchService = testBenchService;
         this.technicianService = technicianService;
+        this.testReportService = testReportService;
     }
 
     @GetMapping("/pre-check")
@@ -69,7 +68,7 @@ public class TestController {
 
         logger.info("Ebike Optional: {}", ebike);
         logger.info("TestBench Optional: {}", testBench);
-//        logger.info("Tech Optional: {}", technician);
+
         if (ebike.isEmpty() || testBench.isEmpty() || tech.isEmpty()) {
             model.addAttribute("error", "One or more required entities are missing.");
             logger.info("ERROR!!");
@@ -95,6 +94,7 @@ public class TestController {
         model.addAttribute("preTestDto", preTestDto);
         return "technician/testing";
     }
+
 
 
 }

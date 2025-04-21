@@ -1,0 +1,77 @@
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".bike-row").forEach(row => {
+        row.addEventListener("click", async () => {
+            const bikeId = row.getAttribute("data-bike-id");
+            const existingRow = row.nextElementSibling;
+
+            if (existingRow && existingRow.classList.contains("report-row")) {
+                existingRow.remove();
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/ebikes/${bikeId}/reports`);
+                if (!response.ok) {
+                    throw new Error("Failed to fetch test reports");
+                }
+
+                const reports = await response.json(); // array of { id, date, status }
+
+                const reportRow = document.createElement("tr");
+                reportRow.classList.add("report-row");
+
+                const cell = document.createElement("td");
+                cell.colSpan = 7;
+
+                if (reports.length === 0) {
+                    cell.innerHTML = "<em>No test reports found.</em>";
+                } else {
+                    const list = document.createElement("ul");
+                    list.classList.add("list-group", "mt-2");
+
+                    reports.forEach(report => {
+                        const item = document.createElement("li");
+                        item.className = "list-group-item d-flex justify-content-between align-items-center";
+
+                        const badgeClass = report.status === "COMPLETED" ? "badge bg-success" : "badge bg-secondary";
+
+                        const link = document.createElement("a");
+                        link.href = `/evaluation/${report.id}/2`;
+                        link.textContent = `Test: ${report.date}`;
+                        link.style.textDecoration = "none";
+                        link.style.color = "inherit";
+
+                        const statusSpan = document.createElement("span");
+                        statusSpan.className = badgeClass;
+                        statusSpan.textContent = `Status: ${formatStatus(report.status)}`;
+
+                        item.appendChild(link);
+                        item.appendChild(statusSpan);
+                        list.appendChild(item);
+                    });
+
+                    cell.appendChild(list);
+                }
+
+                reportRow.appendChild(cell);
+                row.parentNode.insertBefore(reportRow, row.nextSibling);
+
+            } catch (error) {
+                console.error("Error loading reports:", error);
+            }
+        });
+    });
+});
+
+function formatStatus(status) {
+    switch (status) {
+        case "NOT_STARTED":
+            return "Not started";
+        case "STARTED":
+            return "In progress";
+        case "COMPLETED":
+            return "Completed";
+        default:
+            return status;
+    }
+}

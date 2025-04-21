@@ -1,5 +1,5 @@
 package be.kdg.evalebike.domain;
 
 public enum TestStatus {
-    NOT_STARTED ,STARTED, COMPLETED
+    NOT_STARTED ,STARTED, FAILED, COMPLETED
 }

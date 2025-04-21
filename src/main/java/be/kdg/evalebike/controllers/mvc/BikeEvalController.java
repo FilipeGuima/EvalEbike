@@ -2,7 +2,9 @@ package be.kdg.evalebike.controllers.mvc;
 
 import be.kdg.evalebike.controllers.mvc.viewmodels.ChartDataViewModel;
 import be.kdg.evalebike.domain.BikeEvaluation;
+import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.services.BikeEvaluationService;
+import be.kdg.evalebike.services.TestReportService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
@@ -21,14 +23,19 @@ import java.util.Map;
 public class BikeEvalController {
     private static final Logger log = LoggerFactory.getLogger(BikeEvalController.class);
     private final BikeEvaluationService bikeEvalService;
+    private final TestReportService testReportService;
 
-    public BikeEvalController(BikeEvaluationService bikeEvalService) {
+    public BikeEvalController(BikeEvaluationService bikeEvalService, TestReportService testReportService) {
         this.bikeEvalService = bikeEvalService;
+        this.testReportService = testReportService;
     }
 
-    @GetMapping("/{eBikeId}/2")
-    private String getGraphs(@PathVariable Long eBikeId, Model model) {
-        List<BikeEvaluation> evals = bikeEvalService.getLastBikeEvaluation(eBikeId);
+
+    @GetMapping("/{testReportId}/2")
+    private String getGraphs(@PathVariable Long testReportId, Model model) {
+        TestReport testReport = testReportService.getTestReport(testReportId);
+        List<BikeEvaluation> evals = bikeEvalService.getBikeEvalByTestReport(testReport);
+        List<ChartDataViewModel> chartData = bikeEvalService.generateChart(evals);
 
         List<String> measurementTypes = List.of(
                 "batteryVoltage",
@@ -38,32 +45,25 @@ public class BikeEvalController {
                 "enginePowerWatt",
                 "wheelPowerWatt",
                 "bikeWheelSpeedKmh",
-                "torqueCrankNm"
-                // add more as needed
+                "torqueCrankNm",
+                "bikeWheelSpeedKmh",
+                "cadenceRpm",
+                "engineRpm",
+                "enginePowerWatt",
+                "wheelPowerWatt",
+                "rollTorque",
+                "loadCellN",
+                "rolHz",
+                "horizontalInclination" ,
+                "verticalInclination",
+                "loadPower"
         );
-
-        List<ChartDataViewModel> chartData = evals.stream()
-                .map(eval -> {
-                    Map<String, Double> values = new HashMap<>();
-                    measurementTypes.forEach(type -> {
-                        try {
-                            var field = BikeEvaluation.class.getDeclaredField(type);
-                            field.setAccessible(true);
-                            Object value = field.get(eval);
-                            if (value instanceof Number) {
-                                values.put(type, ((Number) value).doubleValue());
-                            }
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
-                    });
-                    return new ChartDataViewModel(eval.getTimeStamp(), values);
-                }).toList();
 
         model.addAttribute("bikeEval", Map.of(
                 "testResults", chartData,
                 "measurementTypes", measurementTypes
         ));
+        model.addAttribute("pages", "test");
 
         return "bikeEval/graphs";
     }

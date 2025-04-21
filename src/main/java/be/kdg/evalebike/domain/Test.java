@@ -20,7 +20,7 @@ public class Test {
     @ManyToOne(fetch = FetchType.LAZY)
     private TestBench testBench;
 
-    @OneToOne(mappedBy = "test", fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "test", fetch = FetchType.LAZY, orphanRemoval = true)
     private TestReport testReport;
 
     @ManyToOne(fetch = FetchType.LAZY)
