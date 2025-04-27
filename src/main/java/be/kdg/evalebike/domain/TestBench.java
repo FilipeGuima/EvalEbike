@@ -22,8 +22,7 @@ public class TestBench {
     @OneToMany(mappedBy = "testBench", orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Test> testReports;
 
-    public TestBench(long serialNumber, WorkShop workShop, BenchStatus benchStatus, LocalDate creationDate) {
-        this.serialNumber = serialNumber;
+    public TestBench(WorkShop workShop, BenchStatus benchStatus, LocalDate creationDate) {
         this.workshop = workShop;
         this.benchStatus = benchStatus;
         this.creationDate = creationDate;

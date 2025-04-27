@@ -38,7 +38,7 @@ public class WorkshopsController {
         WorkShopOwner workShopOwner = owner.get();
 
         WorkShop workShop = new WorkShop(newWorkshopDto.name(), newWorkshopDto.location(), workShopOwner);
-        workshopService.addWorkshop(new WorkShop(newWorkshopDto.name(), newWorkshopDto.location(), workShopOwner));
+        workshopService.addWorkshop(workShop);
 
         WorkshopResponseDto responseDto = workShopMapper.toWorkshopDto(workShop);
 

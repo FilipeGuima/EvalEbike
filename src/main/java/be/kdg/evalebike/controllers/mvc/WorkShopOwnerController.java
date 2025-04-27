@@ -159,6 +159,7 @@ public class WorkShopOwnerController {
                 .toList();
         List<TestBench> testBenches = testBenchService.getDetailedTestBenchesByWorkshopIds(workshopIds);
 
+        model.addAttribute("workshops",  workshops);
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("testBenches", testBenches);
         model.addAttribute("pages", "benches");
