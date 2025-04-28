@@ -3,6 +3,7 @@ package be.kdg.evalebike.repositories;
 import be.kdg.evalebike.domain.WorkShopOwner;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -16,5 +17,5 @@ public interface WorkshopOwnerRepository extends JpaRepository<WorkShopOwner, Lo
     left join fetch ws.workShops 
     where ws.userId = :id
 """)
-    Optional<WorkShopOwner> findByIdWithWorkshops(long id);
+    Optional<WorkShopOwner> findByIdWithWorkshops(@Param("id") long id);
 }

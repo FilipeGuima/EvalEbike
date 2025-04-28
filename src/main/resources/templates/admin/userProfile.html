@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Profile</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+
+<div class="container mt-4">
+    <h2>User Profile</h2>
+
+    <div class="card mt-3 p-4">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>First Name:</strong></p>
+                <p><strong>Last Name:</strong></p>
+                <p><strong>Email:</strong></p>
+
+                <div th:if="${technician != null}">
+                    <p><strong>Training Date:</strong></p>
+                    <p><strong>Workshop:</strong></p>
+                </div>
+
+                <div th:if="${workshopOwner != null}">
+                    <p><strong>Workshops:</strong></p>
+                </div>
+
+                <div th:if="${customer != null}">
+                    <p><strong>Address:</strong></p>
+                    <p><strong>Phone:</strong></p>
+                    <p><strong>Ebikes:</strong></p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <p th:text="${technician != null ? technician.firstName : (workshopOwner != null ? workshopOwner.firstName : customer.firstName)}">First Name</p>
+                <p th:text="${technician != null ? technician.lastName : (workshopOwner != null ? workshopOwner.lastName : customer.lastName)}">Last Name</p>
+                <p th:text="${technician != null ? technician.email : (workshopOwner != null ? workshopOwner.email : customer.email)}">email@example.com</p>
+
+                <!-- Technician specific -->
+                <div th:if="${technician != null}">
+                    <p th:text="${technician.trainingDate}">2024-01-01</p>
+                    <p th:text="${technician.workshop != null ? technician.workshop.name : 'Unassigned'}">Workshop</p>
+                </div>
+
+                <!-- Workshop Owner specific -->
+                <div th:if="${workshopOwner != null}">
+                    <div th:if="${#lists.isEmpty(workshopOwner.workShops)}">
+                        <p>No workshops assigned</p>
+                    </div>
+                    <div th:unless="${#lists.isEmpty(workshopOwner.workShops)}">
+                        <ul>
+                            <li th:each="ws : ${workshopOwner.workShops}" th:text="${ws.name + ' - ' + ws.location}"></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Customer specific -->
+                <div th:if="${customer != null}">
+                    <p th:text="${customer.address}">123 Main St</p>
+                    <p th:text="${customer.phone}">555-1234</p>
+                    <div th:if="${customer.ebikes != null and !#lists.isEmpty(customer.ebikes)}">
+                        <ul>
+                            <li th:each="bike : ${customer.ebikes}">
+                                <span th:text="'Chassis: ' + ${bike.chassisNumber} + ', Produced: ' + ${#temporals.format(bike.productionDate, 'yyyy-MM-dd')}"></span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div th:if="${customer.ebikes == null or #lists.isEmpty(customer.ebikes)}">
+                        <p>No ebikes assigned</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>
+

@@ -14,7 +14,7 @@ window.onload = function () {
                 if (!technician.authorized) {
                     window.location.href = "/admin/approvetechnician";
                 } else {
-                    window.location.href = "/admin/technician";
+                    window.location.href = `/admin/user/technician?userId=${technicianId}`;
                 }
             } catch (error) {
                 console.error("Error fetching technician data:", error);
@@ -37,7 +37,7 @@ window.onload = function () {
                 if (!workshopOwner.authorized) {
                     window.location.href = "/admin/approveworkshopowner";
                 } else {
-                    window.location.href = "/admin/workshopowner";
+                    window.location.href = `/admin/user/workshopowner?userId=${workshopOwnerId}`;
                 }
             } catch (error) {
                 console.error("Error fetching workshop owner data:", error);

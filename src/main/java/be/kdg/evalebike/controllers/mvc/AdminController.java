@@ -2,15 +2,19 @@ package be.kdg.evalebike.controllers.mvc;
 
 import be.kdg.evalebike.controllers.mvc.viewmodels.AdminViewModel;
 import be.kdg.evalebike.domain.BenchStatus;
+import be.kdg.evalebike.domain.WorkShopOwner;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/admin")
@@ -22,14 +26,16 @@ public class AdminController {
     private final EBikeService ebikeService;
     private final TestBenchService testBenchService;
     private final TechnicianService technicianService;
+    private final CustomerService customerService;
 
-    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, EBikeService ebikeService, TestBenchService testBenchService, TechnicianService technicianService) {
+    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, EBikeService ebikeService, TestBenchService testBenchService, TechnicianService technicianService, CustomerService customerService) {
         this.adminService = adminService;
         this.workshopService = workshopService;
         this.workshopOwnerService = workshopOwnerService;
         this.ebikeService = ebikeService;
         this.testBenchService = testBenchService;
         this.technicianService = technicianService;
+        this.customerService = customerService;
     }
 
     @GetMapping
@@ -78,6 +84,8 @@ public class AdminController {
 
         model.addAttribute("workshopOwners", workshopOwnerService.getAllWorkshopOwner());
         model.addAttribute("technicians", technicianService.getAllTechniciansWithWorkshop());
+        model.addAttribute("customers", customerService.getAllCustomers());
+
         return "/admin/users";
     }
 
@@ -132,23 +140,6 @@ public class AdminController {
         return "/admin/activeBenches";
     }
 
-    @GetMapping("/technician")
-    public String detailUser(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
-        if (user == null) {
-            return "redirect:/login";
-        }
-
-        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
-                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
-
-        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
-        model.addAttribute("pages", "users");
-        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
-        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
-
-
-        return "/admin/users/technicianDetail";
-    }
     @GetMapping("/approvetechnician")
     public String acceptUser(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
@@ -163,23 +154,6 @@ public class AdminController {
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
 
         return "/admin/users/approveTechnician";
-    }
-
-    @GetMapping("/workshopowner")
-    public String detailWorkshopOwner(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
-        if (user == null) {
-            return "redirect:/login";
-        }
-
-        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
-                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
-
-        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
-        model.addAttribute("pages", "users");
-        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
-        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
-
-        return "/admin/users/workshopOwnerDetail";
     }
 
     @GetMapping("/approveworkshopowner")
@@ -197,5 +171,56 @@ public class AdminController {
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
 
         return "/admin/users/approveWorkshopOwner";
+    }
+
+    @GetMapping("/user/{type}")
+    @Transactional
+    public String getUserProfile(@PathVariable String type,
+                                 @RequestParam Long userId,
+                                 @AuthenticationPrincipal UserDetailsImpl user,
+                                 Model model) {
+
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        AdminViewModel admin = adminService.getAdminById(user.getUserId())
+                .map(adm -> new AdminViewModel(adm.getUserId(), adm.getFirstName(), adm.getLastName()))
+                .orElseThrow();
+
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+
+
+        switch (type.toLowerCase()) {
+            case "technician" -> {
+                var technician = technicianService.getTechnicianById(userId)
+                        .orElseThrow(() -> new IllegalArgumentException("Technician not found"));
+                model.addAttribute("technician", technician);
+                model.addAttribute("pages", "user-profile-technician");
+                return "/admin/userProfile";
+            }
+            case "workshopowner" -> {
+                var workshopOwner = workshopOwnerService
+                        .getWorkShopOwnerWithWorkShops(userId)
+                        .orElseThrow(() -> new IllegalArgumentException("Workshop Owner not found"));
+                model.addAttribute("workshopOwner", workshopOwner);
+                model.addAttribute("pages", "user-profile-workshopOwner");
+                model.addAttribute("workShops", workshopOwner.getWorkShops());
+                return "/admin/userProfile";
+            }
+            case "customer" -> {
+                var customer = customerService
+                        .getCustomerWithEbikesById(userId)
+                        .orElseThrow(() -> new IllegalArgumentException("Customer not found"));
+                model.addAttribute("customer", customer);
+                model.addAttribute("pages", "user-profile-customer");
+                model.addAttribute("ebikes", customer.getEbikes());
+                return "/admin/userProfile";
+            }
+            default -> throw new IllegalArgumentException("Invalid user type");
+        }
+
     }
 }

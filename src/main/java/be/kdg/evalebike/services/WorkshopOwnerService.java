@@ -4,6 +4,7 @@ import be.kdg.evalebike.domain.WorkShop;
 import be.kdg.evalebike.domain.WorkShopOwner;
 import be.kdg.evalebike.repositories.WorkshopOwnerRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -17,6 +18,7 @@ public class WorkshopOwnerService {
         this.workshopOwnerRepository = workshopOwnerRepository;
     }
 
+    @Transactional
     public Optional<WorkShopOwner> getWorkshopOwner(Long id) {
         return workshopOwnerRepository.findById(id);
     }
@@ -43,6 +45,11 @@ public class WorkshopOwnerService {
     public Optional<WorkShopOwner> getWorkshopOwnerByUserId(long userId) {
         return workshopOwnerRepository.findById(userId);
     }
+
+    public Optional<WorkShopOwner> getWorkShopOwnerWithWorkShops(Long id) {
+        return workshopOwnerRepository.findByIdWithWorkshops(id);
+    }
+
 
     //    public List<WorkshopOwner> getTechniciansByWorkshopId(Long workshopId) {
 //        return workshopownerRepository.findTechniciansByWorkshopId(workshopId);

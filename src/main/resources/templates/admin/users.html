@@ -11,7 +11,6 @@
 <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
 <div class="container mt-4">
     <h2>All Administrators</h2>
-    <!-- Table -->
     <div class="table-responsive mt-3">
         <table class="table table-hover align-middle">
             <thead class="table-light">
@@ -34,17 +33,14 @@
                         </div>
                     </div>
                 </td>
-                <td th:text="${workshopOwner.email}">85%</td>
-                <td>
-                    <i class="bi bi-three-dots-vertical"></i>
-                </td>
+                <td th:text="${workshopOwner.email}">Email</td>
+                <td><i class="bi bi-three-dots-vertical"></i></td>
             </tr>
             </tbody>
         </table>
     </div>
 
     <h2>All Technicians</h2>
-    <!-- Table -->
     <div class="table-responsive mt-3">
         <table class="table table-hover align-middle">
             <thead class="table-light">
@@ -69,17 +65,49 @@
                         </div>
                     </div>
                 </td>
-                <td th:text="${technic.workshop != null ? technic.workshop.name : '-'}">120W</td>
-                <td th:text="${technic.workshop != null ? technic.workshop.location : '-'}">85%</td>
-                <td th:text="${technic.trainingDate != null ? technic.trainingDate : '-'}">21,68Nm</td>
-
-                <td>
-                    <i class="bi bi-three-dots-vertical"></i>
-                </td>
+                <td th:text="${technic.workshop != null ? technic.workshop.name : 'Unassigned'}">Workshop</td>
+                <td th:text="${technic.workshop != null ? technic.workshop.location : 'N/A'}">Location</td>
+                <td th:text="${technic.trainingDate}">Training Date</td>
+                <td><i class="bi bi-three-dots-vertical"></i></td>
             </tr>
             </tbody>
         </table>
     </div>
+
+    <h2>All Customers</h2>
+    <div class="table-responsive mt-3">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="customer : ${customers}"
+                th:onclick="|window.location.href='/admin/user/customer?userId=${customer.userId}'|"
+                style="cursor: pointer;">
+                <td>
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-person-circle me-2"></i>
+                        <div>
+                            <strong th:text="${customer.firstName} + ' ' + ${customer.lastName}">Name</strong><br>
+                            <small class="text-muted" th:text="'#' + ${customer.userId}">#ID</small>
+                        </div>
+                    </div>
+                </td>
+                <td th:text="${customer.email}">Email</td>
+                <td th:text="${customer.phone}">Phone</td>
+                <td th:text="${customer.address}">Address</td>
+                <td><i class="bi bi-three-dots-vertical"></i></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
 </div>
 </body>
 </html>
