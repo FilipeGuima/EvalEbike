@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Bike Evaluation Report</title>
+  <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+  <link rel="stylesheet" href="/css/technician/reportStyle.css">
+  <script src="/js/technician/report.js" defer></script>
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+
+<div class="container mt-4">
+  <h1 class="mb-4">Bike Evaluation Report</h1>
+
+  <div class="row g-4">
+    <!-- Left Column -->
+    <div class="col-md-6">
+
+      <!-- Identification -->
+      <div class="card">
+        <div class="card-header bg-primary text-white">Identification</div>
+        <div class="card-body">
+          <p><strong>Brand:</strong> Gazelle</p>
+          <p><strong>Model:</strong> Ultimate C8</p>
+          <p><strong>Frame Number:</strong> 1234567890</p>
+          <p><strong>Size:</strong> Medium</p>
+          <p><strong>Mileage:</strong> 850 km</p>
+          <p><strong>Gear Type:</strong> Enviolo</p>
+          <p><strong>Motor Type:</strong> Mid-drive Bosch</p>
+          <p><strong>Drive Type:</strong> Belt</p>
+        </div>
+      </div>
+
+      <!-- Visual Inspection -->
+      <div class="card mt-4">
+        <div class="card-header bg-primary text-white">Visual Inspection</div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead class="table-light">
+            <tr>
+              <th>Component</th>
+              <th>Condition</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Tyres</td><td>+</td></tr>
+            <tr><td>Bell</td><td>+</td></tr>
+            <tr><td>Crank</td><td>+</td></tr>
+            <tr><td>Electric Cabling</td><td>+</td></tr>
+            <tr><td>Frame</td><td>+</td></tr>
+            <tr><td>Handles</td><td>+</td></tr>
+            <tr><td>Chain</td><td>+</td></tr>
+            <tr><td>Pedals</td><td>+</td></tr>
+            <tr><td>Reflectors</td><td>+</td></tr>
+            <tr><td>Brake Pads</td><td>+</td></tr>
+            <tr><td>Brake Handles</td><td>-</td></tr>
+            <tr><td>Brake Cables</td><td>--</td></tr>
+            <tr><td>Brake Disks</td><td>--</td></tr>
+            <tr><td>Shift Cables</td><td>--</td></tr>
+            <tr><td>Mudguards</td><td>++</td></tr>
+            <tr><td>Handlebar</td><td>++</td></tr>
+            <tr><td>Rear Gear</td><td>++</td></tr>
+            <tr><td>Front Gear</td><td>++</td></tr>
+            <tr><td>Spokes</td><td>++</td></tr>
+            <tr><td>Rear Suspension</td><td>++</td></tr>
+            <tr><td>Front Suspension</td><td>++</td></tr>
+            <tr><td>Saddle</td><td>++</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Nominal Load Test -->
+      <div class="card mt-4">
+        <div class="card-header bg-primary text-white">Nominal Load Test</div>
+        <div class="card-body">
+          <p><strong>Continuous Load:</strong> 320 W</p>
+          <p><strong>Temperature Increase:</strong> 15°C</p>
+          <p><strong>Score:</strong> 98 %</p>
+        </div>
+      </div>
+
+      <!-- Battery Test -->
+      <div class="card mt-4 mb-5">
+        <div class="card-header bg-primary text-white">Battery Test (Max Power)</div>
+        <div class="card-body">
+          <p><strong>Available Capacity:</strong> 350 Wh</p>
+          <p><strong>Battery Health:</strong> 87%</p>
+          <p><strong>Score:</strong> 87</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-md-6">
+
+      <!-- Overview of Test Procedures -->
+      <div class="card">
+        <div class="card-header bg-primary text-white">Overview of Test Procedures</div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead class="table-light">
+            <tr>
+              <th>Component</th>
+              <th>Measured</th>
+              <th>Expected</th>
+              <th>Deviation (%)</th>
+              <th>Unit</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Engine Power Max</td><td>540</td><td>600</td><td>10</td><td>W</td></tr>
+            <tr><td>Rol Torque</td><td>45</td><td>50</td><td>10</td><td>Nm</td></tr>
+            <tr><td>Max Support</td><td>85</td><td>100</td><td>15</td><td>%</td></tr>
+            <tr><td>Wheel Power Max</td><td>480</td><td>500</td><td>4</td><td>W</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Score:</strong> 90</p>
+        </div>
+      </div>
+
+      <!-- Health Bearings -->
+      <div class="card mt-4">
+        <div class="card-header bg-primary text-white">Health Bearings</div>
+        <div class="card-body">
+          <p><strong>Axle:</strong> Good</p>
+          <p><strong>crankshaft / engine</strong> Good</p>
+        </div>
+      </div>
+
+      <!-- Functional Performance -->
+      <div class="card mt-4 ">
+        <div class="card-header bg-primary text-white">Functional Performance</div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead class="table-light">
+            <tr>
+              <th>Component</th>
+              <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Rear Light</td><td>+</td></tr>
+            <tr><td>Rear Brake</td><td>-</td></tr>
+            <tr><td>Derailleur Gears</td><td>-</td></tr>
+            <tr><td>Display</td><td>+</td></tr>
+            <tr><td>Phone Holder</td><td>+</td></tr>
+            <tr><td>Hub Gear</td><td>+</td></tr>
+            <tr><td>Front light</td><td>+</td></tr>
+            <tr><td>Front Brake</td><td>+</td></tr>
+            <tr><td>Saddle Suspension</td><td>n/a</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

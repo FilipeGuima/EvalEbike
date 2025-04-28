@@ -20,7 +20,7 @@ public class Test {
     @ManyToOne(fetch = FetchType.LAZY)
     private TestBench testBench;
 
-    @OneToOne(mappedBy = "test", fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "test", fetch = FetchType.LAZY, orphanRemoval = true)
     private TestReport testReport;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -37,12 +37,13 @@ public class Test {
     // Constructors
     public Test() {}
 
-    public Test(Ebike eBike, boolean preTest, TestBench testBench, LocalDate date, TestStatus status) {
+    public Test(Ebike eBike, boolean preTest, TestBench testBench, LocalDate date, TestStatus status, Technician technician) {
         this.eBike = eBike;
         this.preTest = preTest;
         this.testBench = testBench;
         this.date = date;
         this.status = status;
+        this.technician = technician;
     }
 
     // Getters and Setters
