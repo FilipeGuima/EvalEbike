@@ -47,7 +47,7 @@ public class WorkshopOwnerService {
     }
 
     public Optional<WorkShopOwner> getWorkShopOwnerWithWorkShops(Long id) {
-        return Optional.ofNullable(workshopOwnerRepository.findByIdWithWorkShops(id));
+        return workshopOwnerRepository.findByIdWithWorkshops(id);
     }
 
 

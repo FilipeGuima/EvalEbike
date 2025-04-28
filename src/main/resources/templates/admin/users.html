@@ -88,7 +88,7 @@
             </thead>
             <tbody>
             <tr th:each="customer : ${customers}"
-                th:onclick="|window.location.href='/admin/user/customer/${customer.userId}'|"
+                th:onclick="|window.location.href='/admin/user/customer?userId=${customer.userId}'|"
                 style="cursor: pointer;">
                 <td>
                     <div class="d-flex align-items-center">

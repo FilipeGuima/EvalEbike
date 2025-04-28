@@ -14,6 +14,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/admin")
@@ -172,10 +173,10 @@ public class AdminController {
         return "/admin/users/approveWorkshopOwner";
     }
 
-    @GetMapping("/user/{type}/{userId}")
+    @GetMapping("/user/{type}")
     @Transactional
     public String getUserProfile(@PathVariable String type,
-                                 @PathVariable Long userId,
+                                 @RequestParam Long userId,
                                  @AuthenticationPrincipal UserDetailsImpl user,
                                  Model model) {
 
