@@ -1,9 +1,11 @@
 package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.BikeEvaluation;
+import be.kdg.evalebike.domain.Test;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.repositories.BikeEvaluationRepository;
 import be.kdg.evalebike.repositories.TestReportRepository;
+import be.kdg.evalebike.repositories.TestRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpEntity;
@@ -21,20 +23,22 @@ import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
+import java.util.Optional;
 
 @Service
 public class TestReportService {
     private final Logger logger = LoggerFactory.getLogger(TestReportService.class);
     private final RestTemplate restTemplate;
-    private final TestService testService;
     private final TestReportRepository reportRepository;
     private final BikeEvaluationRepository bikeEvaluationRepository;
+    private final TestReportRepository testReportRepository;
 
-    public TestReportService(RestTemplate restTemplate, TestService testService, TestReportRepository reportRepository, BikeEvaluationRepository bikeEvaluationRepository) {
+    public TestReportService(RestTemplate restTemplate, TestReportRepository reportRepository, BikeEvaluationRepository bikeEvaluationRepository, TestRepository testRepository, TestReportRepository testReportRepository) {
         this.restTemplate = restTemplate;
-        this.testService = testService;
         this.reportRepository = reportRepository;
         this.bikeEvaluationRepository = bikeEvaluationRepository;
+        this.testReportRepository = testReportRepository;
     }
 
     @Transactional
@@ -116,6 +120,11 @@ public class TestReportService {
         } else {
             return ResponseEntity.status(response.getStatusCode()).body("Failed to retrieve report");
         }
+    }
+
+
+    public Optional<List<TestReport>> getAllTestReports(List<Test> allTests) {
+        return testReportRepository.findAllByTestIn(allTests);
     }
 
 

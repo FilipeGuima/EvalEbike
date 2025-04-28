@@ -19,7 +19,7 @@ public class SecurityConfig {
         return httpSecurity
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
                         .requestMatchers("/", "/register", "/register/**").permitAll() // ✅ Allow all requests to /register
-                        .requestMatchers("/css/**", "/webjars/**", "/js/**").permitAll()
+                        .requestMatchers("/css/**", "/webjars/**", "/js/**", "/images/**").permitAll()
                         .anyRequest().authenticated()) // Other requests need authentication
                 .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(login -> login.loginPage("/login")

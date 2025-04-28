@@ -26,7 +26,7 @@
             </tr>
             </thead>
             <tbody>
-                <tr id="bikeRow" th:each="bike : ${bikes}">
+                <tr id="bikeRow" th:each="bike : ${bikes}" th:value="${bike.ebikeId()}">
                     <td>
                         <div class="d-flex align-items-center">
                             <i class="bi bi-bicycle me-2"></i>

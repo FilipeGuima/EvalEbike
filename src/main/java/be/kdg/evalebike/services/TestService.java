@@ -21,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -90,7 +91,14 @@ public class TestService {
     }
 
 
-    public Test getTest(long testId) {return testRepository.findById(testId).get();}
+    public Test getTest(long testId) {
+        return testRepository.findById(testId).get();
+    }
+    
+    public Optional<List<Test>> getAllTest(long bikeId){
+        return testRepository.getTestsByEBike(bikeId);
+    }
+    
 
     public void deleteTest(long testId) {testRepository.deleteById(testId);}
 

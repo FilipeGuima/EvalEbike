@@ -28,6 +28,7 @@ function createDetailsRow() {
 }
 
 function loadReports(detailsRow) {
+    
     setTimeout(() => {
         const reports = [
             { id: 1, name: "Report 1", url: "/reports/1" },
