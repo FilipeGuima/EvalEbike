@@ -38,7 +38,7 @@ public class TestBenchesController {
             return ResponseEntity.badRequest().build();
         }
         WorkShop workshop = workshopOptional.get();
-        TestBench testBench = new TestBench(workshop, BenchStatus.INACTIVE, newTestBenchDto.creationDate());
+        TestBench testBench = new TestBench(workshop, BenchStatus.WAITING_APPROVE, newTestBenchDto.creationDate());
         testBenchService.saveTestBench(testBench);
         TestBenchResponseDto responseDto = testBenchMapper.toDto(testBench);
         return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
