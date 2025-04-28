@@ -26,7 +26,9 @@ LEFT JOIN FETCH ebike.ebikeModel
 
     @Query("""
     select test from Test test
+    join fetch test.testBench testBench
     join fetch test.eBike ebike
+    join fetch testBench.workshop
     where ebike.ebikeId = :ebikeId
     ORDER BY test.date DESC LIMIT 1
 """)
