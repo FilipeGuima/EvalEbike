@@ -5,15 +5,13 @@ addWorkshopButton.addEventListener("click", addWorkshop)
 
 const nameWorkshop = document.getElementById("workshopName");
 const locationWorkshop = document.getElementById("location");
-const selectedOwner = document.getElementById("owner").value;
+const ownerSelect = document.getElementById("owner");
 
-async function addWorkshop(event) {
+async function addWorkshop(event){
     event.preventDefault();
-
-    const selectedOwner = document.getElementById("owner").value;
-
+    const selectedOwner = parseInt(ownerSelect.value);
     const response = await fetch(`/api/workshops`, {
-        method: "POST",
+        method : "POST",
         headers: {
             "Accept": "application/json",
             "Content-Type": "application/json"
@@ -30,6 +28,7 @@ async function addWorkshop(event) {
         const createdWorkshop = await response.json();
         addWorkshopTable(createdWorkshop);
     }
+
 }
 
 const workshopTable = document.getElementById("workshopTable");

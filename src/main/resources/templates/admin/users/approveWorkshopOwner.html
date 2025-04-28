@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Approve Admin</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/admin/workshopOwnerApprove.js" type="module"></script>
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerAdmin('users', ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+
+<div class="container mt-4">
+    <h1 id="nameOwner">Michael Lukyanov</h1>
+
+    <!-- Centering Container -->
+    <div class="d-flex justify-content-center">
+        <div class="col-md-8"> <!-- Constrain width to col-md-8 -->
+            <!-- First Row -->
+            <div class="row mt-4">
+                <div class="col">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Personal Details</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>First Name:</strong></p>
+                                    <p><strong>Last Name:</strong></p>
+                                    <p><strong>E-mail:</strong></p>
+                                    <p><strong>Role:</strong></p>
+                                    <p><strong>Workshop:</strong></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p id="firstNameOwner">Michael</p>
+                                    <p id="lastNameOwner">Lukyanov</p>
+                                    <p id="emailOwner">michael.luk77@gmail.com</p>
+                                    <p>Workshop Owner</p>
+                                    <p id="workshopOwner">michael.luk77@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row -->
+            <div class="row mt-4">
+                <div class="col">
+                    <div class="card">
+                        <div class="card-body">
+                            <button type="submit" class="btn btn-primary" id="confirmWorkshopOwner">Confirm Approval</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Go back button -->
+    <div class="row mt-4">
+        <div class="col">
+            <button class="btn btn-primary hBack" type="button"><i class="bi bi-arrow-left"></i></button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,7 +1,6 @@
 package be.kdg.evalebike.controllers.api;
 
-import be.kdg.evalebike.controllers.api.dtos.NewWorkshopDto;
-import be.kdg.evalebike.controllers.api.dtos.WorkshopDto;
+import be.kdg.evalebike.controllers.api.dtos.*;
 import be.kdg.evalebike.domain.WorkShop;
 import be.kdg.evalebike.domain.WorkShopOwner;
 import be.kdg.evalebike.security.UserDetailsImpl;
@@ -10,8 +9,11 @@ import be.kdg.evalebike.services.WorkshopService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/workshops")
@@ -27,22 +29,19 @@ public class WorkshopsController {
     // For ADMIN: provides ownerId
     @PostMapping()
     public ResponseEntity<WorkShop> addWorkshop(@RequestBody @Valid NewWorkshopDto newWorkshopDto) {
-        if (newWorkshopDto.ownerId() == null) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
-        }
-
-        var owner = workshopOwnerService.getWorkshopOwner(newWorkshopDto.ownerId());
+        var owner = workshopOwnerService.getWorkshopOwnerWithWorkshops(newWorkshopDto.ownerId());
         if (owner.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+            return ResponseEntity.badRequest().build();
         }
-
         WorkShopOwner workShopOwner = owner.get();
-        WorkShop workShop = new WorkShop(newWorkshopDto.name(), newWorkshopDto.location(), workShopOwner);
 
-        workshopService.addWorkshop(workShop);
+        WorkshopDto workshopDto = new WorkshopDto(newWorkshopDto.name(), newWorkshopDto.location(), workShopOwner);
+        WorkShop workShop = new WorkShop(workshopDto.name(), workshopDto.location(), workShopOwner);
+        workshopService.addWorkshop(new WorkShop(workshopDto.name(), workshopDto.location(), workShopOwner));
 
         return new ResponseEntity<>(workShop, HttpStatus.CREATED);
     }
+
 
 
     @PostMapping("/owner")
@@ -61,4 +60,32 @@ public class WorkshopsController {
 
         return new ResponseEntity<>(workShop, HttpStatus.CREATED);
     }
+
+
+    @GetMapping()
+    public ResponseEntity<List<WorkshopSearchDto>> getWorkshopByName(@RequestParam String search) {
+        return workshopService.getWorkshopsByName(search)
+                .map(workshopList -> {
+                    List<WorkshopSearchDto> workshopDtos = workshopList.stream()
+                            .map(workshop -> new WorkshopSearchDto(
+                                    workshop.getWorkshopId(),
+                                    workshop.getName())).collect(Collectors.toList());
+                    return ResponseEntity.ok(workshopDtos);
+                })
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/{workshopOwnerId}")
+    public ResponseEntity<List<WorkshopSearchDto>> getWorkshopsByOwner(@PathVariable("workshopOwnerId") Long workshopOwnerId) {
+        return workshopService.getWorkshopsByOwner(workshopOwnerId)
+                .map(workshopList -> {
+                    List<WorkshopSearchDto> workshopDtos = workshopList.stream()
+                            .map(workshop -> new WorkshopSearchDto(
+                                    workshop.getWorkshopId(),
+                                    workshop.getName())).collect(Collectors.toList());
+                    return ResponseEntity.ok(workshopDtos);
+                })
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
 }

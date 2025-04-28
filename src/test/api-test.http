@@ -17,3 +17,29 @@ GET http://localhost:8080/api/technician/Ali
 
 GET http://localhost:8080/api/customer/alice
 
+###
+
+GET http://localhost:8080/api/technicians/6
+
+
+###
+
+PATCH http://localhost:8080/api/technicians/8
+Accept: application/json
+Content-Type: application/json
+Cookie: JSESSIONID=4DF94D03B0BD0E295D7548DA74381326
+
+{
+  "trainingDate": "2024-10-02",
+  "workshop": 1
+}
+
+###
+GET http://localhost:8080/api/workshops?search=b
+Accept: application/json
+Cookie: JSESSIONID=B09B93EEA1BE84C2AE4C9AE2FAD3E3AD
+
+###
+GET http://localhost:8080/api/workshops/5
+Content-Type: application/json
+Cookie: JSESSIONID=B09B93EEA1BE84C2AE4C9AE2FAD3E3AD

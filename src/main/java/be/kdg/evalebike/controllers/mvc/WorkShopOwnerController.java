@@ -80,7 +80,7 @@ public class WorkShopOwnerController {
                 .orElseThrow();
 
         Long ownerId = user.getUserId();
-        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(ownerId);
+        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(ownerId).orElseThrow();
         List<Long> workshopIds = workshops.stream().map(WorkShop::getWorkshopId).toList();
         List<Technician> technicians = technicianService.getTechniciansByOwnerWorkshops(workshopIds);
         List<Technician> unassignedTechnicians = technicianService.getUnassignedTechnicians();
@@ -133,7 +133,7 @@ public class WorkShopOwnerController {
 
 
         Long ownerId = user.getUserId();
-        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(ownerId);
+        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(ownerId).orElseThrow();
         List<Long> workshopIds = workshops.stream().map(WorkShop::getWorkshopId).toList();
         List<Technician> technicians = technicianService.getTechniciansByOwnerWorkshops(workshopIds);
 
@@ -153,7 +153,7 @@ public class WorkShopOwnerController {
                 .map(owner -> new WorkshopOwnerViewModel(owner.getUserId(), owner.getFirstName(), owner.getLastName()))
                 .orElseThrow();
 
-        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(workshopOwner.id());
+        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(workshopOwner.id()).orElseThrow();
         List<Long> workshopIds = workshops.stream()
                 .map(WorkShop::getWorkshopId)
                 .toList();

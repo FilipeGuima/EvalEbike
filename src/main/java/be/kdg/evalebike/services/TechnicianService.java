@@ -6,6 +6,8 @@ import be.kdg.evalebike.repositories.TechnicianRepository;
 import be.kdg.evalebike.repositories.WorkshopRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -38,6 +40,19 @@ public class TechnicianService {
 
     public List<Technician> getAllTechniciansWithWorkshop() {
         return technicianRepository.findAllWithWorkshop();
+    }
+
+    public boolean approveTechnician(long technicianID, LocalDate trainingDate, WorkShop workshop) {
+        var technicianOptional = technicianRepository.findById(technicianID);
+        if (technicianOptional.isEmpty()) {
+            return false;
+        }
+        var technician = technicianOptional.get();
+        technician.setTrainingDate(trainingDate);
+        technician.setWorkshop(workshop);
+        technician.setAuthorized(true);
+        technicianRepository.save(technician);
+        return true;
     }
 
     public List<Technician> getTechniciansByOwnerWorkshops(List<Long> workshopIds) {

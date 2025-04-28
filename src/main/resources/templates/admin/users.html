@@ -3,8 +3,9 @@
       xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Administrators and Technicians</title>
+    <title>Users</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/admin/users.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
@@ -20,15 +21,15 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="workshopOwner : ${workshopOwners}"
-                th:onclick="|window.location.href='/admin/user/workshopowner/${workshopOwner.userId}'|"
-                style="cursor: pointer;">
+            <tr th:each="workshopOwner : ${workshopOwners}" class="clickable-row-workshopOwner" th:data-id="${workshopOwner.userId}">
                 <td>
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>
-                            <strong th:text="${workshopOwner.firstName} + ' ' + ${workshopOwner.lastName}">Name</strong><br>
-                            <small class="text-muted" th:text="'#' + ${workshopOwner.userId}">#ID</small>
+                            <strong th:text="${workshopOwner.firstName} + ' ' + ${workshopOwner.lastName}">Workshop Owner</strong>
+                            <span th:classappend="${workshopOwner.authorized == false ? 'text-danger' : 'd-none'}">- Awaiting Approval</span>
+                            <br>
+                            <small class="text-muted" th:text="'#' + ${workshopOwner.userId}">#34563</small>
                         </div>
                     </div>
                 </td>
@@ -52,15 +53,15 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="technic : ${technicians}"
-                th:onclick="|window.location.href='/admin/user/technician/${technic.userId}'|"
-                style="cursor: pointer;">
+            <tr th:each="technic : ${technicians}"  class="clickable-row-technician" th:data-id="${technic.userId}">
                 <td>
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>
-                            <strong th:text="${technic.firstName} + ' ' + ${technic.lastName}">Name</strong><br>
-                            <small class="text-muted" th:text="'#' + ${technic.userId}">#ID</small>
+                            <strong th:text="${technic.firstName} + ' ' + ${technic.lastName}">Bike 1</strong>
+                            <span th:classappend="${technic.authorized == false ? 'text-danger' : 'd-none'}">- Awaiting Approval</span>
+                            <br>
+                            <small class="text-muted" th:text="'#' + ${technic.userId}">#34563</small>
                         </div>
                     </div>
                 </td>

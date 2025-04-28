@@ -19,7 +19,7 @@ public class TestBenchService {
     }
 
     public List<TestBench> getAllBenches() {
-        return testBenchRepository.findAll();
+        return testBenchRepository.findAllWithWorkshop();
     }
 
     public Optional<TestBench> getBenchById(Long id) {
@@ -27,7 +27,7 @@ public class TestBenchService {
     }
 
     public List<TestBench> getBenchesActive(BenchStatus benchStatus) {
-        return testBenchRepository.findByBenchStatus(benchStatus);
+        return testBenchRepository.findByBenchStatusWithWorkshop(benchStatus);
     }
 
     public List<TestBench> getTestBenchesByWorkshop(WorkShop workshop) {
