@@ -67,4 +67,9 @@ public class BikeEvalController {
 
         return "bikeEval/graphs";
     }
+
+    @GetMapping("/{testReportId}/1")
+    private String getReport(@PathVariable Long testReportId, Model model) {
+        return "bikeEval/report";
+    }
 }
