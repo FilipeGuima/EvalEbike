@@ -1,13 +1,16 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const addBenchForm = document.querySelector('form'); // Select the <form>
+    console.log("Script working");
+    const addBenchForm = document.getElementById('formAddBench'); // Select the <form>
+    addBenchForm.addEventListener('submit', addTestBench);
+
     const workshopSelected = document.getElementById('workshopNameOwner');
     const creationDateInput = document.getElementById('creationDateInput');
-    const benchesContainer = document.querySelector('.row'); // the container holding all benches
+    const benchesContainer = document.getElementById('benchesContainer');
 
     async function addTestBench(event) {
         event.preventDefault();
 
-        const response = await fetch(`/api/testbenches`, {
+        const response = await fetch("/api/testbenches", {
             method: "POST",
             headers: {
                 "Accept": "application/json",
@@ -49,9 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     `;
-        benchesContainer.prepend(card); // add the new bench at the top
+        benchesContainer.prepend(card);
     }
 
-// Attach the event listener
-    addBenchForm.addEventListener('submit', addTestBench);
 });

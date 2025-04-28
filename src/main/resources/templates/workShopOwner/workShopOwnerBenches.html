@@ -11,8 +11,8 @@
 <div class="container mt-5">
     <h1>Test Benches</h1>
 
-    <div class="row">
-        <div class="col-md-12" th:each="bench : ${testBenches}">
+    <div class="row"  id="benchesContainer">
+        <div class="col-md-12" th:each="bench : ${testBenches}" >
             <div class="card mb-4">
                 <div class="card-header">
                     <h5 th:text="'Test Bench #' + ${bench.serialNumber}"></h5>
@@ -46,16 +46,16 @@
 
     <h1 class="mb-4">Add Benches</h1>
     <div class="card p-4">
-        <form>
+        <form id="formAddBench">
             <div class="mb-3">
                 <label for="workshopNameOwner" class="form-label">Workshop Name</label>
-                <select id="workshopNameOwner" name="workshop" class="form-select">
+                <select id="workshopNameOwner" name="workshop" class="form-select" required>
                     <option th:each="workshop : ${workshops}"  th:text="${workshop.name}" th:value="${workshop.workshopId}"/>
                 </select>
             </div>
             <div class="mb-3">
                 <label for="creationDateInput" class="form-label">Creation Date</label>
-                <input type="date" class="form-control" id="creationDateInput" placeholder="dd/mm/yyyy">
+                <input type="date" class="form-control" id="creationDateInput" placeholder="dd/mm/yyyy" required>
             </div>
 
             <button type="submit" class="btn btn-primary" id="addTestBenchButton">Add Bench</button>
