@@ -51,6 +51,11 @@
                             <button type="submit" class="btn btn-custom btn-block">Login</button>
                         </div>
                     </form>
+
+                    <!-- Display error message if present -->
+                    <div th:if="${session.errorMessage}" style="color:red;">
+                        <p th:text="${session.errorMessage}"></p>
+                    </div>  
                 </div>
             </div>
         </div>
