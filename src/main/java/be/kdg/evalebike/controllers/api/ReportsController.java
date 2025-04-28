@@ -3,8 +3,6 @@ package be.kdg.evalebike.controllers.api;
 import be.kdg.evalebike.controllers.api.dtos.TestReportDto;
 import be.kdg.evalebike.domain.Test;
 import be.kdg.evalebike.domain.TestReport;
-import be.kdg.evalebike.repositories.TestReportRepository;
-import be.kdg.evalebike.repositories.TestRepository;
 import be.kdg.evalebike.services.TestReportService;
 import be.kdg.evalebike.services.TestService;
 import org.springframework.http.ResponseEntity;
@@ -31,7 +29,7 @@ public class ReportsController {
 
     @GetMapping("{bikeId}")
     public ResponseEntity<List<TestReportDto>> getReports(@PathVariable long bikeId) {
-        Optional<List<Test>> allTests = testService.getAllTest(bikeId);
+        Optional<List<Test>> allTests = testService.getAllTestFromUser(bikeId);
 
         if (allTests.isEmpty() || allTests.get().isEmpty()) {
             return ResponseEntity.notFound().build();

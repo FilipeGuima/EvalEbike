@@ -14,7 +14,8 @@ public interface TestRepository extends JpaRepository<Test, Long> {
 
     @Query("SELECT t FROM Test t LEFT JOIN FETCH t.testReport WHERE t.testId = :testId")
     Optional<Test> findByIdWithReport(@Param("testId") long testId);
-    
-    Optional<List<Test>> getTestsByEBike(long eBikeId);
+
+    @Query("SELECT t FROM Test t WHERE t.eBike.ebikeId = :eBikeId")
+    Optional<List<Test>> findByEBikeId(@Param("eBikeId") long eBikeId);
 
 }

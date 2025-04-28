@@ -1,17 +1,13 @@
 package be.kdg.evalebike.services;
 
-import be.kdg.evalebike.controllers.mvc.TestController;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Test;
-import be.kdg.evalebike.repositories.EBikeRepository;
 import be.kdg.evalebike.repositories.TestRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.io.ByteArrayResource;
-import org.springframework.core.io.Resource;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -95,8 +91,8 @@ public class TestService {
         return testRepository.findById(testId).get();
     }
     
-    public Optional<List<Test>> getAllTest(long bikeId){
-        return testRepository.getTestsByEBike(bikeId);
+    public Optional<List<Test>> getAllTestFromUser(long bikeId){
+        return testRepository.findByEBikeId(bikeId);
     }
     
 
