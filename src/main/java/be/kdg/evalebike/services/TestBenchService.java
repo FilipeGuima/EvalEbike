@@ -41,4 +41,10 @@ public class TestBenchService {
     public TestBench saveTestBench(TestBench testBench) {
         return testBenchRepository.save(testBench);
     }
+
+    public void acceptBench(long benchId) {
+        TestBench testBench = testBenchRepository.findById(benchId).orElseThrow();
+        testBench.setBenchStatus(BenchStatus.INACTIVE);
+        testBenchRepository.save(testBench);
+    }
 }

@@ -5,6 +5,7 @@
 <head>
     <title>Benches</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/admin/benches.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
@@ -20,14 +21,14 @@
                 <th>Location</th>
                 <th>Creation Date</th>
                 <th>Status</th>
-                <th></th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="bench : ${benches}">
+
                 <td>
                     <div class="d-flex align-items-center">
-                        <i class="bi bi-tools me-2"></i>
+                        <i class="bi bi-tools me-2" th:classappend="${bench.benchStatus.name() == 'WAITING_APPROVAL'} ? ' text-warning' : ''"></i>
                         <div>
                             <strong th:text="${bench.workshop.name} + ' ' + ${bench.serialNumber}">Bike 1</strong><br>
                             <small class="text-muted" th:text="'#' + ${bench.serialNumber}">#34563</small>
@@ -42,17 +43,45 @@
                       th:switch="${bench.benchStatus.name()}">
                     <span th:case="'ACTIVE'" class="bg-success badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
                     <span th:case="'INACTIVE'" class="bg-warning text-dark badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
-                    <span th:case="'WAITING_APPROVAL'" class="bg-info text-dark badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
+                    <button th:case="'WAITING_APPROVAL'" type="button"
+                            class="btn btn-sm btn-outline-info open-bench-modal"
+                            th:data-serial="${bench.serialNumber}"
+                            th:data-workshop="${bench.workshop.name}"
+                            th:data-location="${bench.workshop.location}"
+                            th:data-date="${bench.creationDate}"
+                            th:data-status="${bench.benchStatus.name()}">
+                        Approve
+                    </button>
                     <span th:case="*" class="bg-danger badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
                 </span>
                 </td>
 
-                <td>
-                    <i class="bi bi-three-dots-vertical"></i>
-                </td>
+
             </tr>
             </tbody>
         </table>
+    </div>
+</div>
+<!-- Bench Details Modal -->
+<div class="modal fade" id="benchModal" tabindex="-1" aria-labelledby="benchModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="benchModalLabel">Bench Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Serial Number:</strong> <span id="modalSerialNumber"></span></p>
+                <p><strong>Workshop:</strong> <span id="modalWorkshop"></span></p>
+                <p><strong>Location:</strong> <span id="modalLocation"></span></p>
+                <p><strong>Creation Date:</strong> <span id="modalCreationDate"></span></p>
+                <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button id="acceptBenchBtn" class="btn btn-success">Accept Bench</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
     </div>
 </div>
 </body>
