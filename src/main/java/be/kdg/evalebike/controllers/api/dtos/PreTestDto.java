@@ -2,9 +2,11 @@ package be.kdg.evalebike.controllers.api.dtos;
 
 public class PreTestDto {
     private Long testId;
-    private String type;  // Assuming TestType is an enum
+    private String type;
+    private Long bikeId;
 
-    public PreTestDto(Long testId) {
+    public PreTestDto(Long testId, Long bikeId) {
+        this.bikeId = bikeId;
         this.testId = testId;
     }
 
@@ -16,7 +18,8 @@ public class PreTestDto {
         return type;
     }
 
-    // Setter methods if needed
+    public Long bikeId() {return bikeId;}
+
     public void setTestId(Long testId) {
         this.testId = testId;
     }
@@ -24,4 +27,7 @@ public class PreTestDto {
     public void setType(String type) {
         this.type = type;
     }
+
+    public void setBikeId(Long bikeId) {this.bikeId = bikeId;}
+
 }

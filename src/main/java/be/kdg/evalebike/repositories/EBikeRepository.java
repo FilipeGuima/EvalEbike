@@ -2,6 +2,7 @@ package be.kdg.evalebike.repositories;
 
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Test;
+import be.kdg.evalebike.domain.TestReport;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -20,13 +21,16 @@ public interface EBikeRepository extends JpaRepository<Ebike, Long> {
 
     @Query("""
 SELECT ebike FROM Ebike ebike
-LEFT JOIN FETCH ebike.ebikeModel        
+LEFT JOIN FETCH ebike.ebikeModel
+LEFT JOIN FETCH ebike.tests
 """)
-    List<Ebike> findAllByEbikeModel();
+    List<Ebike> findAllByEbikeModelAndTests();
 
     @Query("""
     select test from Test test
+    join fetch test.testBench testBench
     join fetch test.eBike ebike
+    join fetch testBench.workshop
     where ebike.ebikeId = :ebikeId
     ORDER BY test.date DESC LIMIT 1
 """)
@@ -52,5 +56,11 @@ LEFT JOIN FETCH ebike.ebikeModel
 """)
     List<Test> findActiveTestsInOwnerWorkshops(@Param("ownerId") Long ownerId);
 //WORKS BUT WHEN TEST IS MADE USER_ID IS NULL
-}
+    @Query("""
+SELECT ebike FROM Ebike ebike
+LEFT JOIN FETCH ebike.tests t
+LEFT JOIN FETCH t.testReport
+""")
+    Ebike findByIdWithTests(Long ebikeId);
 
+}

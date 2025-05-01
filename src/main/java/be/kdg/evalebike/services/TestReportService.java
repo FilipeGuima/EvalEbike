@@ -41,8 +41,10 @@ public class TestReportService {
     @Transactional
     public TestReport addTestReport(TestReport report) {return reportRepository.save(report);}
 
+    public TestReport getTestReport(Long testReportId) { return reportRepository.findById(testReportId).get();}
+
     @Transactional
-    public ResponseEntity<String> getTestReport(TestReport testReport) {
+    public ResponseEntity<String> createTestReport(TestReport testReport) {
 
 //        var test = testService.getTestWithReport(testId);
 //        logger.info("Test: {}", test.get().getTestID());

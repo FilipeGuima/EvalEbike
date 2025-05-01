@@ -3,13 +3,12 @@ package be.kdg.evalebike.controllers.mvc;
 import be.kdg.evalebike.controllers.api.dtos.PreTestDto;
 import be.kdg.evalebike.controllers.mvc.viewmodels.TestViewModel;
 import be.kdg.evalebike.domain.*;
-import be.kdg.evalebike.services.EBikeService;
-import be.kdg.evalebike.services.TechnicianService;
-import be.kdg.evalebike.services.TestBenchService;
-import be.kdg.evalebike.services.TestService;
+import be.kdg.evalebike.security.UserDetailsImpl;
+import be.kdg.evalebike.services.*;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -26,17 +25,18 @@ public class TestController {
     private final EBikeService eBikeService;
     private final TestBenchService testBenchService;
     private final TechnicianService technicianService;
+    private final TestReportService testReportService;
 
-    public TestController(TestService testService, EBikeService eBikeService, TestBenchService testBenchService, TechnicianService technicianService) {
+    public TestController(TestService testService, EBikeService eBikeService, TestBenchService testBenchService, TechnicianService technicianService, TestReportService testReportService) {
         this.testService = testService;
         this.eBikeService = eBikeService;
         this.testBenchService = testBenchService;
         this.technicianService = technicianService;
+        this.testReportService = testReportService;
     }
 
     @GetMapping("/pre-check")
     public String getPreTestCheck(Model model) {
-        Long loggedInTechnicianId = 6L;
         long bench = 1L;
 
         TestViewModel test = new TestViewModel();
@@ -53,7 +53,8 @@ public class TestController {
     public String submitPreTest(
             @Valid @ModelAttribute("newTest") TestViewModel testvm,
             BindingResult result,
-            Model model) {
+            Model model,
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
 
 
         if (result.hasErrors()) {
@@ -63,15 +64,15 @@ public class TestController {
 
         Optional<Ebike> ebike = eBikeService.getEbike(testvm.getEbikeId());
         Optional<TestBench> testBench = testBenchService.getBenchById(testvm.getTestBenchId());
-//        Optional<Technician> technician = technicianService.getTechnicianById(testvm.getTechnicianId());
+        var tech = technicianService.getTechnicianById(userDetails.getUserId());
 
         logger.info("Ebike Optional: {}", ebike);
         logger.info("TestBench Optional: {}", testBench);
-//        logger.info("Tech Optional: {}", technician);
-        if (ebike.isEmpty() || testBench.isEmpty()) {
+
+        if (ebike.isEmpty() || testBench.isEmpty() || tech.isEmpty()) {
             model.addAttribute("error", "One or more required entities are missing.");
             logger.info("ERROR!!");
-            return "technician/preTestCheck";  // Redirect or show an error view
+            return "technician/preTestCheck";
         }
 
         var test = testService.addTest(new Test(
@@ -79,7 +80,8 @@ public class TestController {
                 true,
                 testBench.get(),
                 LocalDate.now(),
-                TestStatus.NOT_STARTED
+                TestStatus.NOT_STARTED,
+                tech.get()
         ));
 
         return "redirect:/test?testId=" + test.getTestID();
@@ -88,10 +90,11 @@ public class TestController {
     @GetMapping()
     public String getTest(@RequestParam Long testId,  Model model) {
         Test test = testService.getTest(testId);
-        PreTestDto preTestDto = new PreTestDto(test.getTestID());
+        PreTestDto preTestDto = new PreTestDto(test.getTestID(), test.geteBike().getEbikeId());
         model.addAttribute("preTestDto", preTestDto);
         return "technician/testing";
     }
+
 
 
 }
