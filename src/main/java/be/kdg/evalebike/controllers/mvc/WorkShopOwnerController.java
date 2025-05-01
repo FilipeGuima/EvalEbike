@@ -5,7 +5,6 @@ import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
 import be.kdg.evalebike.services.WorkshopOwnerService;
-import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
@@ -65,7 +64,7 @@ public class WorkShopOwnerController {
         model.addAttribute("pages", "dashboard");
         model.addAttribute("workshops", workshops);
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
-        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
         return "workShopOwner/workShopOwnerDashboard";
     }
 
@@ -165,7 +164,7 @@ public class WorkShopOwnerController {
         model.addAttribute("pages", "benches");
         model.addAttribute("title", "Benches");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
-        model.addAttribute("numberActiveBenches", testBenchService.getBenchesActive(BenchStatus.ACTIVE).size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
         return "workShopOwner/workShopOwnerBenches";
     }
 
