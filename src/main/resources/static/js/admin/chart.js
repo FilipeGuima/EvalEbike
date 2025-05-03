@@ -1,36 +1,62 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const dashboard = document.getElementById('admin-dashboard');
+    if (!dashboard) return;
 
-const uptimeCtx = document.getElementById('uptimeChart').getContext('2d');
-new Chart(uptimeCtx, {
-    type: 'doughnut',
-    data: {
-        labels: ['Running', 'Malfunction'],
-        datasets: [{
-            data: [98, 2],
-            backgroundColor: ['#007bff', '#000000']
-        }]
-    },
-    options: {
-        responsive: true,
-    }
-});
+    const testsPerBenchData = JSON.parse(dashboard.getAttribute('data-testsPerBench'));
+    const uptimeStats = JSON.parse(dashboard.getAttribute('data-uptimeStats'));
 
-const activityCtx = document.getElementById('activityChart').getContext('2d');
-new Chart(activityCtx, {
-    type: 'bar',
-    data: {
-        labels: ['Fiets Doctor 1', 'Donkey Republic 2', 'Velo Bench 1', 'Cyclecure 1', 'De Fietshoek 1', 'E-bis 1', 'E-repare 2'],
-        datasets: [{
-            label: 'Activity %',
-            data: [17.5, 11.2, 9.4, 8, 7.9, 6.1, 5.9],
-            backgroundColor: '#007bff'
-        }]
-    },
-    options: {
-        responsive: true,
-        scales: {
-            y: {
-                beginAtZero: true
+
+    const benchLabels = Object.keys(testsPerBenchData);
+    const benchCounts = Object.values(testsPerBenchData);
+
+    const uptimeLabels = Object.keys(uptimeStats);
+    const uptimeCounts = Object.values(uptimeStats);
+
+    const activityCtx = document.getElementById('activityChart').getContext('2d');
+    new Chart(activityCtx, {
+        type: 'bar',
+        data: {
+            labels: benchLabels,
+            datasets: [{
+                label: 'Activity %',
+                data: benchCounts,
+                backgroundColor: '#007bff'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Test Bench Activity'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
             }
         }
-    }
+    });
+
+    const uptimeCtx = document.getElementById('uptimeChart').getContext('2d');
+    new Chart(uptimeCtx, {
+        type: 'doughnut',
+        data: {
+            labels: uptimeLabels,
+            datasets: [{
+                data: uptimeCounts,
+                backgroundColor: ['#007bff', '#979292', '#ee0303', '#e9d74f']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Uptime Status'
+                }
+            }
+        }
+    });
 });
