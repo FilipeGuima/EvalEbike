@@ -1,3 +1,6 @@
+import {token, header} from 'static/js/util/csrf.js'
+
+
 document.addEventListener("DOMContentLoaded", function () {
     const technicianData = sessionStorage.getItem("selectedTechnician");
 
@@ -88,7 +91,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const response = await fetch(`/api/technicians/${technician.userId}`, {
                 method: "PATCH",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    [header]: token
                 },
                 body: JSON.stringify({
                     trainingDate: trainingDateInput,

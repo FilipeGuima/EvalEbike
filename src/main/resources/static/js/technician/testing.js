@@ -1,3 +1,5 @@
+import {header, token} from "../util/csrf";
+
 document.addEventListener("DOMContentLoaded", function () {
     console.log("JS Loaded"); // Debugging check
 
@@ -43,7 +45,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Accept": "application/json"
+                    "Accept": "application/json",
+                    [header]: token
                 },
                 body: JSON.stringify({ testId: testId, type: selectedTestType })
             });
@@ -73,7 +76,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const interval = setInterval(async () => {
             try {
                 const response = await fetch(`/api/test/${testId}/status`, {
-                    headers: { "Accept": "application/json" }
+                    headers: { "Accept": "application/json",
+                        [header]: token
+                    }
                 });
 
                 if (!response.ok) {
@@ -119,7 +124,9 @@ document.addEventListener("DOMContentLoaded", function () {
     async function fetchTestReport(testId) {
         try {
             const response = await fetch(`/api/test/${testId}/report`, {
-                headers: { "Accept": "application/json" }
+                headers: { "Accept": "application/json",
+                    [header]: token
+                }
             });
 
             if (!response.ok) {

@@ -1,0 +1,2 @@
+## here we create the CI-CD pipeline 
+## it connects to the server via Runners, the server changes every end of day

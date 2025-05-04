@@ -1,3 +1,5 @@
+import {header, token} from "../util/csrf";
+
 document.addEventListener("DOMContentLoaded", function () {
     const workshopOwnerData = sessionStorage.getItem("selectedWorkshopOwner");
 
@@ -43,8 +45,11 @@ document.addEventListener("DOMContentLoaded", function () {
     async function updateWorkshopOwner() {
         try {
             const response = await fetch(`/api/workshopowners/${workshopOwner.userId}`, {
-                method: "POST"
-            });
+                method: "POST",
+                headers: {
+                    [header]: token
+                }
+        });
 
             if (response.status === 204) {
                 alert("WorkshopOwner approved successfully!");

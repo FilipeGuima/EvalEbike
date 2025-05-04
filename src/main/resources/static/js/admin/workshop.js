@@ -1,3 +1,5 @@
+import {header, token} from "../util/csrf";
+
 console.log("workshop js working")
 
 const addWorkshopButton = document.getElementById("addWorkshopButton");
@@ -14,7 +16,8 @@ async function addWorkshop(event){
         method : "POST",
         headers: {
             "Accept": "application/json",
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            [header]: token
         },
         body: JSON.stringify(
             {
