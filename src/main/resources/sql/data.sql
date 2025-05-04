@@ -69,12 +69,10 @@ VALUES ('2025-03-31', true, 1, 6, 1, 1, 'NOT_STARTED'),
 INSERT INTO public.test_report (date, pre_test, total_score, report_id, test_test_id, comments, generated_id, type)
 VALUES ('2025-03-31', true, 0, 1, 1, null, '2ba31bce-7fc1-45e0-a822-ad7c95f6fb4a', 'FAST'),
        ('2025-04-01', true, 85, 2, 2, null, gen_random_uuid(), 'FAST'),
-       ('2025-04-02', true, 90, 3, 3, null, gen_random_uuid(), 'FULL'),
+       ('2025-04-02', true, 90, 3, 3, null, gen_random_uuid(), 'STRESS'),
        ('2025-04-03', true, 70, 4, 4, null, gen_random_uuid(), 'FAST'),
         ('2025-05-01', true, 70, 5, 5, null, gen_random_uuid(), 'FAST'),
         ('2025-05-03', true, 70, 6, 6, null, gen_random_uuid(), 'FAST');
-
-
 
 
 INSERT INTO public.bike_evaluation (assistance_level, battery_capacity, battery_current, battery_temperature_celsius, battery_voltage, bike_wheel_speed_kmh, cadence_rpm, charge_status, engine_power_watt, engine_rpm, horizontal_inclination, load_celln, load_power, rol_hz, roll_torque, status_plug, torque_crank_nm, vertical_inclination, wheel_power_watt, bike_evaluationid, test_report_report_id, time_stamp) VALUES (4, 86.304214, 19, 53, 41, 22.27482, 81, 0, 400, 1478, 50.31403, 125, 37, 2707.531, 100, false, 1.6181464, -8.70411, 200, 1, 1, '2025-03-31T14:36:44.197');

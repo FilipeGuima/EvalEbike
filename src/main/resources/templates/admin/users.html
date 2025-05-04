@@ -5,7 +5,7 @@
 <head>
     <title>Users</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
-    <script src="/js/admin/users.js" type="module"></script>
+    <script src="/js/users.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
@@ -88,9 +88,10 @@
             </thead>
             <tbody>
             <tr th:each="customer : ${customers}"
-                th:onclick="|window.location.href='/admin/user/customer?userId=${customer.userId}'|"
+                class="clickable-row-customer"
+                th:attr="data-userid=${customer.userId}, data-role=${role}"
                 style="cursor: pointer;">
-                <td>
+            <td>
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>

@@ -59,6 +59,7 @@ public class TechnicianController {
         List<Customer> customers = customerService.getAllCustomers();
         model.addAttribute("customers", customers);
         model.addAttribute("pages", "customers");
+        model.addAttribute("role", "technician");
         return "/technician/yourCustomer";
     }
 
@@ -157,4 +158,32 @@ public class TechnicianController {
 
         return "/technician/profile";
     }
+
+    @GetMapping("/user/{type}")
+    public String getCustomerProfile(@PathVariable String type,
+                                     @RequestParam Long userId,
+                                     @AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+
+
+        if (!type.equalsIgnoreCase("customer")) {
+            throw new IllegalArgumentException("Only customer type supported for technician access");
+        }
+
+        model.addAttribute("headerRole", "technician");
+
+        var customer = customerService
+                .getCustomerWithEbikesById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("Customer not found"));
+        model.addAttribute("customer", customer);
+        model.addAttribute("pages", "user-profile-customer");
+        model.addAttribute("ebikes", customer.getEbikes());
+
+
+        return "/userProfile";
+    }
+
 }

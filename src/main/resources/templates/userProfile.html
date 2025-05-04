@@ -8,7 +8,18 @@
 </head>
 <body>
 
-<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+<th:block th:if="${headerRole == 'admin'}">
+    <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+</th:block>
+
+<th:block th:if="${headerRole == 'technician'}">
+    <header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+</th:block>
+
+<th:block th:if="${headerRole == 'workshopowner'}">
+    <header th:replace="~{fragments/header :: headerWorkshopOwner(${pages}, ${workshopOwner}, ${numberBenches}, ${numberActiveBenches})}"></header>
+</th:block>
+
 
 <div class="container mt-4">
     <h2>User Profile</h2>

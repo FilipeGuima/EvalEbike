@@ -6,8 +6,6 @@ import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,7 +21,6 @@ import java.util.Map;
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
-    private static final Logger log = LoggerFactory.getLogger(AdminController.class);
     private final AdminService adminService;
     private final WorkshopOwnerService workshopOwnerService;
     private final WorkshopService workshopService;
@@ -127,6 +124,7 @@ public class AdminController {
 
         model.addAttribute("workshopOwners", workshopOwnerService.getAllWorkshopOwner());
         model.addAttribute("technicians", technicianService.getAllTechniciansWithWorkshop());
+        model.addAttribute("role", "admin");
         model.addAttribute("customers", customerService.getAllCustomers());
 
         return "/admin/users";
@@ -231,6 +229,7 @@ public class AdminController {
                 .map(adm -> new AdminViewModel(adm.getUserId(), adm.getFirstName(), adm.getLastName()))
                 .orElseThrow();
 
+        model.addAttribute("headerRole", "admin");
         model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
@@ -242,7 +241,7 @@ public class AdminController {
                         .orElseThrow(() -> new IllegalArgumentException("Technician not found"));
                 model.addAttribute("technician", technician);
                 model.addAttribute("pages", "user-profile-technician");
-                return "/admin/userProfile";
+                return "/userProfile";
             }
             case "workshopowner" -> {
                 var workshopOwner = workshopOwnerService
@@ -251,7 +250,7 @@ public class AdminController {
                 model.addAttribute("workshopOwner", workshopOwner);
                 model.addAttribute("pages", "user-profile-workshopOwner");
                 model.addAttribute("workShops", workshopOwner.getWorkShops());
-                return "/admin/userProfile";
+                return "/userProfile";
             }
             case "customer" -> {
                 var customer = customerService
@@ -260,7 +259,7 @@ public class AdminController {
                 model.addAttribute("customer", customer);
                 model.addAttribute("pages", "user-profile-customer");
                 model.addAttribute("ebikes", customer.getEbikes());
-                return "/admin/userProfile";
+                return "/userProfile";
             }
             default -> throw new IllegalArgumentException("Invalid user type");
         }
