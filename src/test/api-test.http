@@ -43,3 +43,17 @@ Cookie: JSESSIONID=B09B93EEA1BE84C2AE4C9AE2FAD3E3AD
 GET http://localhost:8080/api/workshops/5
 Content-Type: application/json
 Cookie: JSESSIONID=B09B93EEA1BE84C2AE4C9AE2FAD3E3AD
+
+### Create a bench
+POST http://localhost:8080/api/testbenches
+Accept: application/json
+Content-Type: application/json
+
+{
+  "creationDate": "2024-10-02",
+  "workshopId": "1"
+}
+
+### Approve bench
+PATCH http://localhost:8080/api/testbenches/2/accept
+Cookie: JSESSIONID=B80F8D13021974B81D9B7098DCAD5F7A

@@ -8,7 +8,6 @@ import be.kdg.evalebike.domain.WorkShop;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class TestBenchService {
@@ -26,7 +25,7 @@ public class TestBenchService {
         return testBenchRepository.findById(id);
     }
 
-    public List<TestBench> getBenchesActive(BenchStatus benchStatus) {
+    public List<TestBench> getBenchesByStatus(BenchStatus benchStatus) {
         return testBenchRepository.findByBenchStatusWithWorkshop(benchStatus);
     }
 
@@ -36,5 +35,15 @@ public class TestBenchService {
 
     public List<TestBench> getDetailedTestBenchesByWorkshopIds(List<Long> workshopIds) {
         return testBenchRepository.findDetailedByWorkshopIds(workshopIds);
+    }
+
+    public TestBench saveTestBench(TestBench testBench) {
+        return testBenchRepository.save(testBench);
+    }
+
+    public void acceptBench(long benchId) {
+        TestBench testBench = testBenchRepository.findById(benchId).orElseThrow();
+        testBench.setBenchStatus(BenchStatus.INACTIVE);
+        testBenchRepository.save(testBench);
     }
 }

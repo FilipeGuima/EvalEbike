@@ -20,26 +20,29 @@ import java.util.stream.Collectors;
 public class WorkshopsController {
     private final WorkshopOwnerService workshopOwnerService;
     private final WorkshopService workshopService;
+    private final WorkShopMapper workShopMapper;
 
-    public WorkshopsController(WorkshopOwnerService workshopOwnerService, WorkshopService workshopService) {
+    public WorkshopsController(WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, WorkShopMapper workShopMapper) {
         this.workshopOwnerService = workshopOwnerService;
         this.workshopService = workshopService;
+        this.workShopMapper = workShopMapper;
     }
 
     // For ADMIN: provides ownerId
     @PostMapping()
-    public ResponseEntity<WorkShop> addWorkshop(@RequestBody @Valid NewWorkshopDto newWorkshopDto) {
+    public ResponseEntity<WorkshopResponseDto> addWorkshop(@RequestBody @Valid NewWorkshopDto newWorkshopDto) {
         var owner = workshopOwnerService.getWorkshopOwnerWithWorkshops(newWorkshopDto.ownerId());
         if (owner.isEmpty()) {
             return ResponseEntity.badRequest().build();
         }
         WorkShopOwner workShopOwner = owner.get();
 
-        WorkshopDto workshopDto = new WorkshopDto(newWorkshopDto.name(), newWorkshopDto.location(), workShopOwner);
-        WorkShop workShop = new WorkShop(workshopDto.name(), workshopDto.location(), workShopOwner);
-        workshopService.addWorkshop(new WorkShop(workshopDto.name(), workshopDto.location(), workShopOwner));
+        WorkShop workShop = new WorkShop(newWorkshopDto.name(), newWorkshopDto.location(), workShopOwner);
+        workshopService.addWorkshop(workShop);
 
-        return new ResponseEntity<>(workShop, HttpStatus.CREATED);
+        WorkshopResponseDto responseDto = workShopMapper.toWorkshopDto(workShop);
+
+        return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
     }
 
 
