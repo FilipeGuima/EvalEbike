@@ -12,7 +12,7 @@ public class Ebike {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long ebikeId;
     private String chassisNumber;
-    private LocalDate productionDate;
+    private LocalDate registrationDate;
     @OneToMany(mappedBy = "eBike", orphanRemoval = true)
     private List<Test> tests;
     @ManyToOne(fetch = FetchType.LAZY)
@@ -21,10 +21,10 @@ public class Ebike {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private EbikeModel ebikeModel;
 
-    public Ebike(Customer customer, List<Test> tests, int motorTorque, int enginePowerNominal, int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage, String gear, String bikeSize, String motorType, LocalDate productionDate, String chassisNumber) {
+    public Ebike(Customer customer, List<Test> tests, int motorTorque, int enginePowerNominal, int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage, String gear, String bikeSize, String motorType, LocalDate registrationDate, String chassisNumber) {
         this.customer = customer;
         this.tests = tests;
-        this.productionDate = productionDate;
+        this.registrationDate = registrationDate;
         this.chassisNumber = chassisNumber;
     }
 
@@ -47,12 +47,12 @@ public class Ebike {
         this.chassisNumber = chassisNumber;
     }
 
-    public LocalDate getProductionDate() {
-        return productionDate;
+    public LocalDate getRegistrationDate() {
+        return registrationDate;
     }
 
-    public void setProductionDate(LocalDate productionDate) {
-        this.productionDate = productionDate;
+    public void setRegistrationDate(LocalDate registrationDate) {
+        this.registrationDate = registrationDate;
     }
 
     public List<Test> getTests() {

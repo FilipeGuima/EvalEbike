@@ -4,6 +4,7 @@ import be.kdg.evalebike.controllers.mvc.viewmodels.ChartDataViewModel;
 import be.kdg.evalebike.domain.BikeEvaluation;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.services.BikeEvaluationService;
+import be.kdg.evalebike.services.EBikeService;
 import be.kdg.evalebike.services.TestReportService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,15 +25,17 @@ public class BikeEvalController {
     private static final Logger log = LoggerFactory.getLogger(BikeEvalController.class);
     private final BikeEvaluationService bikeEvalService;
     private final TestReportService testReportService;
+    private final EBikeService ebikeService;
 
-    public BikeEvalController(BikeEvaluationService bikeEvalService, TestReportService testReportService) {
+    public BikeEvalController(BikeEvaluationService bikeEvalService, TestReportService testReportService, EBikeService ebikeService) {
         this.bikeEvalService = bikeEvalService;
         this.testReportService = testReportService;
+        this.ebikeService = ebikeService;
     }
 
 
-    @GetMapping("/{testReportId}/2")
-    private String getGraphs(@PathVariable Long testReportId, Model model) {
+    @GetMapping("/{eBikeId}/{testReportId}/2")
+    private String getGraphs(@PathVariable Long testReportId,@PathVariable Long eBikeId, Model model) {
         TestReport testReport = testReportService.getTestReport(testReportId);
         List<BikeEvaluation> evals = bikeEvalService.getBikeEvalByTestReport(testReport);
         List<ChartDataViewModel> chartData = bikeEvalService.generateChart(evals);
@@ -68,8 +71,16 @@ public class BikeEvalController {
         return "bikeEval/graphs";
     }
 
-    @GetMapping("/{testReportId}/1")
-    private String getReport(@PathVariable Long testReportId, Model model) {
+    @GetMapping("/{eBikeId}/{testReportId}/1")
+    private String getReport(@PathVariable Long testReportId,@PathVariable Long eBikeId, Model model) {
+        var eBike = ebikeService.getEbikebyIdWithEBikeModel(eBikeId);
+        var testReport = testReportService.getTestReportWithTestAndComponents(testReportId);
+        var test = testReport.getTest();
+        var components = testReport.getComponents();
+        model.addAttribute("eBike", eBike);
+        model.addAttribute("testReport", testReport);
+        model.addAttribute("test", test);
+        model.addAttribute("components", components);
         return "bikeEval/report";
     }
 }
