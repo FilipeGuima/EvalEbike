@@ -6,31 +6,26 @@ deploy_app:
   tags:
     - azure
     - evalebike
-  variables:
-    SSH_USER: "student"
   before_script:
+    # Start SSH agent and add the private key from CI/CD variables
     - eval $(ssh-agent -s)
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     - mkdir -p ~/.ssh
     - ssh-keyscan "$SERVER_IP" >> ~/.ssh/known_hosts
+    - ssh-keyscan gitlab.com >> ~/.ssh/known_hosts # Add GitLab's SSH key
   script:
-    - echo "🔄 Deploying to $SERVER_IP..."
+    - echo "Cloning the repository and deploying the app..."
     - |
-      ssh "$SSH_USER@$SERVER_IP" << 'EOF'
-        set -e
-        cd ~
-
+      ssh "$SSH_USER@$SERVER_IP" << EOF
         if [ ! -d "eVALeBike" ]; then
-          git clone https://gitlab.com/kdg-ti/integration-4/2024-2025/team-5/evalebike.git eVALeBike
+          git clone git@gitlab.com:kdg-ti/integration-4/2024-2025/team-5/evalebike.git eVALeBike
+        else
+          cd eVALeBike && git pull origin main
         fi
 
-        cd eVALeBike
-        git pull origin main
-
-        docker-compose down || true
+        cd ~/eVALeBike
+        docker-compose down
         docker-compose up -d
-
         docker ps
-        echo "🧾 Docker logs:"
-        docker-compose logs --tail=50
+        docker-compose logs
       EOF
