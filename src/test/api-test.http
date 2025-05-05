@@ -1,12 +1,14 @@
 ###
-POST http://localhost:8080/api/admins/addWorkshop
+POST http://localhost:8080/api/workshops
 Accept: application/json
 Content-Type: application/json
+Cookie: JSESSIONID=763C563C752D8BD66BB9E06B033265D8
+X-Csrf-Token: ff_8boxEY1r4yt0DiRdk5I5g5ces5ttcuLrmIqtjceEIVUj2H8fEXe18UmLV_OUz6zpQgrkByP6a1b1xgI-CG5lURdhpM3uV
 
 {
   "name": "Fiets",
   "location": "Antwerp",
-  "ownerId": 1
+  "ownerId": 5
 }
 
 ###
