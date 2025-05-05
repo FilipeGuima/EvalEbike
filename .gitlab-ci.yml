@@ -8,7 +8,9 @@ build_app:
     - azure
     - evalebike
   script:
-    # Ensure the .jar file is built using Gradle
+    # Ensure gradlew has execute permissions
+    - echo "Setting execute permissions for gradlew..."
+    - chmod +x ./gradlew # Set the execute permission on gradlew
     - echo "Building the Java application with Gradle..."
     - ./gradlew build # Builds the .jar file
     - ls build/libs/ # Check if the .jar file exists
