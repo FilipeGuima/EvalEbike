@@ -1,2 +1,12 @@
 ## here we create the CI-CD pipeline 
 ## it connects to the server via Runners, the server changes every end of day
+stages:
+  - deploy
+
+deploy_app:
+  stage: deploy
+  tags:
+    - azure
+  script:
+    - echo "Starting PostgreSQL service with Docker Compose..."
+    - docker-compose -f docker-compose.yaml up -d
