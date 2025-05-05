@@ -1,4 +1,4 @@
-import {token, header} from 'static/js/util/csrf.js'
+import {token, header} from '../util/csrf.js'
 
 
 document.addEventListener("DOMContentLoaded", function () {

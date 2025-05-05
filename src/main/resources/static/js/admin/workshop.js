@@ -1,4 +1,4 @@
-import {header, token} from "../util/csrf";
+import {token, header} from '../util/csrf.js'
 
 console.log("workshop js working")
 

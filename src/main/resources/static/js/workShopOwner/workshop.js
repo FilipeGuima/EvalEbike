@@ -1,4 +1,4 @@
-import {header, token} from "../util/csrf";
+import {token, header} from '../util/csrf.js'
 
 const addWorkshopButton = document.getElementById("addWorkshopButton");
 const nameWorkshop = document.getElementById("workshopName");

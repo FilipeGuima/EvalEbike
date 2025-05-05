@@ -1,4 +1,4 @@
-import {header, token} from "../util/csrf";
+import {token, header} from '../util/csrf.js'
 
 document.addEventListener("DOMContentLoaded", function () {
     const workshopOwnerData = sessionStorage.getItem("selectedWorkshopOwner");
@@ -47,6 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const response = await fetch(`/api/workshopowners/${workshopOwner.userId}`, {
                 method: "POST",
                 headers: {
+                    "Content-Type": "application/json",
                     [header]: token
                 }
         });
