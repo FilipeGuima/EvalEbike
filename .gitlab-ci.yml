@@ -1,33 +1,30 @@
 stages:
   - deploy
 
-# Stage 1: Deploy the app
 deploy_app:
   stage: deploy
   tags:
     - azure
     - evalebike
+  before_script:
+    # Start SSH agent and add the private key from CI/CD variables
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - ssh-keyscan "$SERVER_IP" >> ~/.ssh/known_hosts
   script:
     - echo "Cloning the repository and deploying the app..."
     - |
-      ssh -i ~/.ssh/azure "$SSH_USER@$SERVER_IP" << EOF
-        # Clone the repository
+      ssh "$SSH_USER@$SERVER_IP" << EOF
         if [ ! -d "eVALeBike" ]; then
           git clone https://gitlab.com/kdg-ti/integration-4/2024-2025/team-5/evalebike.git eVALeBike
         else
           cd eVALeBike && git pull origin main
         fi
 
-        # Navigate to the app directory and deploy using Docker Compose
         cd ~/eVALeBike
-
-        # Make sure the containers are stopped and removed (if they exist)
         docker-compose down
-
-        # Start the containers
         docker-compose up -d
-
-        # Check the status of the containers
         docker ps
         docker-compose logs
       EOF
