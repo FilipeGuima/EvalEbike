@@ -4,6 +4,7 @@ import be.kdg.evalebike.controllers.mvc.viewmodels.ChartDataViewModel;
 import be.kdg.evalebike.domain.BikeEvaluation;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.services.BikeEvaluationService;
+import be.kdg.evalebike.services.ComponentService;
 import be.kdg.evalebike.services.EBikeService;
 import be.kdg.evalebike.services.TestReportService;
 import org.slf4j.Logger;
@@ -26,11 +27,13 @@ public class BikeEvalController {
     private final BikeEvaluationService bikeEvalService;
     private final TestReportService testReportService;
     private final EBikeService ebikeService;
+    private final ComponentService componentService;
 
-    public BikeEvalController(BikeEvaluationService bikeEvalService, TestReportService testReportService, EBikeService ebikeService) {
+    public BikeEvalController(BikeEvaluationService bikeEvalService, TestReportService testReportService, EBikeService ebikeService, ComponentService componentService) {
         this.bikeEvalService = bikeEvalService;
         this.testReportService = testReportService;
         this.ebikeService = ebikeService;
+        this.componentService = componentService;
     }
 
 
@@ -76,11 +79,13 @@ public class BikeEvalController {
         var eBike = ebikeService.getEbikebyIdWithEBikeModel(eBikeId);
         var testReport = testReportService.getTestReportWithTestAndComponents(testReportId);
         var test = testReport.getTest();
-        var components = testReport.getComponents();
+        var visualInspectionComponents = componentService.createMapOfVIComponents(testReport.getComponents());
+        var functionalPerformanceComponents = componentService.createMapOfFPComponents(testReport.getComponents());
         model.addAttribute("eBike", eBike);
         model.addAttribute("testReport", testReport);
         model.addAttribute("test", test);
-        model.addAttribute("components", components);
+        model.addAttribute("vIComponents", visualInspectionComponents);
+        model.addAttribute("fCComponents", functionalPerformanceComponents);
         return "bikeEval/report";
     }
 }

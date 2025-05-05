@@ -11,8 +11,12 @@
 <header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
 
 <div class="container mt-4">
-  <h1 class="mb-4">Bike Evaluation Report</h1>
-  <a href="#" th:href="@{/evaluation/{eBikeId}/{testReportId}/2(eBikeId=${eBikeId}, testReportId=${testReportId})}" class="btn btn-primary">Next Page</a>
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="mb-0">Bike Evaluation Report</h1>
+      <a href="#" th:href="@{/evaluation/{eBikeId}/{testReportId}/2(eBikeId=${eBikeId}, testReportId=${testReportId})}" class="btn btn-primary">Next Page</a>
+    </div>
+  </div>
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -57,37 +61,24 @@
             <thead class="table-light">
             <tr>
               <th>Component</th>
-              <th class="status-col" >--</th>
-              <th class="status-col" >-</th>
-              <th class="status-col" >&nbsp;</th>
-              <th class="status-col" >+</th>
-              <th class="status-col" >++</th>
-              <th class="status-col" >n/a</th>
+              <th class="status-col">--</th>
+              <th class="status-col">-</th>
+              <th class="status-col">&nbsp;</th>
+              <th class="status-col">+</th>
+              <th class="status-col">++</th>
+              <th class="status-col">n/a</th>
             </tr>
             </thead>
             <tbody>
-            <tr><td class="text-start">Tyres</td><td th:text="${components.tyres == T(be.kdg.evalebike.domain.Condition).VERY_BAD ? '✓' : ''}"></td><td></td><td></td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Bell</td><td></td><td></td><td></td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Crank</td><td></td><td></td><td></td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Electric Cabling</td><td></td><td></td><td></td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Frame</td><td></td><td></td><td></td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Handles</td><td></td><td></td><td></td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Chain</td><td></td><td></td><td></td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Pedals</td><td></td><td></td><td></td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Reflectors</td><td></td><td></td><td></td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Brake Pads</td><td></td><td></td><td></td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Brake Handles</td><td></td><td>✓</td><td></td><td></td><td></td><td></td></tr>
-            <tr><td class="text-start">Brake Cables</td><td>✓</td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td class="text-start">Brake Disks</td><td>✓</td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td class="text-start">Shift Cables</td><td>✓</td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><td class="text-start">Mudguards</td><td></td><td></td><td></td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Handlebar</td><td></td><td></td><td></td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Rear Gear</td><td></td><td></td><td></td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Front Gear</td><td></td><td></td><td></td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Spokes</td><td></td><td></td><td></td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Rear Suspension</td><td></td><td></td><td></td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Front Suspension</td><td></td><td></td><td></td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Saddle</td><td></td><td></td><td></td><td></td><td>✓</td><td></td></tr>
+            <tr th:each="component : ${vIComponents}">
+              <td class="text-start" th:text="${component.name}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).VERY_BAD ? '✓' : ''}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).BAD ? '✓' : ''}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).NEUTRAL ? '✓' : ''}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).GOOD ? '✓' : ''}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).VERY_GOOD ? '✓' : ''}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).NA ? '✓' : ''}"></td>
+            </tr>
             </tbody>
           </table>
 
@@ -262,21 +253,18 @@
             <thead class="table-light">
             <tr>
               <th>Component</th>
-              <th class="status-col" >-</th>
-              <th class="status-col" >+</th>
-              <th class="status-col" >n/a</th>
+              <th class="status-col">-</th>
+              <th class="status-col">+</th>
+              <th class="status-col">n/a</th>
             </tr>
             </thead>
             <tbody>
-            <tr><td class="text-start">Rear Light</td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Rear Brake</td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Derailleur Gears</td><td>✓</td><td></td><td></td></tr>
-            <tr><td class="text-start">Display</td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Phone Holder</td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Hub Gear</td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Front light</td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Front Brake</td><td></td><td>✓</td><td></td></tr>
-            <tr><td class="text-start">Saddle Suspension</td><td></td><td></td><td>✓</td></tr>
+            <tr th:each="componentStatus : ${fCComponents}">
+              <td class="text-start" th:text="${componentStatus.name}"></td>
+              <td th:text="${componentStatus.value == T(be.kdg.evalebike.domain.Condition).BAD ? '✓' : ''}"></td>
+              <td th:text="${componentStatus.value == T(be.kdg.evalebike.domain.Condition).GOOD ? '✓' : ''}"></td>
+              <td th:text="${componentStatus.value == T(be.kdg.evalebike.domain.Condition).NA ? '✓' : ''}"></td>
+            </tr>
             </tbody>
           </table>
 
