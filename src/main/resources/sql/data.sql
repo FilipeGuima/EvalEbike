@@ -36,7 +36,7 @@ VALUES
 
 -- Insert into e_bike_model
 INSERT INTO public.e_bike_model (battery_capacity, battery_max_support, engine_power_max, engine_power_nominal, mileage, motor_torque, bike_size, brand, gear_type, model, motor_type, power_train)
-VALUES ( 5000, 10000, 750, 500, 1000, 50, 'Large','Carrera', '10-speed', 'R 1000','Brushless', 'Mid-drive');
+VALUES ( 5000, 100, 750, 500, 1000, 50, 'Large','Carrera', '10-speed', 'R 1000','Brushless', 'Mid-drive');
 
 
 -- Insert into e_bike
