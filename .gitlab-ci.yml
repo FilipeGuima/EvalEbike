@@ -12,7 +12,7 @@ deploy_app:
     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     - mkdir -p ~/.ssh
     - ssh-keyscan "$SERVER_IP" >> ~/.ssh/known_hosts
-    - ssh-keyscan gitlab.com >> ~/.ssh/known_hosts # Add GitLab's SSH key
+    - ssh-keyscan gitlab.com >> ~/.ssh/known_hosts  # Add GitLab's SSH key
   script:
     - echo "Cloning the repository and deploying the app..."
     - |
@@ -24,8 +24,8 @@ deploy_app:
         fi
 
         cd ~/eVALeBike
-        docker-compose down
-        docker-compose up -d
-        docker ps
-        docker-compose logs
+        sudo docker-compose down
+        sudo docker-compose up -d
+        sudo docker ps
+        sudo docker-compose logs
       EOF
