@@ -7,18 +7,15 @@ deploy_app:
     - azure
     - evalebike
   before_script:
-    # Start SSH agent and add the private key from CI/CD variables
-    - eval $(ssh-agent -s)
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    - mkdir -p ~/.ssh
-    - ssh-keyscan "$SERVER_IP" >> ~/.ssh/known_hosts
-    # Configure Git credentials for HTTPS cloning
+    # Ensure the token is used to clone the repo
     - git config --global credential.helper store
     - echo "https://$CI_GITLAB_USER:$CI_JOB_TOKEN@gitlab.com" > ~/.git-credentials
+    - mkdir -p ~/.ssh
+    - ssh-keyscan "$SERVER_IP" >> ~/.ssh/known_hosts
   script:
     - echo "Cloning the repository and deploying the app..."
     - |
-      ssh -o StrictHostKeyChecking=no "$SSH_USER@$SERVER_IP" << EOF
+      ssh "$SSH_USER@$SERVER_IP" << EOF
         if [ ! -d "eVALeBike" ]; then
           git clone https://gitlab.com/kdg-ti/integration-4/2024-2025/team-5/evalebike.git eVALeBike
         else
