@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+>
 <head>
   <title>Bike Evaluation Report</title>
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
@@ -8,7 +10,14 @@
 </head>
 <body>
 
-<header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+<th:block th:if="${role == 'TECHNICIAN'}">
+  <header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+</th:block>
+
+<th:block th:if="${role == 'USER'}">
+  <header th:replace="~{fragments/header :: headerCustomer(${pages}, ${customer})}"></header>
+</th:block>
+
 
 <div class="container mt-4">
   <div class="container mt-4">

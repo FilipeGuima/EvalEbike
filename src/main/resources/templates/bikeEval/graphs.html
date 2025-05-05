@@ -9,7 +9,13 @@
     <script defer src="/js/bikeEval/graphs.js"></script>
 </head>
 <body>
-<header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+<th:block th:if="${role == 'TECHNICIAN'}">
+    <header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+</th:block>
+
+<th:block th:if="${role == 'USER'}">
+    <header th:replace="~{fragments/header :: headerCustomer(${pages}, ${customer})}"></header>
+</th:block>
 
 <div class="container my-5">
     <div class="container mt-4">

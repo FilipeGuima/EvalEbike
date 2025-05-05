@@ -3,12 +3,14 @@ package be.kdg.evalebike.controllers.mvc;
 import be.kdg.evalebike.controllers.mvc.viewmodels.ChartDataViewModel;
 import be.kdg.evalebike.domain.BikeEvaluation;
 import be.kdg.evalebike.domain.TestReport;
+import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.BikeEvaluationService;
 import be.kdg.evalebike.services.ComponentService;
 import be.kdg.evalebike.services.EBikeService;
 import be.kdg.evalebike.services.TestReportService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.stereotype.Repository;
 import org.springframework.ui.Model;
@@ -39,7 +41,10 @@ public class BikeEvalController {
 
 
     @GetMapping("/2")
-    private String getGraphs(@RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
+    private String getGraphs(@AuthenticationPrincipal UserDetailsImpl user, @RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
         TestReport testReport = testReportService.getTestReport(testReportId);
         List<BikeEvaluation> evals = bikeEvalService.getBikeEvalByTestReport(testReport);
         List<ChartDataViewModel> chartData = bikeEvalService.generateChart(evals);
@@ -73,12 +78,17 @@ public class BikeEvalController {
                 "measurementTypes", measurementTypes
         ));
         model.addAttribute("pages", "test");
+        model.addAttribute("role", user.getRole().toString());
+        log.debug(user.getRole().toString());
 
         return "bikeEval/graphs";
     }
 
     @GetMapping("/1")
-    private String getReport( @RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
+    private String getReport(@AuthenticationPrincipal UserDetailsImpl user, @RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
         var eBike = ebikeService.getEbikebyIdWithEBikeModel(eBikeId);
         var testReport = testReportService.getTestReportWithTestAndComponents(testReportId);
         var test = testReport.getTest();
@@ -89,6 +99,7 @@ public class BikeEvalController {
         model.addAttribute("test", test);
         model.addAttribute("vIComponents", visualInspectionComponents);
         model.addAttribute("fCComponents", functionalPerformanceComponents);
+        model.addAttribute("role", user.getRole().toString());
         return "bikeEval/report";
     }
 }
