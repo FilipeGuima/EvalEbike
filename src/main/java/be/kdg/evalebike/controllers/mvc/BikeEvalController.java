@@ -15,6 +15,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.HashMap;
 import java.util.List;
@@ -37,8 +38,8 @@ public class BikeEvalController {
     }
 
 
-    @GetMapping("/{eBikeId}/{testReportId}/2")
-    private String getGraphs(@PathVariable Long testReportId,@PathVariable Long eBikeId, Model model) {
+    @GetMapping("/2")
+    private String getGraphs(@RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
         TestReport testReport = testReportService.getTestReport(testReportId);
         List<BikeEvaluation> evals = bikeEvalService.getBikeEvalByTestReport(testReport);
         List<ChartDataViewModel> chartData = bikeEvalService.generateChart(evals);
@@ -65,6 +66,8 @@ public class BikeEvalController {
                 "loadPower"
         );
 
+        model.addAttribute("eBikeId", eBikeId);
+        model.addAttribute("testReportId", testReportId);
         model.addAttribute("bikeEval", Map.of(
                 "testResults", chartData,
                 "measurementTypes", measurementTypes
@@ -74,8 +77,8 @@ public class BikeEvalController {
         return "bikeEval/graphs";
     }
 
-    @GetMapping("/{eBikeId}/{testReportId}/1")
-    private String getReport(@PathVariable Long testReportId,@PathVariable Long eBikeId, Model model) {
+    @GetMapping("/1")
+    private String getReport( @RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
         var eBike = ebikeService.getEbikebyIdWithEBikeModel(eBikeId);
         var testReport = testReportService.getTestReportWithTestAndComponents(testReportId);
         var test = testReport.getTest();

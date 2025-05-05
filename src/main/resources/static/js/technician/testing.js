@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const testId = document.getElementById("testIdHolder").dataset.testid;
+
         console.log("Starting test:", selectedTestType, "Test ID:", testId);
 
         // Replace button text with a loading spinner
@@ -101,13 +102,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         // Remove old button
                         button.remove();
+                    const eBikeId = document.getElementById("eBikeIdHolder").dataset.ebikeid;
 
-                        // Create new "Complete Test" button
+
+                    // Create new "Complete Test" button
                         const completeButton = document.createElement("button");
                         completeButton.textContent = "View Test";
                         completeButton.className = "btn btn-success";
                         completeButton.addEventListener("click", function () {
-                            window.location.href = "/evaluation/" + testReportId + "/2"; // Redirect
+                            window.location.href = `/evaluation/1?eBikeId=${eBikeId}&testReportId=${testReportId}`;
                         });
 
                         // Append the new button where the old one was

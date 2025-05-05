@@ -14,7 +14,7 @@
   <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
       <h1 class="mb-0">Bike Evaluation Report</h1>
-      <a href="#" th:href="@{/evaluation/{eBikeId}/{testReportId}/2(eBikeId=${eBikeId}, testReportId=${testReportId})}" class="btn btn-primary">Next Page</a>
+      <a href="#" th:href="@{/evaluation/2(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-primary">Next Page</a>
     </div>
   </div>
 

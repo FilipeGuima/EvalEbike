@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         const badgeClass = report.status === "COMPLETED" ? "badge bg-success" : "badge bg-secondary";
 
                         const link = document.createElement("a");
-                        link.href = `/evaluation/${bikeId}/${report.id}/1`;
+                        link.href = `/evaluation/1?eBikeId=${bikeId}&testReportId=${report.id}`;
                         link.textContent = `Test: ${report.date}`;
                         link.style.textDecoration = "none";
                         link.style.color = "inherit";
