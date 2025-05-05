@@ -1,12 +1,32 @@
-## here we create the CI-CD pipeline 
-## it connects to the server via Runners, the server changes every end of day
 stages:
   - deploy
 
+# Stage 1: Deploy the app
 deploy_app:
   stage: deploy
   tags:
     - azure
   script:
-    - echo "Starting PostgreSQL service with Docker Compose..."
-    - docker-compose -f docker-compose.yaml up -d
+    - echo "Cloning the repository and deploying the app..."
+    - |
+      ssh -i ~/.ssh/azure "$SSH_USER@$SERVER_IP" << EOF
+        # Clone the repository
+        if [ ! -d "eVALeBike" ]; then
+          git clone https://gitlab.com/kdg-ti/integration-4/2024-2025/team-5/evalebike.git eVALeBike
+        else
+          cd eVALeBike && git pull origin main
+        fi
+
+        # Navigate to the app directory and deploy using Docker Compose
+        cd ~/eVALeBike
+
+        # Make sure the containers are stopped and removed (if they exist)
+        docker-compose down
+
+        # Start the containers
+        docker-compose up -d
+
+        # Check the status of the containers
+        docker ps
+        docker-compose logs
+      EOF
