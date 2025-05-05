@@ -1,5 +1,17 @@
 stages:
+  - build
   - deploy
+
+build_app:
+  stage: build
+  tags:
+    - azure
+    - evalebike
+  script:
+    # Ensure the .jar file is built using Gradle
+    - echo "Building the Java application with Gradle..."
+    - ./gradlew build # Builds the .jar file
+    - ls build/libs/ # Check if the .jar file exists
 
 deploy_app:
   stage: deploy
@@ -9,23 +21,22 @@ deploy_app:
   before_script:
     # Start SSH agent and add the private key from CI/CD variables
     - eval $(ssh-agent -s)
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -  # Add private key to ssh-agent
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     - mkdir -p ~/.ssh
-    - ssh-keyscan gitlab.com >> ~/.ssh/known_hosts  # Ensure GitLab's SSH key is known
-    - ssh-keyscan "$SERVER_IP" >> ~/.ssh/known_hosts  # Ensure the server's SSH key is known
+    - ssh-keyscan "$SERVER_IP" >> ~/.ssh/known_hosts
   script:
     - echo "Cloning the repository and deploying the app..."
     - |
       ssh "$SSH_USER@$SERVER_IP" << EOF
         if [ ! -d "eVALeBike" ]; then
-          git clone git@gitlab.com:kdg-ti/integration-4/2024-2025/team-5/evalebike.git eVALeBike
+          git clone https://gitlab.com/kdg-ti/integration-4/2024-2025/team-5/evalebike.git eVALeBike
         else
           cd eVALeBike && git pull origin main
         fi
 
         cd ~/eVALeBike
-        sudo docker-compose down
-        sudo docker-compose up -d
-        sudo docker ps
-        sudo docker-compose logs
+        docker-compose down
+        docker-compose up -d
+        docker ps
+        docker-compose logs
       EOF
