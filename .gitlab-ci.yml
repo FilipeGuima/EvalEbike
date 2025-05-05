@@ -12,7 +12,7 @@ build_app:
     - echo "Setting execute permissions for gradlew..."
     - chmod +x ./gradlew # Set the execute permission on gradlew
     - echo "Building the Java application with Gradle..."
-    - ./gradlew build --no-daemon # Builds the .jar file
+    - ./gradlew build # Builds the .jar file
     - ls build/libs/ # Check if the .jar file exists
 
 deploy_app:
