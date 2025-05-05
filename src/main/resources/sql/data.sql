@@ -51,7 +51,7 @@ VALUES
 
 
 INSERT INTO public.test (date, pre_test, e_bike_ebike_id, technician_user_id, test_bench_serial_number, test_id, status)
-VALUES ('2025-03-31', true, 1, 6, 1, 1, 'NOT_STARTED');
+VALUES ('2025-03-31', true, 1, 6, 1, 1, 'COMPLETED');
 
 INSERT INTO public.components (
     tyres, bell, crank, electric_cabling, frame, handles, chain, pedals, reflectors,
