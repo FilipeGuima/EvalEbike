@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Bike Evaluation Form</title>
+  <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+  <link href="/css/technician/visualInspection.css" rel="stylesheet">
+  <script defer src="/js/technician/visualInspection.js" type="module"></script>
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+
+<div class="container mt-5">
+  <form th:action="@{/evaluation/submit}" method="post" th:object="${evaluationForm}">
+
+    <h4 class="fw-bold mb-3">Visual Inspection</h4>
+    <table class="table table-bordered text-center align-middle">
+      <thead class="table-light">
+      <tr>
+        <th>Component</th>
+        <th>--</th>
+        <th>-</th>
+        <th>&nbsp;</th>
+        <th>+</th>
+        <th>++</th>
+        <th>n/a</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="component, iterStat : ${vIComponents}">
+        <td class="text-start" th:text="${component.name}"></td>
+        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="VERY_BAD" class="form-check-input "></td>
+        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="BAD" class="form-check-input "></td>
+        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="NEUTRAL" class="form-check-input "></td>
+        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="GOOD" class="form-check-input "></td>
+        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="VERY_GOOD" class="form-check-input "></td>
+        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="NA" class="form-check-input "></td>
+      </tr>
+      </tbody>
+    </table>
+
+    <h4 class="fw-bold mt-5 mb-3">Functional Performance</h4>
+    <table class="table table-bordered text-center align-middle">
+      <thead class="table-light">
+      <tr>
+        <th>Component</th>
+        <th>-</th>
+        <th>+</th>
+        <th>n/a</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="component, iterStat : ${fCComponents}">
+        <td class="text-start" th:text="${component.name}"></td>
+        <td><input type="radio" th:name="'functional[' + ${iterStat.index} + ']'" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:name="'functional[' + ${iterStat.index} + ']'" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:name="'functional[' + ${iterStat.index} + ']'" value="NA" class="form-check-input"></td>
+      </tr>
+      </tbody>
+    </table>
+
+    <div class="text-center">
+      <button type="submit" id="submitEvaluationBtn" class="btn btn-success w-25 mt-4" disabled>
+        Submit Evaluation
+      </button>
+    </div>
+  </form>
+</div>
+
+</body>
+</html>

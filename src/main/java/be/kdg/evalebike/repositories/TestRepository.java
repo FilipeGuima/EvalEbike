@@ -21,4 +21,7 @@ public interface TestRepository extends JpaRepository<Test, Long> {
     @Transactional
     @Query("UPDATE Test t SET t.status = :status WHERE t.testId = :testId")
     void updateTestStatus(@Param("testId") Long testId, @Param("status") TestStatus status);
+
+    @Query("SELECT t FROM Test t JOIN FETCH t.components WHERE t.testId = :testId")
+    Optional<Test>  findByIdWithComponents(@Param("testId") Long testId);
 }

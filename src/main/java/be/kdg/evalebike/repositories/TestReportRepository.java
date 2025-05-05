@@ -10,7 +10,7 @@ import java.util.Optional;
 
 public interface TestReportRepository extends JpaRepository<TestReport, Long> {
 
-    @Query("SELECT tr FROM TestReport tr LEFT JOIN FETCH tr.test LEFT JOIN FETCH tr.components WHERE tr.reportId = :testReportId")
+    @Query("SELECT tr FROM TestReport tr LEFT JOIN FETCH tr.test t LEFT JOIN FETCH t.components WHERE tr.reportId = :testReportId")
     Optional<TestReport> findByIdWithTestAndComponents(@Param("testReportId") long testReportId);
 
 }

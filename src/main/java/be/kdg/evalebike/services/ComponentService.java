@@ -1,6 +1,7 @@
 package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.Components;
+import be.kdg.evalebike.domain.Condition;
 import be.kdg.evalebike.repositories.ComponentRepository;
 import org.springframework.stereotype.Service;
 
@@ -60,5 +61,47 @@ public class ComponentService {
 
         return functionalComponentStatusList;
     }
+
+    public Components createDefaultComponents() {
+        Components components = new Components();
+
+        // Set all visual inspection conditions to NA
+        components.setTyres(Condition.NA);
+        components.setBell(Condition.NA);
+        components.setCrank(Condition.NA);
+        components.setElectricCabling(Condition.NA);
+        components.setFrame(Condition.NA);
+        components.setHandles(Condition.NA);
+        components.setChain(Condition.NA);
+        components.setPedals(Condition.NA);
+        components.setReflectors(Condition.NA);
+        components.setBrakePads(Condition.NA);
+        components.setBrakeHandles(Condition.NA);
+        components.setBrakeCables(Condition.NA);
+        components.setBrakeDisks(Condition.NA);
+        components.setShiftCables(Condition.NA);
+        components.setMudguards(Condition.NA);
+        components.setHandlebar(Condition.NA);
+        components.setRearGear(Condition.NA);
+        components.setFrontGear(Condition.NA);
+        components.setSpokes(Condition.NA);
+        components.setRearSuspension(Condition.NA);
+        components.setFrontSuspension(Condition.NA);
+        components.setSaddle(Condition.NA);
+
+        // Set all functional performance conditions to NA
+        components.setRearLight(Condition.NA);
+        components.setRearBrake(Condition.NA);
+        components.setDerailleurGears(Condition.NA);
+        components.setDisplay(Condition.NA);
+        components.setPhoneHolder(Condition.NA);
+        components.setHubGear(Condition.NA);
+        components.setFrontLight(Condition.NA);
+        components.setFrontBrake(Condition.NA);
+        components.setSaddleSuspension(Condition.NA);
+
+        return components;
+    }
+
 
 }
