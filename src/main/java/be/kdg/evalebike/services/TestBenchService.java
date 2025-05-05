@@ -37,6 +37,10 @@ public class TestBenchService {
         return testBenchRepository.findDetailedByWorkshopIds(workshopIds);
     }
 
+    public List<TestBench> getActiveTestBenchesByWorkshopIds(List<Long> workshopIds) {
+        return testBenchRepository.findDetailedByWorkshopIds(workshopIds);
+    }
+
     public TestBench saveTestBench(TestBench testBench) {
         return testBenchRepository.save(testBench);
     }

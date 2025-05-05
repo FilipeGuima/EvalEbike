@@ -1,3 +1,5 @@
+import {token, header} from '../util/csrf.js'
+
 document.addEventListener('DOMContentLoaded', function() {
     console.log("Script working");
     const addBenchForm = document.getElementById('formAddBench'); // Select the <form>
@@ -15,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
             headers: {
                 "Accept": "application/json",
                 "Content-Type": "application/json",
+                [header]: token
             },
             body: JSON.stringify({
                 creationDate: creationDateInput.value,

@@ -218,16 +218,26 @@ public class WorkShopOwnerController {
     public String showActiveBenches(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
             return "redirect:/login";
-        } Optional<WorkShopOwner> workshopOwner = workshopOwnerService.getWorkshopOwnerByUserId(user.getUserId());
-        if (workshopOwner.isPresent()) {
-
-            model.addAttribute("workshopOwner", workshopOwner.get());
-            model.addAttribute("pages", "activeBenches");
-            model.addAttribute("title", "Active Benches");
-            return "workShopOwner/workShopOwnerActiveBenches";
-        } else {
-            return "redirect:/login";
         }
+
+        WorkshopOwnerViewModel workshopOwner = workshopOwnerService.getWorkshopOwnerByUserId(user.getUserId())
+                .map(owner -> new WorkshopOwnerViewModel(owner.getUserId(), owner.getFirstName(), owner.getLastName()))
+                .orElseThrow();
+
+        List<WorkShop> workshops = workshopService.getWorkshopsByOwner(workshopOwner.id()).orElseThrow();
+        List<Long> workshopIds = workshops.stream()
+                .map(WorkShop::getWorkshopId)
+                .toList();
+        List<TestBench> activeBenches = testBenchService.getActiveTestBenchesByWorkshopIds(workshopIds);
+
+        model.addAttribute("benches", activeBenches);
+        model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
+        model.addAttribute("pages", "activeBenches");
+        model.addAttribute("title", "Active Benches");
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
+
+        return "workShopOwner/workShopOwnerActiveBenches";
     }
 
     @GetMapping("/technicians/unassigned")

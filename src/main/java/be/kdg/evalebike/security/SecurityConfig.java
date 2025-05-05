@@ -30,10 +30,9 @@ public class SecurityConfig {
                         .requestMatchers("/customer/**").hasRole("USER")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN")
                         .requestMatchers("/workshopowner/**").hasRole("WORKSHOP_OWNER")
-
                         .requestMatchers("/css/**", "/webjars/**", "/js/**").permitAll()
                         .anyRequest().authenticated()) // Other requests need authentication
-                .csrf(AbstractHttpConfigurer::disable)
+//                .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(login -> login.loginPage("/login")
                         .successHandler((req, resp, auth) -> {
                             var userDetails = (UserDetailsImpl) auth.getPrincipal();

@@ -17,20 +17,15 @@ public class TestReport {
     @OneToOne(fetch = FetchType.LAZY)
     private Test test;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    private Components components;
+
     private String generatedId;
 
     @OneToMany(mappedBy = "testReport", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<BikeEvaluation> evaluations = new ArrayList<>();
 
     private Boolean preTest;
-//
-//    @ManyToOne
-//    @JoinColumn(name = "test_bench_id", nullable = false)
-//    private TestBench testBench;
-    
-//    @ManyToOne
-//    @JoinColumn(name = "technician_id")
-//    private Technician technician;
 
     @Column
     private int totalScore;
@@ -44,6 +39,14 @@ public class TestReport {
 
 
     public TestReport() {
+    }
+
+    public Components getComponents() {
+        return components;
+    }
+
+    public void setComponents(Components components) {
+        this.components = components;
     }
 
     public String getGeneratedId() {

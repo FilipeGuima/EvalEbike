@@ -1,3 +1,5 @@
+import {token, header} from '../util/csrf.js'
+
 document.addEventListener('DOMContentLoaded', () => {
     const modal = new bootstrap.Modal(document.getElementById('benchModal'));
     const serialSpan = document.getElementById('modalSerialNumber');
@@ -28,6 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const response = await fetch(`/api/testbenches/${currentSerialNumber}/accept`, {
             method: "PATCH",
             headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                [header]: token
             }
         });
 

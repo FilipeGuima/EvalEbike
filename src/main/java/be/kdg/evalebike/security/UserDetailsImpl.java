@@ -23,7 +23,6 @@ public class UserDetailsImpl extends User{
         return userId;
     }
 
-
     public Role getRole() {
         return role;
     }

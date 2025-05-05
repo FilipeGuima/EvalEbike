@@ -1,3 +1,5 @@
+import {token, header} from '../util/csrf.js'
+
 document.addEventListener("DOMContentLoaded", function () {
     console.log("JS Loaded"); // Debugging check
 
@@ -32,6 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         const testId = document.getElementById("testIdHolder").dataset.testid;
+
         console.log("Starting test:", selectedTestType, "Test ID:", testId);
 
         // Replace button text with a loading spinner
@@ -43,7 +46,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Accept": "application/json"
+                    "Accept": "application/json",
+                    [header]: token
                 },
                 body: JSON.stringify({ testId: testId, type: selectedTestType })
             });
@@ -73,7 +77,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const interval = setInterval(async () => {
             try {
                 const response = await fetch(`/api/test/${testId}/status`, {
-                    headers: { "Accept": "application/json" }
+                    headers: { "Accept": "application/json",
+                        [header]: token
+                    }
                 });
 
                 if (!response.ok) {
@@ -96,13 +102,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         // Remove old button
                         button.remove();
+                    const eBikeId = document.getElementById("eBikeIdHolder").dataset.ebikeid;
 
-                        // Create new "Complete Test" button
+
+                    // Create new "Complete Test" button
                         const completeButton = document.createElement("button");
                         completeButton.textContent = "View Test";
                         completeButton.className = "btn btn-success";
                         completeButton.addEventListener("click", function () {
-                            window.location.href = "/evaluation/" + testReportId + "/2"; // Redirect
+                            window.location.href = `/evaluation/1?eBikeId=${eBikeId}&testReportId=${testReportId}`;
                         });
 
                         // Append the new button where the old one was
@@ -119,7 +127,9 @@ document.addEventListener("DOMContentLoaded", function () {
     async function fetchTestReport(testId) {
         try {
             const response = await fetch(`/api/test/${testId}/report`, {
-                headers: { "Accept": "application/json" }
+                headers: { "Accept": "application/json",
+                    [header]: token
+                }
             });
 
             if (!response.ok) {

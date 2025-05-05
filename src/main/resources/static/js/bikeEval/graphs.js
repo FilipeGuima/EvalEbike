@@ -13,34 +13,64 @@ document.addEventListener("DOMContentLoaded", function () {
         return values.map(v => ((v - min) / (max - min)));
     }
 
-    function groupByInterval(data, interval) {
+    function groupByInterval(data, intervalInSeconds) {
+        if (!data.length) return [];
+
         const grouped = [];
-        let temp = [];
+        let groupStartTime = new Date(data[0].timestamp).getTime(); // in ms
+        let currentGroup = [];
 
-        for (let i = 0; i < data.length; i++) {
-            temp.push(data[i]);
+        for (const entry of data) {
+            const currentTime = new Date(entry.timestamp).getTime();
 
-            if ((i + 1) % interval === 0 || i === data.length - 1) {
-                const average = temp.reduce((acc, val) => {
-                    Object.keys(val.values).forEach(k => {
-                        acc[k] = (acc[k] || 0) + val.values[k];
-                    });
+            if ((currentTime - groupStartTime) >= intervalInSeconds * 1000) {
+                // Average the current group
+                const average = currentGroup.reduce((acc, val) => {
+                    for (const key in val.values) {
+                        acc[key] = (acc[key] || 0) + val.values[key];
+                    }
                     return acc;
                 }, {});
 
-                Object.keys(average).forEach(k => average[k] /= temp.length);
+                for (const key in average) {
+                    average[key] /= currentGroup.length;
+                }
 
                 grouped.push({
-                    timestamp: temp[0].timestamp,
+                    timestamp: new Date(groupStartTime).toISOString(),
                     values: average
                 });
 
-                temp = [];
+                // Start new group
+                groupStartTime = currentTime;
+                currentGroup = [];
             }
+
+            currentGroup.push(entry);
+        }
+
+        // Handle any remaining data
+        if (currentGroup.length) {
+            const average = currentGroup.reduce((acc, val) => {
+                for (const key in val.values) {
+                    acc[key] = (acc[key] || 0) + val.values[key];
+                }
+                return acc;
+            }, {});
+
+            for (const key in average) {
+                average[key] /= currentGroup.length;
+            }
+
+            grouped.push({
+                timestamp: new Date(groupStartTime).toISOString(),
+                values: average
+            });
         }
 
         return grouped;
     }
+
 
     function renderChart(data) {
         if (chart) chart.destroy();

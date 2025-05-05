@@ -84,14 +84,15 @@ public class TestController {
                 tech.get()
         ));
 
-        return "redirect:/test?testId=" + test.getTestID();
+        return "redirect:/test?eBikeId=" + ebike.get().getEbikeId() + "&testId=" + test.getTestID();
     }
 
     @GetMapping()
-    public String getTest(@RequestParam Long testId,  Model model) {
+    public String getTest(@RequestParam Long eBikeId, @RequestParam Long testId,  Model model) {
         Test test = testService.getTest(testId);
         PreTestDto preTestDto = new PreTestDto(test.getTestID(), test.geteBike().getEbikeId());
         model.addAttribute("preTestDto", preTestDto);
+        model.addAttribute("eBikeId", eBikeId);
         return "technician/testing";
     }
 

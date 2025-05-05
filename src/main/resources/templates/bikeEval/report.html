@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+>
 <head>
   <title>Bike Evaluation Report</title>
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
@@ -8,10 +10,33 @@
 </head>
 <body>
 
-<header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+<th:block th:if="${role == 'TECHNICIAN'}">
+  <header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+</th:block>
+
+<th:block th:if="${role == 'USER'}">
+  <header th:replace="~{fragments/header :: headerCustomer(${pages}, ${customer})}"></header>
+</th:block>
+
 
 <div class="container mt-4">
-  <h1 class="mb-4">Bike Evaluation Report</h1>
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="mb-0">Bike Evaluation Report</h1>
+      <a href="#" th:href="@{/evaluation/2(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-primary">Next Page</a>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h5 class="mb-1">Total Score</h5>
+      <p class="fs-4 fw-bold text-primary"><span th:text="${testReport.totalScore}"></span> / 100</p> <!-- Adjust score dynamically -->
+    </div>
+    <div class="text-end">
+      <h5 class="mb-1">Date</h5>
+      <p class="fs-5 text-muted"><span th:text="${test.date}"></span></p> <!-- Set today's or relevant date -->
+    </div>
+  </div>
 
   <div class="row g-4">
     <!-- Left Column -->
@@ -21,103 +46,190 @@
       <div class="card">
         <div class="card-header bg-primary text-white">Identification</div>
         <div class="card-body">
-          <p><strong>Brand:</strong> Gazelle</p>
-          <p><strong>Model:</strong> Ultimate C8</p>
-          <p><strong>Frame Number:</strong> 1234567890</p>
-          <p><strong>Size:</strong> Medium</p>
-          <p><strong>Mileage:</strong> 850 km</p>
-          <p><strong>Gear Type:</strong> Enviolo</p>
-          <p><strong>Motor Type:</strong> Mid-drive Bosch</p>
-          <p><strong>Drive Type:</strong> Belt</p>
-        </div>
-      </div>
-
-      <!-- Visual Inspection -->
-      <div class="card mt-4">
-        <div class="card-header bg-primary text-white">Visual Inspection</div>
-        <div class="card-body">
           <table class="table table-sm table-bordered">
-            <thead class="table-light">
-            <tr>
-              <th>Component</th>
-              <th>Condition</th>
-            </tr>
-            </thead>
             <tbody>
-            <tr><td>Tyres</td><td>+</td></tr>
-            <tr><td>Bell</td><td>+</td></tr>
-            <tr><td>Crank</td><td>+</td></tr>
-            <tr><td>Electric Cabling</td><td>+</td></tr>
-            <tr><td>Frame</td><td>+</td></tr>
-            <tr><td>Handles</td><td>+</td></tr>
-            <tr><td>Chain</td><td>+</td></tr>
-            <tr><td>Pedals</td><td>+</td></tr>
-            <tr><td>Reflectors</td><td>+</td></tr>
-            <tr><td>Brake Pads</td><td>+</td></tr>
-            <tr><td>Brake Handles</td><td>-</td></tr>
-            <tr><td>Brake Cables</td><td>--</td></tr>
-            <tr><td>Brake Disks</td><td>--</td></tr>
-            <tr><td>Shift Cables</td><td>--</td></tr>
-            <tr><td>Mudguards</td><td>++</td></tr>
-            <tr><td>Handlebar</td><td>++</td></tr>
-            <tr><td>Rear Gear</td><td>++</td></tr>
-            <tr><td>Front Gear</td><td>++</td></tr>
-            <tr><td>Spokes</td><td>++</td></tr>
-            <tr><td>Rear Suspension</td><td>++</td></tr>
-            <tr><td>Front Suspension</td><td>++</td></tr>
-            <tr><td>Saddle</td><td>++</td></tr>
+            <tr><td><strong> Brand </strong></td><td th:text="${eBike.ebikeModel.brand}"></td></tr>
+            <tr><td><strong> Model</strong></td><td th:text="${eBike.ebikeModel.model}"></td></tr>
+            <tr><td><strong> Frame Number</strong></td><td th:text="${eBike.chassisNumber}"></td></tr>
+            <tr><td><strong> Date of Registration</strong></td><td th:text="${eBike.registrationDate}"></td></tr>
+            <tr><td><strong> Size</strong></td><td th:text="${eBike.ebikeModel.bikeSize}"></td></tr>
+            <tr><td><strong> Mileage</strong></td><td th:text="${eBike.ebikeModel.mileage}"></td></tr>
+            <tr><td><strong> Gear Type</strong></td><td th:text="${eBike.ebikeModel.gearType}"></td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Nominal Load Test -->
-      <div class="card mt-4">
-        <div class="card-header bg-primary text-white">Nominal Load Test</div>
+      <!-- Visual Inspection -->
+      <div class="card mt-4 mb-5">
+        <div class="card-header bg-primary text-white">Visual Inspection</div>
         <div class="card-body">
-          <p><strong>Continuous Load:</strong> 320 W</p>
-          <p><strong>Temperature Increase:</strong> 15°C</p>
-          <p><strong>Score:</strong> 98 %</p>
+
+          <!-- Condition Table -->
+          <table class="table table-sm table-bordered text-center align-middle">
+            <thead class="table-light">
+            <tr>
+              <th>Component</th>
+              <th class="status-col">--</th>
+              <th class="status-col">-</th>
+              <th class="status-col">&nbsp;</th>
+              <th class="status-col">+</th>
+              <th class="status-col">++</th>
+              <th class="status-col">n/a</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="component : ${vIComponents}">
+              <td class="text-start" th:text="${component.name}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).VERY_BAD ? '✓' : ''}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).BAD ? '✓' : ''}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).NEUTRAL ? '✓' : ''}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).GOOD ? '✓' : ''}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).VERY_GOOD ? '✓' : ''}"></td>
+              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).NA ? '✓' : ''}"></td>
+            </tr>
+            </tbody>
+          </table>
+
+          <!-- Legend Table -->
+          <table class="table table-sm table-bordered mb-4 w-auto">
+            <thead class="table-light">
+            <tr>
+              <th>Symbol</th>
+              <th>Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>--</strong></td><td>Very bad, must be replaced</td></tr>
+            <tr><td><strong>-</strong></td><td>Bad, replace in the near future</td></tr>
+            <tr><td></td><td>Neutral</td></tr>
+            <tr><td><strong>+</strong></td><td>Good condition with signs of use</td></tr>
+            <tr><td><strong>++</strong></td><td>As good as new</td></tr>
+            <tr><td><strong>n/a</strong></td><td>Not applicable</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <!-- Battery Test -->
-      <div class="card mt-4 mb-5">
-        <div class="card-header bg-primary text-white">Battery Test (Max Power)</div>
-        <div class="card-body">
-          <p><strong>Available Capacity:</strong> 350 Wh</p>
-          <p><strong>Battery Health:</strong> 87%</p>
-          <p><strong>Score:</strong> 87</p>
-        </div>
-      </div>
 
     </div>
 
     <!-- Right Column -->
     <div class="col-md-6">
 
-      <!-- Overview of Test Procedures -->
+      <!-- Motor & Drive System Details -->
       <div class="card">
+        <div class="card-header bg-primary text-white">Motor & Drive System Details</div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <tbody>
+            <!-- Two-column rows -->
+            <tr>
+              <td><strong>Motor Type</strong></td>
+              <td colspan="2"><span th:text="${eBike.ebikeModel.motorType}"></span></td>
+            </tr>
+            <tr>
+              <td><strong>Drive Type</strong></td>
+              <td colspan="2"><span th:text="${eBike.ebikeModel.powerTrain}"></span></td>
+            </tr>
+
+            <!-- Three-column rows -->
+            <tr>
+              <td><strong>Battery Capacity</strong></td>
+              <td><span th:text="${eBike.ebikeModel.batteryCapacity}"></span></td>
+              <td>Wh</td>
+            </tr>
+            <tr>
+              <td><strong>Max Support</strong></td>
+              <td><span th:text="${eBike.ebikeModel.batteryMaxSupport}"></span></td>
+              <td>%</td>
+            </tr>
+            <tr>
+              <td><strong>Max Motor Power</strong></td>
+              <td><span th:text="${eBike.ebikeModel.enginePowerMax}"></span></td>
+              <td>W</td>
+            </tr>
+            <tr>
+              <td><strong>Nominal Motor Power</strong></td>
+              <td><span th:text="${eBike.ebikeModel.enginePowerNominal}"></span></td>
+              <td>W</td>
+            </tr>
+            <tr>
+              <td><strong>Motor Torque</strong></td>
+              <td><span th:text="${eBike.ebikeModel.motorTorque}"></span></td>
+              <td>Nm</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- Overview of Test Procedures -->
+      <div class="card mt-4">
         <div class="card-header bg-primary text-white">Overview of Test Procedures</div>
         <div class="card-body">
           <table class="table table-sm table-bordered">
             <thead class="table-light">
             <tr>
-              <th>Component</th>
-              <th>Measured</th>
-              <th>Expected</th>
-              <th>Deviation (%)</th>
+              <th></th>
+              <th>Result</th>
+              <th>Deviation</th>
               <th>Unit</th>
             </tr>
             </thead>
             <tbody>
-            <tr><td>Engine Power Max</td><td>540</td><td>600</td><td>10</td><td>W</td></tr>
-            <tr><td>Rol Torque</td><td>45</td><td>50</td><td>10</td><td>Nm</td></tr>
-            <tr><td>Max Support</td><td>85</td><td>100</td><td>15</td><td>%</td></tr>
-            <tr><td>Wheel Power Max</td><td>480</td><td>500</td><td>4</td><td>W</td></tr>
+            <tr><td>Max Motor Power</td><td>540</td><td>10%</td><td>W</td></tr>
+            <tr><td>Motor Torque</td><td>45</td><td>10%</td><td>Nm</td></tr>
+            <tr><td>Max Support</td><td>85</td><td>15%</td><td>%</td></tr>
+            <tr><td>Max Wheel Power</td><td>480</td><td>4%</td><td>W</td></tr>
+            <tr><td ><strong>Score</strong></td><td colspan="2" class="text-center">90</td><td>0–100</td></tr>
             </tbody>
           </table>
-          <p><strong>Score:</strong> 90</p>
+        </div>
+      </div>
+
+
+      <!-- Nominal Load Test -->
+      <div class="card mt-4">
+        <div class="card-header bg-primary text-white">Nominal Load Test</div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead class="table-light">
+            <tr>
+              <th></th>
+              <th>Result</th>
+              <th>Unit</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Continuous Load</td><td>320</td><td>W</td></tr>
+            <tr><td>Temperature Increase</td><td>15</td><td>°C</td></tr>
+            <tr><td><strong>Score</strong></td><td >98</td><td>0–100</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- Battery Test -->
+      <div class="card mt-4">
+        <div class="card-header bg-primary text-white">Battery Test (Max Power)</div>
+        <div class="card-body">
+          <table class="table table-sm table-bordered">
+            <thead class="table-light">
+            <tr>
+              <th></th>
+              <th>Result</th>
+              <th>Unit</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>Available Capacity</td><td>350</td><td>Wh</td></tr>
+            <tr><td>Battery Health</td><td>87</td><td>%</td></tr>
+            <tr><td><strong>Score</strong></td><td>87</td><td>0–100</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -125,36 +237,49 @@
       <div class="card mt-4">
         <div class="card-header bg-primary text-white">Health Bearings</div>
         <div class="card-body">
-          <p><strong>Axle:</strong> Good</p>
-          <p><strong>crankshaft / engine</strong> Good</p>
-        </div>
-      </div>
-
-      <!-- Functional Performance -->
-      <div class="card mt-4 ">
-        <div class="card-header bg-primary text-white">Functional Performance</div>
-        <div class="card-body">
           <table class="table table-sm table-bordered">
             <thead class="table-light">
             <tr>
-              <th>Component</th>
-              <th>Status</th>
+              <th></th>
+              <th>Result</th>
+              <th>Unit</th>
             </tr>
             </thead>
             <tbody>
-            <tr><td>Rear Light</td><td>+</td></tr>
-            <tr><td>Rear Brake</td><td>-</td></tr>
-            <tr><td>Derailleur Gears</td><td>-</td></tr>
-            <tr><td>Display</td><td>+</td></tr>
-            <tr><td>Phone Holder</td><td>+</td></tr>
-            <tr><td>Hub Gear</td><td>+</td></tr>
-            <tr><td>Front light</td><td>+</td></tr>
-            <tr><td>Front Brake</td><td>+</td></tr>
-            <tr><td>Saddle Suspension</td><td>n/a</td></tr>
+            <tr><td>Axle</td><td>Good</td><td></td></tr>
+            <tr><td>Crankshaft / Engine</td><td>Good</td><td></td></tr>
+            <tr><td><strong>Score</strong></td><td>92</td><td>0–100</td></tr>
             </tbody>
           </table>
         </div>
       </div>
+
+      <!-- Functional Performance -->
+      <div class="card mt-4 mb-4 ">
+        <div class="card-header bg-primary text-white">Functional Performance</div>
+        <div class="card-body">
+          <table class="table table-sm text-center table-bordered">
+            <thead class="table-light">
+            <tr>
+              <th>Component</th>
+              <th class="status-col">-</th>
+              <th class="status-col">+</th>
+              <th class="status-col">n/a</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="componentStatus : ${fCComponents}">
+              <td class="text-start" th:text="${componentStatus.name}"></td>
+              <td th:text="${componentStatus.value == T(be.kdg.evalebike.domain.Condition).BAD ? '✓' : ''}"></td>
+              <td th:text="${componentStatus.value == T(be.kdg.evalebike.domain.Condition).GOOD ? '✓' : ''}"></td>
+              <td th:text="${componentStatus.value == T(be.kdg.evalebike.domain.Condition).NA ? '✓' : ''}"></td>
+            </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+
 
     </div>
   </div>
