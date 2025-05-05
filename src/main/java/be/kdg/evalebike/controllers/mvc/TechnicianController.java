@@ -85,7 +85,7 @@ public class TechnicianController {
     public String addBike(@RequestParam Long brandId,
                           @RequestParam Long customerId,
                           @RequestParam(required = false) String chassisNumber,
-                          @RequestParam(required = false) String productionDate) {
+                          @RequestParam(required = false) String registrationDate) {
 
         EbikeModel model = ebikeModelService.getEbikeModelById(brandId);
 
@@ -103,10 +103,10 @@ public class TechnicianController {
         ebike.setCustomer(customer);
         ebike.setChassisNumber(chassisNumber);
 
-        if (productionDate != null && !productionDate.isEmpty()) {
-            ebike.setProductionDate(LocalDate.parse(productionDate));
+        if (registrationDate != null && !registrationDate.isEmpty()) {
+            ebike.setRegistrationDate(LocalDate.parse(registrationDate));
         } else {
-            ebike.setProductionDate(null);
+            ebike.setRegistrationDate(null);
         }
 
         eBikeService.createEBike(ebike);

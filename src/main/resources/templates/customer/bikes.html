@@ -5,6 +5,8 @@
 <head>
     <title>Bikes</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/technician/bikes.js" defer></script>
+
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerCustomer(${pages}, ${customer})}"></header>
@@ -24,7 +26,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="bike : ${bikes}">
+            <tr th:each="bike : ${bikes}" class="bike-row" th:data-bike-id="${bike.ebikeId}" style="cursor: pointer;">
                 <td>
                     <div class="d-flex align-items-center">
                         <i class="bi bi-bicycle me-2"></i>

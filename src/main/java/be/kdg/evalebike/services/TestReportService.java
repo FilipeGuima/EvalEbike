@@ -43,6 +43,8 @@ public class TestReportService {
 
     public TestReport getTestReport(Long testReportId) { return reportRepository.findById(testReportId).get();}
 
+    public TestReport getTestReportWithTestAndComponents(Long testReportId) { return reportRepository.findByIdWithTestAndComponents(testReportId).get();}
+
     @Transactional
     public ResponseEntity<String> createTestReport(TestReport testReport) {
 
