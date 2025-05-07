@@ -33,6 +33,10 @@ test:
   script: 
       - chmod +x ./gradlew
       - ./gradlew check
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: pull
