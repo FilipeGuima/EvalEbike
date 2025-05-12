@@ -73,7 +73,7 @@ deploy:
     DOCKERHUB_PASS: $DOCKER_PASSWORD
   tags:
     - docker
-  before_scripts:
+  before_script:
     - |
       echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
 
