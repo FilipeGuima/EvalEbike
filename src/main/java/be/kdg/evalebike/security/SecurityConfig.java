@@ -25,7 +25,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
-                        .requestMatchers("/", "/register", "/register/**", "/api/**").permitAll() // Allow all requests to /register
+                        .requestMatchers("/", "/register", "/register/**", "/api/**").permitAll() // ✅ Allow all requests to /register
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/customer/**").hasRole("USER")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN")

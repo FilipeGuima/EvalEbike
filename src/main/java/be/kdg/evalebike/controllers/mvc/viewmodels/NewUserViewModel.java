@@ -62,8 +62,15 @@ public class NewUserViewModel {
         this.role = role;
     }
 
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
+    }
 
     public boolean isPasswordConfirmed() {
-        return password != null && password.equals(confirmPassword);
+        return getPassword() != null && getPassword().equals(getConfirmPassword());
     }
 }
