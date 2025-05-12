@@ -3,6 +3,10 @@ stages:
   - test
   - deploy
 
+before_script:
+  - GRADLE_USER_HOME="$(pwd)/.gradle"
+  - export GRADLE_USER_HOME
+
 variables:
   EVALEBIKESERVER: $APP_SERVER
   DOCKER_HOST: tcp://docker:2375
@@ -66,7 +70,7 @@ deploy:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
     DOCKERHUB_USER: $DOCKER_USERNAME
-    DOCKERHUB_PASS: $DOCKERHUB_PASSWORD
+    DOCKERHUB_PASS: $DOCKER_PASSWORD
   tags:
     - docker
   before_scripts:
