@@ -13,17 +13,17 @@ services:
     volumes:
       - db-data:/var/lib/postgresql/data
 
-  postgres_recipes_test_db:
+  postgres_evalebike_test_db:
     image: postgres:17.2-alpine
     restart: always
     environment:
-      POSTGRES_DB: 'recipes-test'
+      POSTGRES_DB: 'evalebike-test'
       POSTGRES_USER: 'spring'
       POSTGRES_PASSWORD: 'spring'
     ports:
       - '5059:5432'
     volumes:
-      - db-data-test:/var/lib/postgresql/data
+      - db-data-test:/var/lib/postgresql/data-test
 
 volumes:
   db-data:

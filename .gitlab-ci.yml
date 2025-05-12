@@ -3,14 +3,19 @@ stages:
   - test
   - deploy
 
-image: eclipse-temurin:21-alpine
-
-before_script:
-  - GRADLE_USER_HOME="$(pwd)/.gradle"
-  - export GRADLE_USER_HOME
+variables:
+  EVALEBIKESERVER: $APP_SERVER
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+  IMAGE_TAG: $CI_COMMIT_REF_SLUG
 
 build:
   stage: build
+  image: eclipse-temurin:21-alpine
+  tags:
+    - docker
+    - java
   script:
     - chmod +x ./gradlew
     - ./gradlew --build-cache assemble
@@ -20,17 +25,24 @@ build:
     paths:
       - build
       - .gradle
-
+  artifacts:
+    paths:
+      - build/libs/*.jar
+    #expire_in: 1 week
 test:
   stage: test
+  image: eclipse-temurin:21-alpine
+  tags:
+    - docker
+    - java
   services:
     - postgres:17.2-alpine
   variables:
-    POSTGRES_DB: 'boardgames-test'
+    POSTGRES_DB: 'evalebike-test'
     POSTGRES_USER: 'spring'
     POSTGRES_PASSWORD: 'spring'
     CI_DB_HOST_PORT: 'postgres:5432'
-  script: 
+  script:
       - chmod +x ./gradlew
       - ./gradlew check
   artifacts:
@@ -43,6 +55,88 @@ test:
     paths:
       - build
       - .gradle
+
+deploy:
+  stage: deploy
+  image: docker:stable
+  services:
+    - name: docker:dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    DOCKERHUB_USER: $DOCKER_USERNAME
+    DOCKERHUB_PASS: $DOCKERHUB_PASSWORD
+  tags:
+    - docker
+  before_scripts:
+    - |
+      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
+
+    # Decode the base64 private ssh key:
+    - |
+      mkdir -p ~/.ssh
+      echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
+      chmod 600 ~/.ssh/gitlabrunner
+      eval "$(ssh-agent -s)"
+      ssh-add ~/.ssh/gitlabrunner
+      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
+
+  script:
+    - |
+      docker build -t $IMAGE_NAME:$IMAGE_TAG .
+      docker push $IMAGE_NAME:$IMAGE_TAG
+      ssh student@$EVALEBIKESERVER "docker pull $IMAGE_NAME:$IMAGE_TAG && docker stop spring-app || true && docker rm spring-app || true"
+      ssh student@$EVALEBIKESERVER "docker run -d --name spring-app -p 80:8080 $IMAGE_NAME:$IMAGE_TAG"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  needs: ["test"]
+
+#stages:
+#  - build
+#  - test
+#  - deploy
+#
+#image: eclipse-temurin:21-alpine
+#
+#before_script:
+#  - GRADLE_USER_HOME="$(pwd)/.gradle"
+#  - export GRADLE_USER_HOME
+#
+#build:
+#  stage: build
+#  script:
+#    - chmod +x ./gradlew
+#    - ./gradlew --build-cache assemble
+#  cache:
+#    key: "$CI_COMMIT_REF_NAME"
+#    policy: push
+#    paths:
+#      - build
+#      - .gradle
+#
+#test:
+#  stage: test
+#  services:
+#    - postgres:17.2-alpine
+#  variables:
+#    POSTGRES_DB: 'boardgames-test'
+#    POSTGRES_USER: 'spring'
+#    POSTGRES_PASSWORD: 'spring'
+#    CI_DB_HOST_PORT: 'postgres:5432'
+#  script:
+#      - chmod +x ./gradlew
+#      - ./gradlew check
+#  artifacts:
+#    when: always
+#    reports:
+#      junit: build/test-results/test/**/TEST-*.xml
+#  cache:
+#    key: "$CI_COMMIT_REF_NAME"
+#    policy: pull
+#    paths:
+#      - build
+#      - .gradle
 
 
 
