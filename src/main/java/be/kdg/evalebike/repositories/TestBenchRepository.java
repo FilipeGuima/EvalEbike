@@ -29,15 +29,15 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Long> {
 
     List<TestBench> findByWorkshop(WorkShop workshop);
 
-    @Query("SELECT DISTINCT tb FROM TestBench tb " +
+    @Query("SELECT tb FROM TestBench tb " +
             "LEFT JOIN FETCH tb.workshop w " +
             "LEFT JOIN FETCH tb.testReports " +
             "LEFT JOIN FETCH w.owner o " +
-            "WHERE w.workshopId IN :workshopIds and tb.benchStatus = 0"
+            "WHERE w.workshopId IN :workshopIds"
             )
     List<TestBench> findDetailedByWorkshopIds(@Param("workshopIds") List<Long> workshopIds);
 
-    @Query("SELECT DISTINCT tb FROM TestBench tb " +
+    @Query("SELECT tb FROM TestBench tb " +
             "LEFT JOIN FETCH tb.workshop w " +
             "LEFT JOIN FETCH tb.testReports " +
             "LEFT JOIN FETCH w.owner o " +
@@ -46,5 +46,12 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Long> {
     List<TestBench> findDetailedByWorkshopIdsActive(@Param("workshopIds") List<Long> workshopIds);
 
 
-//    List<TestBench> findByWorkshopOwner_UserId(Long workshopOwnerId);
+    List<TestBench> findByWorkshop_Owner_UserId(Long userId);
+
+    @Query("SELECT tb FROM TestBench tb " +
+            "LEFT JOIN FETCH tb.workshop w " +
+            "LEFT JOIN FETCH w.owner o " +
+            "WHERE o.userId = :userId AND tb.benchStatus = 0")
+    List<TestBench> findByWorkshop_Owner_UserId_Active(@Param("userId") Long userId);
+
 }
