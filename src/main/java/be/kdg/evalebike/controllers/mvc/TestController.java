@@ -92,22 +92,23 @@ public class TestController {
 
     @GetMapping("/inspection")
     public String getVisualInspection(@RequestParam Long eBikeId, @RequestParam Long testId, Model model){
-        var test = testService.getTestById(testId);
+        Components components = new Components();
 
-        if (test.getComponents() == null) {
-            var initialComponents = componentService.createDefaultComponents();
-            test.setComponents(initialComponents);
-        };
-
-        Components components = test.getComponents();
-        var visualComponents = componentService.createMapOfVIComponents(test.getComponents());
-        var functionalComponents = componentService.createMapOfFPComponents(test.getComponents());
-
-        model.addAttribute("vIComponents", visualComponents);
-        model.addAttribute("fCComponents", functionalComponents);
         model.addAttribute("testId", testId);
         model.addAttribute("eBikeId", eBikeId);
+        model.addAttribute("components", components);
         return "technician/visualInspection";
+    }
+
+    @PostMapping("/inspection")
+    public String submitInspection(@ModelAttribute("components")Components components, @RequestParam Long eBikeId, @RequestParam Long testId){
+        Components savedComponents = componentService.add(components);
+
+        Test test = testService.getTestById(testId);
+        test.setComponents(savedComponents);
+        testService.addTest(test);
+
+        return "redirect:/test?eBikeId=" + eBikeId + "&testId=" + test.getTestID();
     }
 
     @GetMapping()

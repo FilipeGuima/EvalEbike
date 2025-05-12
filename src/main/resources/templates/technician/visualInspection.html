@@ -10,8 +10,15 @@
 
 <header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
 
+<div class="text-center">
+  <button type="button" id="autoFillBtn" class="btn btn-secondary w-25 mb-3">
+    Auto-Fill for Testing
+  </button>
+</div>
+
+
 <div class="container mt-5">
-  <form th:action="@{/evaluation/submit}" method="post" th:object="${evaluationForm}">
+  <form th:action="@{/test/inspection}" method="post" th:object="${components}">
 
     <h4 class="fw-bold mb-3">Visual Inspection</h4>
     <table class="table table-bordered text-center align-middle">
@@ -27,15 +34,206 @@
       </tr>
       </thead>
       <tbody>
-      <tr th:each="component, iterStat : ${vIComponents}">
-        <td class="text-start" th:text="${component.name}"></td>
-        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="VERY_BAD" class="form-check-input "></td>
-        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="BAD" class="form-check-input "></td>
-        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="NEUTRAL" class="form-check-input "></td>
-        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="GOOD" class="form-check-input "></td>
-        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="VERY_GOOD" class="form-check-input "></td>
-        <td><input type="radio" th:name="'visual[' + ${iterStat.index} + ']'" value="NA" class="form-check-input "></td>
+      <tr>
+        <td class="text-start">Tyres</td>
+        <td><input type="radio" th:field="*{tyres}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{tyres}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{tyres}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{tyres}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{tyres}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{tyres}" value="NA" class="form-check-input"></td>
       </tr>
+      <tr>
+        <td class="text-start">Bell</td>
+        <td><input type="radio" th:field="*{bell}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{bell}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{bell}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{bell}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{bell}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{bell}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Crank</td>
+        <td><input type="radio" th:field="*{crank}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{crank}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{crank}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{crank}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{crank}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{crank}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Electric Cabling</td>
+        <td><input type="radio" th:field="*{electricCabling}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{electricCabling}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{electricCabling}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{electricCabling}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{electricCabling}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{electricCabling}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Frame</td>
+        <td><input type="radio" th:field="*{frame}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frame}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frame}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frame}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frame}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frame}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Handles</td>
+        <td><input type="radio" th:field="*{handles}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{handles}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{handles}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{handles}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{handles}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{handles}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Chain</td>
+        <td><input type="radio" th:field="*{chain}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{chain}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{chain}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{chain}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{chain}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{chain}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Pedals</td>
+        <td><input type="radio" th:field="*{pedals}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{pedals}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{pedals}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{pedals}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{pedals}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{pedals}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Reflectors</td>
+        <td><input type="radio" th:field="*{reflectors}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{reflectors}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{reflectors}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{reflectors}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{reflectors}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{reflectors}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Brake Pads</td>
+        <td><input type="radio" th:field="*{brakePads}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakePads}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakePads}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakePads}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakePads}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakePads}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Brake Handles</td>
+        <td><input type="radio" th:field="*{brakeHandles}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeHandles}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeHandles}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeHandles}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeHandles}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeHandles}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Brake Cables</td>
+        <td><input type="radio" th:field="*{brakeCables}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeCables}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeCables}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeCables}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeCables}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeCables}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Brake Disks</td>
+        <td><input type="radio" th:field="*{brakeDisks}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeDisks}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeDisks}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeDisks}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeDisks}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{brakeDisks}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Shift Cables</td>
+        <td><input type="radio" th:field="*{shiftCables}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{shiftCables}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{shiftCables}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{shiftCables}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{shiftCables}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{shiftCables}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Mudguards</td>
+        <td><input type="radio" th:field="*{mudguards}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{mudguards}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{mudguards}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{mudguards}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{mudguards}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{mudguards}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Handlebar</td>
+        <td><input type="radio" th:field="*{handlebar}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{handlebar}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{handlebar}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{handlebar}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{handlebar}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{handlebar}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Rear Gear</td>
+        <td><input type="radio" th:field="*{rearGear}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearGear}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearGear}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearGear}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearGear}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearGear}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Front Gear</td>
+        <td><input type="radio" th:field="*{frontGear}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontGear}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontGear}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontGear}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontGear}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontGear}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Spokes</td>
+        <td><input type="radio" th:field="*{spokes}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{spokes}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{spokes}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{spokes}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{spokes}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{spokes}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Rear Suspension</td>
+        <td><input type="radio" th:field="*{rearSuspension}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearSuspension}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearSuspension}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearSuspension}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearSuspension}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearSuspension}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Front Suspension</td>
+        <td><input type="radio" th:field="*{frontSuspension}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontSuspension}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontSuspension}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontSuspension}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontSuspension}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontSuspension}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Saddle</td>
+        <td><input type="radio" th:field="*{saddle}" value="VERY_BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{saddle}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{saddle}" value="NEUTRAL" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{saddle}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{saddle}" value="VERY_GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{saddle}" value="NA" class="form-check-input"></td>
+      </tr>
+
+
       </tbody>
     </table>
 
@@ -50,16 +248,68 @@
       </tr>
       </thead>
       <tbody>
-      <tr th:each="component, iterStat : ${fCComponents}">
-        <td class="text-start" th:text="${component.name}"></td>
-        <td><input type="radio" th:name="'functional[' + ${iterStat.index} + ']'" value="BAD" class="form-check-input"></td>
-        <td><input type="radio" th:name="'functional[' + ${iterStat.index} + ']'" value="GOOD" class="form-check-input"></td>
-        <td><input type="radio" th:name="'functional[' + ${iterStat.index} + ']'" value="NA" class="form-check-input"></td>
+      <tr>
+        <td class="text-start">Rear Light</td>
+        <td><input type="radio" th:field="*{rearLight}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearLight}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearLight}" value="NA" class="form-check-input"></td>
       </tr>
+      <tr>
+        <td class="text-start">Rear Brake</td>
+        <td><input type="radio" th:field="*{rearBrake}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearBrake}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{rearBrake}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Derailleur Gears</td>
+        <td><input type="radio" th:field="*{derailleurGears}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{derailleurGears}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{derailleurGears}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Display</td>
+        <td><input type="radio" th:field="*{display}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{display}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{display}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Phone Holder</td>
+        <td><input type="radio" th:field="*{phoneHolder}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{phoneHolder}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{phoneHolder}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Hub Gear</td>
+        <td><input type="radio" th:field="*{hubGear}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{hubGear}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{hubGear}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Front Light</td>
+        <td><input type="radio" th:field="*{frontLight}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontLight}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontLight}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Front Brake</td>
+        <td><input type="radio" th:field="*{frontBrake}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontBrake}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{frontBrake}" value="NA" class="form-check-input"></td>
+      </tr>
+      <tr>
+        <td class="text-start">Saddle Suspension</td>
+        <td><input type="radio" th:field="*{saddleSuspension}" value="BAD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{saddleSuspension}" value="GOOD" class="form-check-input"></td>
+        <td><input type="radio" th:field="*{saddleSuspension}" value="NA" class="form-check-input"></td>
+      </tr>
+
       </tbody>
     </table>
 
-    <div class="text-center">
+    <input type="hidden" name="eBikeId" th:value="${eBikeId}"/>
+    <input type="hidden" name="testId" th:value="${testId}" />
+
+    <div class="text-center mb-5">
       <button type="submit" id="submitEvaluationBtn" class="btn btn-success w-25 mt-4" disabled>
         Submit Evaluation
       </button>
