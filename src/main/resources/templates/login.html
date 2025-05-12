@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <title>Login Page</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
     <link rel="stylesheet" th:href="@{/css/login.css}">
@@ -10,12 +10,12 @@
 <body>
 <div class="container d-flex vh-100">
     <div class="row justify-content-center align-self-center w-100">
-        <div class="col-md-6"> <!-- Increased width from col-md-4 to col-md-6 -->
+        <div class="col-md-6">
             <div class="card card-custom">
                 <div class="card-body">
                     <h2 class="text-center mb-4">eVALeBike</h2>
                     <p class="text-center mb-4">Please log in to continue</p>
-                    
+
                     <form th:action="@{/login}" method="post">
                         <div class="form-group">
                             <label for="username">Email Address</label>
@@ -46,14 +46,19 @@
                             </label>
                             <a href="#" class="text-right">Forgot password?</a>
                         </div>
-                        
+
                         <div class="text-center">
                             <button type="submit" class="btn btn-custom btn-block">Login</button>
                         </div>
                     </form>
 
+                    <!-- Register Button -->
+                    <div class="text-center mt-3">
+                        <a href="/register" class="btn btn-outline-secondary btn-block">Register</a>
+                    </div>
+
                     <!-- Display error message if present -->
-                    <div th:if="${session.errorMessage}" class="text-center mx-auto" style="color:red;">
+                    <div th:if="${session.errorMessage}" class="text-center mx-auto mt-3" style="color:red;">
                         <p th:text="${session.errorMessage}"></p>
                     </div>
 

@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "be.kdg.evalebike"
-version = "1.0-SNAPSHOT"
+version = "1.0-SNAPSHOT" //rename it
 
 repositories {
     mavenCentral()

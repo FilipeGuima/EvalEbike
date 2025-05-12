@@ -15,6 +15,8 @@ public class NewUserViewModel {
     String username;
     @NotBlank(message = "Password is required")
     String password;
+    @NotBlank(message = "Password confirmation is required")
+    private String confirmPassword;
     
     @NotNull(message = "Role is required")
     @Enumerated(EnumType.STRING)
@@ -58,5 +60,17 @@ public class NewUserViewModel {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
+    }
+
+    public boolean isPasswordConfirmed() {
+        return getPassword() != null && getPassword().equals(getConfirmPassword());
     }
 }
