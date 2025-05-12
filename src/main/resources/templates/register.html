@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
     <title>Register Page</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
     <link rel="stylesheet" th:href="@{/css/login.css}">
@@ -42,7 +41,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="confirm_password">Confirm Password</label>
-                                <input type="password" class="form-control" placeholder="Confirm password" id="confirm_password" required>
+                                <input type="password" class="form-control" id="confirm_password" placeholder="Confirm password" th:field="*{confirmPassword}" required>
                             </div>
                         </div>
 
@@ -62,6 +61,8 @@
                         </div>
                     </form>
                 </div>
+
+                <!-- Error Message -->
                 <div th:if="${errorMessage}" class="alert alert-danger">
                     <p th:text="${errorMessage}"></p>
                 </div>

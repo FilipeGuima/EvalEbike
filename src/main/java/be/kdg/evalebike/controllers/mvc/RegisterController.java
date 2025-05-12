@@ -40,6 +40,11 @@ public class RegisterController {
             return "register";
         }
 
+        if (!userViewModel.isPasswordConfirmed()) {
+            model.addAttribute("errorMessage", "Passwords do not match.");
+            return "register";
+        }
+
         try {
             userService.addNewUser(
                     userViewModel.getFirstName(),
