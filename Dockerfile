@@ -2,7 +2,7 @@
 FROM gradle:8.2.1-jdk17 AS builder
 WORKDIR /app
 COPY . .
-RUN gradle bootJar --no-daemon
+RUN chmod +x ./gradlew && ./gradlew bootJar --no-daemon
 
 # Runtime stage
 # Use a Java base image
