@@ -8,7 +8,6 @@ COPY . .
 RUN #./gradlew bootJar
 RUN ./gradlew bootJar --stacktrace --info
 
-
 # Runtime stage
 # Use a Java base image
 FROM eclipse-temurin:17-jre-alpine
