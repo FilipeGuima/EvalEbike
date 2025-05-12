@@ -72,7 +72,7 @@ public class WorkShopOwnerController {
         }
 
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
-        model.addAttribute("pages", "workShopOwnerDashboard");
+        model.addAttribute("pages", "dashboard");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
@@ -130,6 +130,8 @@ public class WorkShopOwnerController {
         List<Technician> technicians = technicianService.getTechniciansByOwnerWorkshops(workshopIds);
         List<Technician> unassignedTechnicians = technicianService.getUnassignedTechnicians();
 
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
         model.addAttribute("unassignedTechnicians", unassignedTechnicians);
         model.addAttribute("workshops", workshops);
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
@@ -156,15 +158,11 @@ public class WorkShopOwnerController {
 
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("pages", "bikes");
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
         model.addAttribute("activeTests", activeTests);
         model.addAttribute("title", "Bikes");
         return "workShopOwner/workShopOwnerBikes";
-    }
-
-    @DeleteMapping("/bikes/{id}")
-    public String deleteBike(@PathVariable Long id) {
-        ebikeService.deleteEBike(id);
-        return "redirect:/workshopowner/workShopOwnerBikes";
     }
 
     @GetMapping("/workshop")
@@ -182,6 +180,9 @@ public class WorkShopOwnerController {
         List<Long> workshopIds = workshops.stream().map(WorkShop::getWorkshopId).toList();
         List<Technician> technicians = technicianService.getTechniciansByOwnerWorkshops(workshopIds);
 
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
+        model.addAttribute("pages", "workshop");
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("workshops", workshops);
         model.addAttribute("technicians", technicians);
@@ -255,6 +256,8 @@ public class WorkShopOwnerController {
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("unassignedTechnicians", unassignedTechnicians);
         model.addAttribute("pages", "technicians");
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
         return "workShopOwner/workShopOwnerUsers";
     }
 
@@ -291,7 +294,6 @@ public class WorkShopOwnerController {
         var fullWorkshopOwner = workshopOwnerService
                 .getWorkShopOwnerWithWorkShops(user.getUserId())
                 .orElseThrow(() -> new IllegalArgumentException("Workshop Owner not found"));
-
         model.addAttribute("headerRole", "workshopowner");
         model.addAttribute("workshopOwner", fullWorkshopOwner);
         model.addAttribute("technician", technician);

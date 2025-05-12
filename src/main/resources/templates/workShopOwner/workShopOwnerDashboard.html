@@ -60,52 +60,6 @@
         </div>
     </div>
 
-
-    <div class="row mt-4">
-        <!-- Notifications -->
-        <div class="col-md-6">
-            <div class="card p-3">
-                <h5>Notifications</h5>
-                <ul th:each="mantainanceBench : ${maintenanceBenches}">
-                    <li>Test bench <span th:text="${mantainanceBench.workshop.getName()} +' ' + ${mantainanceBench.serialNumber}">E-bis 2</span> needs Maintenance</li>
-                </ul>
-                <ul th:each="newBench : ${newBenches}">
-                    <li>Test bench <span th:text="${newBench.workshop.getName()} +' ' + ${newBench.serialNumber}">E-bis 2</span> pending approval</li>
-                </ul>
-                <p th:classappend="${newBenches.isEmpty() and maintenanceBenches.isEmpty()} ? '' : ' d-none'">There are no notifications</p>
-            </div>
-        </div>
-
-        <!-- Error Log -->
-        <div class="col-md-6">
-            <div class="card p-3">
-                <!--                dummy data for now as error is for sprint 4-->
-                <h5>Error Log</h5>
-                <table class="table">
-                    <thead>
-                    <tr>
-                        <th>Error Code</th>
-                        <th>Work Bench</th>
-                        <th>Error Message</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td class="text-warning">⚠ Error 204</td>
-                        <td>E-bis 1</td>
-                        <td>Tire Pressure is low</td>
-                    </tr>
-                    <tr>
-                        <td class="text-danger">⛔ Error 107</td>
-                        <td>E-bis 2</td>
-                        <td>Battery temp. exceeds limit</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
     <div class="row mt-4">
         <!-- Test Bench Activity Chart -->
         <div class="col-md-6">
