@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
->
 <head>
   <title>Bike Evaluation Report</title>
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
   <link rel="stylesheet" href="/css/technician/reportStyle.css">
-  <script src="/js/technician/report.js" defer></script>
+  <script type="module" src="/js/bikeEval/report.js" defer></script>
 </head>
 <body>
 
@@ -111,6 +110,21 @@
         </div>
       </div>
 
+      <!-- Comments Section -->
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+          <span>Technician Comments</span>
+          <th:block th:if="${role == 'TECHNICIAN'}">
+            <button id="editBtn" class="btn btn-sm btn-light">Edit</button>
+          </th:block>
+        </div>
+        <div class="card-body">
+          <!-- Removed form -->
+          <textarea id="commentText" class="form-control" rows="4" disabled th:text="${testReport.comments}"></textarea>
+          <input type="hidden" id="testId" th:value="${test.testID}" />
+        </div>
+      </div>
+
 
     </div>
 
@@ -179,7 +193,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr><td>Max Motor Power</td><td>540</td><td>10%</td><td>W</td></tr>
+            <tr><td>Max Motor Power</td><td><span th:text="${maxEnginePower['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(maxEnginePower['deviation'], 1, 2)}"></span>%</td><td>W</td></tr>
             <tr><td>Motor Torque</td><td>45</td><td>10%</td><td>Nm</td></tr>
             <tr><td>Max Support</td><td>85</td><td>15%</td><td>%</td></tr>
             <tr><td>Max Wheel Power</td><td>480</td><td>4%</td><td>W</td></tr>
@@ -203,8 +217,8 @@
             </tr>
             </thead>
             <tbody>
-            <tr><td>Continuous Load</td><td>320</td><td>W</td></tr>
-            <tr><td>Temperature Increase</td><td>15</td><td>°C</td></tr>
+            <tr><td>Continuous Load</td><td><span th:text="${continuousLoad}"></span></td><td>W</td></tr>
+            <tr><td>Temperature Increase</td><td><span th:text="${temperatureIncrease}"></span></td><td>°C</td></tr>
             <tr><td><strong>Score</strong></td><td >98</td><td>0–100</td></tr>
             </tbody>
           </table>
@@ -246,8 +260,8 @@
             </tr>
             </thead>
             <tbody>
-            <tr><td>Axle</td><td>Good</td><td></td></tr>
-            <tr><td>Crankshaft / Engine</td><td>Good</td><td></td></tr>
+            <tr><td>Front & Back Axis</td><td><span th:text="${healthBearings['horizontal']}"></span></td><td></td></tr>
+            <tr><td>Motor</td><td><span th:text="${healthBearings['vertical']}"></span></td><td></td></tr>
             <tr><td><strong>Score</strong></td><td>92</td><td>0–100</td></tr>
             </tbody>
           </table>

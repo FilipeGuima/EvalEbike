@@ -188,7 +188,15 @@ public class TestReportService {
         );
     }
 
+    public boolean updateComments(Long id, String comments) {
+        var testReport = reportRepository.findById(id);
+        if(testReport.isEmpty()) {
+            return false;
+        }
+        testReport.get().setComments(comments);
+        reportRepository.save(testReport.get());
+        return true;
 
-
+    }
 
 }

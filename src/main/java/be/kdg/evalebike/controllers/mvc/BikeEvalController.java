@@ -91,9 +91,26 @@ public class BikeEvalController {
         }
         var eBike = ebikeService.getEbikebyIdWithEBikeModel(eBikeId);
         var testReport = testReportService.getTestReportWithTestAndComponents(testReportId);
+        List<BikeEvaluation> bikeEval = bikeEvalService.getBikeEvalByTestReport(testReport);
         var test = testReport.getTest();
         var visualInspectionComponents = componentService.createMapOfVIComponents(test.getComponents());
         var functionalPerformanceComponents = componentService.createMapOfFPComponents(test.getComponents());
+
+        // The calculated values to be added to model
+        Map<String,Double> maxEnginePower = bikeEvalService.getMaxEnginePower(bikeEval, eBike.getEbikeModel().getEnginePowerMax());
+        Double continuousLoad = bikeEvalService.getContinuousLoad(bikeEval);
+        Double temperatureIncrease = bikeEvalService.getTemperatureIncrease(bikeEval);
+        Map<String,String> healthBearings = bikeEvalService.getHealthBearings(bikeEval, eBike.getEbikeModel());
+        // calculated values for model
+        model.addAttribute("maxEnginePower", maxEnginePower);
+
+        model.addAttribute("continuousLoad", continuousLoad);
+        model.addAttribute("temperatureIncrease", temperatureIncrease);
+
+        model.addAttribute("healthBearings", healthBearings);
+
+        // rest of values
+
         model.addAttribute("eBike", eBike);
         model.addAttribute("testReport", testReport);
         model.addAttribute("test", test);

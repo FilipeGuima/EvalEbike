@@ -35,8 +35,8 @@ VALUES
     (6, '2023-01-15', 1);
 
 -- Insert into e_bike_model
-INSERT INTO public.e_bike_model (battery_capacity, battery_max_support, engine_power_max, engine_power_nominal, mileage, motor_torque, bike_size, brand, gear_type, model, motor_type, power_train)
-VALUES ( 5000, 100, 750, 500, 1000, 50, 'Large','Carrera', '10-speed', 'R 1000','Brushless', 'Mid-drive');
+INSERT INTO public.e_bike_model (battery_capacity, battery_max_support, engine_power_max, engine_power_nominal, mileage, motor_torque, bike_size, brand, gear_type, model, motor_type, power_train, horizontal_inclination_range, vertical_inclination_range)
+VALUES ( 5000, 100, 500, 500, 1000, 50, 'Large','Carrera', '10-speed', 'R 1000','Brushless', 'Mid-drive',2.5,5);
 
 
 -- Insert into e_bike

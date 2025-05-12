@@ -75,7 +75,21 @@ public class TestsController {
             return ResponseEntity.internalServerError().body("Error retrieving test status: " + e.getMessage());
 
         }
+    }
 
+    @PatchMapping("{id}/comments")
+    public ResponseEntity<String> updateComments(@PathVariable Long id, @RequestBody String commentsJson) {
+        String comments = commentsJson.replaceAll("^\"|\"$", "");
+
+        TestReport testReport = testService.getTestWithReport(id).get().getTestReport();
+        if (comments.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("Comment must not be empty");
+        }
+        if(testReportService.updateComments(testReport.getReportId(),comments)){
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
 }
