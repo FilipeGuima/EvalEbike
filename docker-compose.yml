@@ -24,7 +24,21 @@ services:
       - '5059:5432'
     volumes:
       - db-data-test:/var/lib/postgresql/data-test
-
+  
+  
+  spring-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres_evalebikeproject_db
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_evalebikeproject_db:5432/evalebike
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+      
 volumes:
   db-data:
   db-data-test:
