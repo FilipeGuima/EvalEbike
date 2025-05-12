@@ -1,8 +1,13 @@
 # Build stage
-FROM gradle:8.2.1-jdk17 AS builder
+FROM gradle:8.10-jdk21 AS builder
 WORKDIR /app
+COPY gradlew gradlew
+RUN chmod +x gradlew
+
 COPY . .
-RUN chmod +x ./gradlew && ./gradlew bootJar --no-daemon
+RUN ./gradlew bootJar
+RUN #./gradlew bootJar --stacktrace --info
+
 
 # Runtime stage
 # Use a Java base image
