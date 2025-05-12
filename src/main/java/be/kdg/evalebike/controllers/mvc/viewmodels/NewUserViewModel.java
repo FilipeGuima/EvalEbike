@@ -15,7 +15,7 @@ public class NewUserViewModel {
     String username;
     @NotBlank(message = "Password is required")
     String password;
-    @NotBlank
+    @NotBlank(message = "Password confirmation is required")
     private String confirmPassword;
     
     @NotNull(message = "Role is required")
