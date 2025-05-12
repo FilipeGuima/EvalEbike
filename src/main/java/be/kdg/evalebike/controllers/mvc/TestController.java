@@ -15,6 +15,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 @Controller
@@ -26,13 +27,15 @@ public class TestController {
     private final TestBenchService testBenchService;
     private final TechnicianService technicianService;
     private final TestReportService testReportService;
+    private final ComponentService componentService;
 
-    public TestController(TestService testService, EBikeService eBikeService, TestBenchService testBenchService, TechnicianService technicianService, TestReportService testReportService) {
+    public TestController(TestService testService, EBikeService eBikeService, TestBenchService testBenchService, TechnicianService technicianService, TestReportService testReportService, ComponentService componentService) {
         this.testService = testService;
         this.eBikeService = eBikeService;
         this.testBenchService = testBenchService;
         this.technicianService = technicianService;
         this.testReportService = testReportService;
+        this.componentService = componentService;
     }
 
     @GetMapping("/pre-check")
@@ -83,8 +86,29 @@ public class TestController {
                 TestStatus.NOT_STARTED,
                 tech.get()
         ));
+        return "redirect:/test/inspection?eBikeId=" + ebike.get().getEbikeId() + "&testId=" + test.getTestID();
+//        return "redirect:/test?eBikeId=" + ebike.get().getEbikeId() + "&testId=" + test.getTestID();
+    }
 
-        return "redirect:/test?eBikeId=" + ebike.get().getEbikeId() + "&testId=" + test.getTestID();
+    @GetMapping("/inspection")
+    public String getVisualInspection(@RequestParam Long eBikeId, @RequestParam Long testId, Model model){
+        Components components = new Components();
+
+        model.addAttribute("testId", testId);
+        model.addAttribute("eBikeId", eBikeId);
+        model.addAttribute("components", components);
+        return "technician/visualInspection";
+    }
+
+    @PostMapping("/inspection")
+    public String submitInspection(@ModelAttribute("components")Components components, @RequestParam Long eBikeId, @RequestParam Long testId){
+        Components savedComponents = componentService.add(components);
+
+        Test test = testService.getTestById(testId);
+        test.setComponents(savedComponents);
+        testService.addTest(test);
+
+        return "redirect:/test?eBikeId=" + eBikeId + "&testId=" + test.getTestID();
     }
 
     @GetMapping()

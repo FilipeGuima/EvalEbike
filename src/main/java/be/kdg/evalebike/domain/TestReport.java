@@ -17,8 +17,6 @@ public class TestReport {
     @OneToOne(fetch = FetchType.LAZY)
     private Test test;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    private Components components;
 
     private String generatedId;
 
@@ -39,14 +37,6 @@ public class TestReport {
 
 
     public TestReport() {
-    }
-
-    public Components getComponents() {
-        return components;
-    }
-
-    public void setComponents(Components components) {
-        this.components = components;
     }
 
     public String getGeneratedId() {

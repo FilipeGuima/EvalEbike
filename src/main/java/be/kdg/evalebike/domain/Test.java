@@ -17,6 +17,9 @@ public class Test {
     @Column(nullable = false)
     private boolean preTest;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    private Components components;
+
     @ManyToOne(fetch = FetchType.LAZY)
     private TestBench testBench;
 
@@ -44,6 +47,14 @@ public class Test {
         this.date = date;
         this.status = status;
         this.technician = technician;
+    }
+
+    public Components getComponents() {
+        return components;
+    }
+
+    public void setComponents(Components components) {
+        this.components = components;
     }
 
     // Getters and Setters

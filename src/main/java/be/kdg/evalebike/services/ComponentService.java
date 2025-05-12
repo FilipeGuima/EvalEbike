@@ -1,6 +1,7 @@
 package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.Components;
+import be.kdg.evalebike.domain.Condition;
 import be.kdg.evalebike.repositories.ComponentRepository;
 import org.springframework.stereotype.Service;
 
@@ -60,5 +61,11 @@ public class ComponentService {
 
         return functionalComponentStatusList;
     }
+
+    public Components add(Components components) {
+        componentRepository.save(components);
+        return components;
+    }
+
 
 }

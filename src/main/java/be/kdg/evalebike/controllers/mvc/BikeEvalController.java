@@ -92,8 +92,8 @@ public class BikeEvalController {
         var eBike = ebikeService.getEbikebyIdWithEBikeModel(eBikeId);
         var testReport = testReportService.getTestReportWithTestAndComponents(testReportId);
         var test = testReport.getTest();
-        var visualInspectionComponents = componentService.createMapOfVIComponents(testReport.getComponents());
-        var functionalPerformanceComponents = componentService.createMapOfFPComponents(testReport.getComponents());
+        var visualInspectionComponents = componentService.createMapOfVIComponents(test.getComponents());
+        var functionalPerformanceComponents = componentService.createMapOfFPComponents(test.getComponents());
         model.addAttribute("eBike", eBike);
         model.addAttribute("testReport", testReport);
         model.addAttribute("test", test);
