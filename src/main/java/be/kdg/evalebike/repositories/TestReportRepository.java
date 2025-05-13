@@ -23,4 +23,5 @@ public interface TestReportRepository extends JpaRepository<TestReport, Long> {
 
     long countByDateBetween(LocalDate start, LocalDate end);
 
+    long countByTest_TestBench_Workshop_Owner_UserId(Long workshopOwnerId);
 }

@@ -48,6 +48,7 @@ public class TechnicianController {
         customer.setEmail(email);
         customer.setPhone(phone);
         customer.setAddress(address);
+        customer.setAuthorized(true);
 
         customerService.createCustomer(customer);
 

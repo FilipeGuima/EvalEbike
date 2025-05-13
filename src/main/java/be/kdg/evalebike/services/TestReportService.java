@@ -180,6 +180,10 @@ public class TestReportService {
         return reportRepository.count();
     }
 
+    public long countAllReportsForWorkshopOwner(Long workshopOwnerId) {
+        return reportRepository.countByTest_TestBench_Workshop_Owner_UserId(workshopOwnerId);
+    }
+
     public long countReportsLastMonth() {
         LocalDate now = LocalDate.now().minusMonths(1);
         return reportRepository.countByDateBetween(

@@ -102,7 +102,7 @@ public class WorkShopOwnerController {
             percentage = 100.0;
         }
 
-        model.addAttribute("totalProcessedBikes", testReportService.countAllReports());
+        model.addAttribute("totalProcessedBikes", testReportService.countAllReportsForWorkshopOwner(workshopOwner.id()));
 
         model.addAttribute("monthlyBikeDiff", percentage);
 
@@ -127,11 +127,11 @@ public class WorkShopOwnerController {
         List<WorkShop> workshops = workshopService.getWorkshopsByOwner(ownerId).orElseThrow();
         List<Long> workshopIds = workshops.stream().map(WorkShop::getWorkshopId).toList();
         List<Technician> technicians = technicianService.getTechniciansByOwnerWorkshops(workshopIds);
-        List<Technician> unassignedTechnicians = technicianService.getUnassignedTechnicians();
+       // List<Technician> unassignedTechnicians = technicianService.getUnassignedTechnicians();
 
         model.addAttribute("numberBenches", testBenchService.getTestBenchesByWorkshopOwnerId(workshopOwner.id()).size());
         model.addAttribute("numberActiveBenches", testBenchService.getTestBenchesByWorkshopOwnerIdActive(workshopOwner.id()).size());
-        model.addAttribute("unassignedTechnicians", unassignedTechnicians);
+       // model.addAttribute("unassignedTechnicians", unassignedTechnicians);
         model.addAttribute("workshops", workshops);
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("technicians", technicians);
@@ -266,7 +266,6 @@ public class WorkShopOwnerController {
         return "redirect:/workshopowner/technicians";
     }
 
-    // TODO: FIX WORKSHOP OWNER NAME ON HEADER
     @GetMapping("/user/{type}")
     @Transactional
     public String getTechnicianProfileForWorkshopOwner(@RequestParam Long userId,
