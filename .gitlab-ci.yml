@@ -78,13 +78,13 @@ deploy:
       echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
 
     # Decode the base64 private ssh key:
-    - |
-      mkdir -p ~/.ssh
-      echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
-      chmod 600 ~/.ssh/gitlabrunner
-      eval "$(ssh-agent -s)"
-      ssh-add ~/.ssh/gitlabrunner
-      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
+    #- |
+    #  mkdir -p ~/.ssh
+    #  echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
+    #  chmod 600 ~/.ssh/gitlabrunner
+    #  eval "$(ssh-agent -s)"
+    #  ssh-add ~/.ssh/gitlabrunner
+    #  ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
 
   script:
     - |
