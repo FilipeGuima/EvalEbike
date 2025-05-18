@@ -22,8 +22,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.time.LocalDate;
 
 @Service
 public class TestService {
@@ -31,12 +33,14 @@ public class TestService {
     private final RestTemplate restTemplate;
     private final Logger logger = LoggerFactory.getLogger(TestService.class);
 
-    public TestService(TestRepository testRepository,  RestTemplate restTemplate) {
+    public TestService(TestRepository testRepository, RestTemplate restTemplate) {
         this.testRepository = testRepository;
         this.restTemplate = restTemplate;
     }
 
-    public void updateTestStatus(long testId, TestStatus status){ testRepository.updateTestStatus(testId, status);}
+    public void updateTestStatus(long testId, TestStatus status) {
+        testRepository.updateTestStatus(testId, status);
+    }
 
     @Transactional
     public Test addTest(Test test) {
@@ -92,9 +96,13 @@ public class TestService {
         }
     }
 
-    public Test getTest(long testId) {return testRepository.findById(testId).get();}
+    public Test getTest(long testId) {
+        return testRepository.findById(testId).get();
+    }
 
-    public void deleteTest(long testId) {testRepository.deleteById(testId);}
+    public void deleteTest(long testId) {
+        testRepository.deleteById(testId);
+    }
 
     public Optional<Test> getTestWithReport(Long testId) {
         return testRepository.findByIdWithReport(testId);
@@ -104,4 +112,14 @@ public class TestService {
         return testRepository.findById(testId)
                 .orElseThrow(() -> new RuntimeException("Test not found with id: " + testId));
     }
+
+    public List<Test> getAllTestsWithDetails() {
+        return testRepository.findAllWithDetails();
+    }
+
+    public List<Test> searchTests(String workshop, String technician, LocalDate startDate, LocalDate endDate) {
+        return testRepository.findByFilters(workshop, technician, startDate, endDate);
+    }
+
+
 }

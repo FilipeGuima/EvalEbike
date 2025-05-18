@@ -28,6 +28,7 @@
     <a class="nav-link" th:classappend="${page == 'active-benches'} ? 'active'" th:href="@{/admin/active-benches}">
       Active Benches <span class="badge bg-dark" th:text="${numberActiveBenches}">5</span>
     </a>
+    <a class="nav-link" th:classappend="${page == 'test-history'} ? 'active'" th:href="@{/admin/test-history}">Tests</a>
     <a class="nav-link" th:classappend="${page == 'users'} ? 'active'" th:href="@{/admin/users}">Users</a>
     <a class="nav-link" th:classappend="${page == 'workshop'} ? 'active'" th:href="@{/admin/workshop}">Workshop</a>
     <a class="nav-link ms-auto" href="#"><i class="bi bi-search"></i> Search</a>

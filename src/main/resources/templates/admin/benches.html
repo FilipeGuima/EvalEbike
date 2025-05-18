@@ -21,14 +21,14 @@
                 <th>Location</th>
                 <th>Creation Date</th>
                 <th>Status</th>
+                <th></th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="bench : ${benches}">
-
                 <td>
                     <div class="d-flex align-items-center">
-                        <i class="bi bi-tools me-2" th:classappend="${bench.benchStatus.name() == 'WAITING_APPROVAL'} ? ' text-warning' : ''"></i>
+                        <i class="bi bi-tools me-2"></i>
                         <div>
                             <strong th:text="${bench.workshop.name} + ' ' + ${bench.serialNumber}">Bike 1</strong><br>
                             <small class="text-muted" th:text="'#' + ${bench.serialNumber}">#34563</small>
@@ -43,23 +43,13 @@
                       th:switch="${bench.benchStatus.name()}">
                     <span th:case="'ACTIVE'" class="bg-success badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
                     <span th:case="'INACTIVE'" class="bg-warning text-dark badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
-                    <button th:case="'WAITING_APPROVAL'" type="button"
-                            class="btn btn-sm btn-outline-info open-bench-modal"
-                            th:data-serial="${bench.serialNumber}"
-                            th:data-workshop="${bench.workshop.name}"
-                            th:data-location="${bench.workshop.location}"
-                            th:data-date="${bench.creationDate}"
-                            th:data-status="${bench.benchStatus.name()}">
-                        Approve
-                    </button>
                     <span th:case="*" class="bg-danger badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
                 </span>
                 </td>
-
-
             </tr>
             </tbody>
         </table>
+        <div class="row mt-4 d-none" id="benchDetailsContainer"></div>
     </div>
 </div>
 <!-- Bench Details Modal -->
