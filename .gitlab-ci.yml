@@ -88,10 +88,22 @@ deploy:
 
   script:
     - |
-      docker build -t $IMAGE_NAME:$IMAGE_TAG .
+      # Build only the spring-app image
+      docker compose -f docker-compose.yml build spring-app
+
+      # Tag and push the built image to GitLab Container Registry
+      docker tag spring-app $IMAGE_NAME:$IMAGE_TAG
       docker push $IMAGE_NAME:$IMAGE_TAG
-      ssh student@$EVALEBIKESERVER "docker pull $IMAGE_NAME:$IMAGE_TAG && docker stop spring-app || true && docker rm spring-app || true"
-      ssh student@$EVALEBIKESERVER "docker run -d --name spring-app -p 80:8080 $IMAGE_NAME:$IMAGE_TAG"
+
+      # Connect to the remote server and deploy using docker-compose
+      ssh student@$EVALEBIKESERVER << EOF
+        cd ~/deployment-folder  # Change this to your actual deployment folder
+        sed -i 's|image:.*|image: '"$IMAGE_NAME:$IMAGE_TAG"'|' docker-compose.yml
+        docker pull $IMAGE_NAME:$IMAGE_TAG
+        docker compose -f docker-compose.yml down
+        docker compose -f docker-compose.yml up -d
+      EOF
+  
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   needs: ["test"]
