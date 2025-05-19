@@ -41,7 +41,7 @@ services:
       SPRING_DATASOURCE_USERNAME: admin
       SPRING_DATASOURCE_PASSWORD: admin
     networks: 
-      - spring_network  
+      - spring_network
       
 volumes:
   db-data:
