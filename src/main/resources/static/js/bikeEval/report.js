@@ -44,3 +44,23 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+    const button = document.getElementById("downloadPdfBtn");
+
+    button?.addEventListener("click", () => {
+        // Select the entire container you want to export
+        const reportContent = document.querySelector(".container");
+
+        const opt = {
+            margin:       0.5,
+            filename:     'bike-evaluation-report.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+        };
+
+        // Convert and save
+        html2pdf().set(opt).from(reportContent).save();
+    });
+});

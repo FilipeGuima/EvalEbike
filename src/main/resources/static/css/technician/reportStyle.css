@@ -1,3 +1,23 @@
 .status-col {
     width: 35px;
 }
+@media print {
+    body {
+        margin: 0;
+        font-size: 12pt;
+        color: #000;
+    }
+
+    nav, .buttons, .footer, .btn {
+        display: none !important; /* Hide UI elements */
+    }
+
+    .page-break {
+        page-break-before: always;
+    }
+
+    @page {
+        margin: 0;
+        size: A4;
+    }
+}

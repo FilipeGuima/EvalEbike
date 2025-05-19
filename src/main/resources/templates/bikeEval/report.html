@@ -6,6 +6,7 @@
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
   <link rel="stylesheet" href="/css/technician/reportStyle.css">
   <script type="module" src="/js/bikeEval/report.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
@@ -22,7 +23,10 @@
   <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
       <h1 class="mb-0">Bike Evaluation Report</h1>
-      <a href="#" th:href="@{/evaluation/2(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-primary">Next Page</a>
+      <div class="d-flex">
+        <button class="btn btn-secondary me-2" onclick="window.print()">Download PDF</button>
+        <a href="#" th:href="@{/evaluation/2(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-primary">Next Page</a>
+      </div>
     </div>
   </div>
 
@@ -36,7 +40,6 @@
       <p class="fs-5 text-muted"><span th:text="${test.date}"></span></p> <!-- Set today's or relevant date -->
     </div>
   </div>
-
   <div class="row g-4">
     <!-- Left Column -->
     <div class="col-md-6">
