@@ -76,17 +76,25 @@ deploy:
     - docker
   before_script:
     - |
-      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
+      echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
 
-    # Decode the base64 private ssh key:
+    # Decode the base64 private SSH key:
     - |
-     mkdir -p ~/.ssh
-     echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
-     chmod 600 ~/.ssh/gitlabrunner
-     eval "$(ssh-agent -s)"
-     ssh-add ~/.ssh/gitlabrunner
-     ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
+      mkdir -p ~/.ssh
+      echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
+      chmod 600 ~/.ssh/gitlabrunner
+      eval "$(ssh-agent -s)"
+      ssh-add ~/.ssh/gitlabrunner
+      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
 
+    # Install docker-compose (standalone version 1.29.2)
+    - |
+      curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" \
+        -o /usr/local/bin/docker-compose
+      chmod +x /usr/local/bin/docker-compose
+      ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+      docker-compose version
+  
   script:
     - |
       # Build only the spring-app image
