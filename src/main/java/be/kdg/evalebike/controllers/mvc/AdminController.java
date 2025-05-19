@@ -89,7 +89,7 @@ public class AdminController {
         model.addAttribute("thisMonthUse", thisMonthUse);
         model.addAttribute("lastMonthUse", lastMonthUse);
 
-        return "/admin/dashboard";
+        return "admin/dashboard";
     }
 
     @GetMapping("/workshop")
