@@ -15,7 +15,7 @@
         <h1>Your bikes</h1>
          <div class="d-flex gap-2">
              <a th:href="@{/technician/addBikes}" class="btn btn-primary">Add Bike</a>
-             <a th:href="@{/technician/addBikeModel.html}" class="btn btn-primary">Add New Model</a>
+             <a th:href="@{/technician/addBikeModel}" class="btn btn-primary">Add New Model</a>
          </div>
 
      </div>
@@ -28,31 +28,37 @@
                 <th>Battery Capacity</th>
                 <th>Rol Torque</th>
                 <th>Mileage</th>
-                <th>Status</th>
+                <th>Test Status</th>
                 <th></th>
             </tr>
             </thead>
             <tbody>
-            <tr th:each="bike, iterStat : ${bikes}">
+            <tr th:each="bike : ${bikes}" th:with="test=${latestTests[bike.ebikeId]}">
                 <td>
-                    <span class="bi bi-bicycle" th:text="' Bike ' + ${iterStat.index + 1}"></span><br>
-                    <small th:text="'#' + ${bike.ebikeId}"></small>
+        <span class="bi bi-bicycle"
+              th:text="' ' + ${bike.ebikeModel.brand} + ' ' + ${bike.ebikeModel.model}">
+        </span><br>
+                    <small th:text="${bike.customer.firstName} + ' ' + ${bike.customer.lastName} + ' (' + ${bike.customer.email} + ')'">
+                    </small>
                 </td>
-                <td th:text="${bike.ebikeModel.enginePowerMax} + ' W'">120W</td>
-                <td th:text="${bike.ebikeModel.batteryCapacity} + '%'">85%</td>
-                <td th:text="${bike.ebikeModel.motorTorque} + 'Nm'">21,68Nm</td>
-                <td th:text="${bike.ebikeModel.mileage} + 'kmpl'">75rpm</td>
-                <td>
-                    <span class="badge bg-success">Ready</span>
-                    <!--
-                    <span th:classappend="${bike.status == 'Ready' ? 'bg-success' : 'bg-warning'}" class="badge">
-                        <span th:text="${bike.status}"></span>
+                <td class="align-middle" th:text="${bike.ebikeModel.enginePowerMax} + ' W'">120W</td>
+                <td class="align-middle" th:text="${bike.ebikeModel.batteryCapacity} + '%'">85%</td>
+                <td class="align-middle" th:text="${bike.ebikeModel.motorTorque} + 'Nm'">21,68Nm</td>
+                <td class="align-middle" th:text="${bike.ebikeModel.mileage} + 'kmpl'">75rpm</td>
+                <td class="align-middle">
+                    <span class="badge"
+                          th:if="${test != null}"
+                          th:switch="${test.status.name()}">
+                        <span th:case="'COMPLETED'" class="bg-success text-white">Completed</span>
+                        <span th:case="'STARTED'" class="bg-warning text-dark">In Progress</span>
+                        <span th:case="'NOT_STARTED'" class="bg-secondary text-white">Not Started</span>
                     </span>
-                    -->
-            </td>
-            <td>⋮</td>
-        </tr>
-        </tbody>
+<!--                    TODO: WHEN ADDING A NEW BIKE THE TEST STATUS IS NULL, I NEED TO TEST WITH MICHAEL'S BRANCH, OTHERWISE SET IT MYSELF HERE-->
+                </td>
+                <td class="align-middle">⋮</td>
+            </tr>
+
+            </tbody>
     </table>
 </div>
 

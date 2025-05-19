@@ -1,9 +1,6 @@
 package be.kdg.evalebike.controllers.mvc;
 
-import be.kdg.evalebike.domain.Customer;
-import be.kdg.evalebike.domain.Ebike;
-import be.kdg.evalebike.domain.EbikeModel;
-import be.kdg.evalebike.domain.Technician;
+import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.CustomerService;
 import be.kdg.evalebike.services.EBikeService;
@@ -14,8 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Controller
 @RequestMapping("/technician")
@@ -82,7 +78,12 @@ public class TechnicianController {
     }
 
     @GetMapping("/addBikeModel")
-    public String showAddBikeModel(Model model) {
+    public String showAddBikeModel(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+
 
         return "technician/addBikeModel";
     }
@@ -127,20 +128,26 @@ public class TechnicianController {
     }
 
     @GetMapping("/bikes")
-    public String getAllEBike(@RequestParam(defaultValue = "1") int page, Model model) {
-        List<Ebike> bikes = eBikeService.getAllEBikesWithEBikeModel();
-        int pageSize = 10; // bikes per page
-
-        if (bikes.isEmpty()) {
-            model.addAttribute("currentPage", 1);
-            model.addAttribute("totalPages", 1);
-            model.addAttribute("bikes", bikes);
-            return "technician/bikes";
+    public String getAllEBike(@RequestParam(defaultValue = "1") int page,@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
         }
 
+        List<Ebike> bikes = eBikeService.getAllEBikesWithEBikeModel();
+        Map<Long, Test> latestTests = new HashMap<>();
+
+        for (Ebike bike : bikes) {
+            if (bike.getTests() != null && !bike.getTests().isEmpty()) {
+                List<Test> sortedTests = new ArrayList<>(bike.getTests());
+                sortedTests.sort(Comparator.comparing(Test::getDate).reversed());
+                latestTests.put(bike.getEbikeId(), sortedTests.get(0));
+            }
+        }
+
+
+        int pageSize = 10;
         long totalBikes = bikes.size();
         int totalPages = (int) Math.ceil((double) totalBikes / pageSize);
-
         if (page < 1) page = 1;
         if (page > totalPages) page = totalPages;
 
@@ -152,9 +159,12 @@ public class TechnicianController {
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", totalPages);
         model.addAttribute("bikes", paginatedBikes);
+        model.addAttribute("latestTests", latestTests);
         model.addAttribute("pages", "bikes");
+
         return "technician/bikes";
     }
+
 
 
     @GetMapping("/profile")
@@ -169,4 +179,38 @@ public class TechnicianController {
 
         return "/technician/profile";
     }
+
+    @PostMapping("/addBikeModel")
+    public String addBikeModel(@RequestParam String model,
+                               @RequestParam String brand,
+                               @RequestParam String motorType,
+                               @RequestParam String bikeSize,
+                               @RequestParam String gear,
+                               @RequestParam int mileage,
+                               @RequestParam String powerTrain,
+                               @RequestParam int batteryCapacity,
+                               @RequestParam int batteryMaxSupport,
+                               @RequestParam int enginePowerMax,
+                               @RequestParam int enginePowerNominal,
+                               @RequestParam int motorTorque) {
+
+        EbikeModel ebikeModel = new EbikeModel();
+        ebikeModel.setModel(model);
+        ebikeModel.setBrand(brand);
+        ebikeModel.setMotorType(motorType);
+        ebikeModel.setBikeSize(bikeSize);
+        ebikeModel.setGear(gear);
+        ebikeModel.setMileage(mileage);
+        ebikeModel.setPowerTrain(powerTrain);
+        ebikeModel.setBatteryCapacity(batteryCapacity);
+        ebikeModel.setBatteryMaxSupport(batteryMaxSupport);
+        ebikeModel.setEnginePowerMax(enginePowerMax);
+        ebikeModel.setEnginePowerNominal(enginePowerNominal);
+        ebikeModel.setMotorTorque(motorTorque);
+
+        ebikeModelService.createEbikeModel(ebikeModel);
+
+        return "redirect:/technician/bikes";
+    }
+
 }
