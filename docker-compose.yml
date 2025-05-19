@@ -12,7 +12,9 @@ services:
       - '5050:5432'
     volumes:
       - db-data:/var/lib/postgresql/data
-
+    networks: 
+      - spring_network
+  
   postgres_evalebike_test_db:
     image: postgres:17.2-alpine
     restart: always
@@ -38,7 +40,12 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_evalebikeproject_db:5432/evalebike
       SPRING_DATASOURCE_USERNAME: admin
       SPRING_DATASOURCE_PASSWORD: admin
+    networks: 
+      - spring_network  
       
 volumes:
   db-data:
   db-data-test:
+
+networks:
+  spring_network:
