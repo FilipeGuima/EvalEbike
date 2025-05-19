@@ -3,6 +3,7 @@ package be.kdg.evalebike.controllers.api;
 import be.kdg.evalebike.controllers.api.dtos.PreTestDto;
 import be.kdg.evalebike.controllers.api.dtos.TestStatusResponseDto;
 import be.kdg.evalebike.domain.TestReport;
+import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.services.TestReportService;
 import be.kdg.evalebike.services.TestService;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -45,6 +46,7 @@ public class TestsController {
 
             test.setTestReport(testReport);
             testService.addTest(test);
+            testService.updateTestStatus(preTestDto.testId(), TestStatus.STARTED);
 
             return response;
         } catch (Exception e) {

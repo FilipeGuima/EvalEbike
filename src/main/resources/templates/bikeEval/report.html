@@ -29,7 +29,7 @@
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
       <h5 class="mb-1">Total Score</h5>
-      <p class="fs-4 fw-bold text-primary"><span th:text="${testReport.totalScore}"></span> / 100</p> <!-- Adjust score dynamically -->
+      <p class="fs-4 fw-bold text-primary"><span th:text="${#numbers.formatDecimal(score, 1, 2)}"></span> / 100</p> <!-- Adjust score dynamically -->
     </div>
     <div class="text-end">
       <h5 class="mb-1">Date</h5>
@@ -194,10 +194,10 @@
             </thead>
             <tbody>
             <tr><td>Max Motor Power</td><td><span th:text="${maxEnginePower['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(maxEnginePower['deviation'], 1, 2)}"></span>%</td><td>W</td></tr>
-            <tr><td>Motor Torque</td><td>45</td><td>10%</td><td>Nm</td></tr>
-            <tr><td>Max Support</td><td>85</td><td>15%</td><td>%</td></tr>
-            <tr><td>Max Wheel Power</td><td>480</td><td>4%</td><td>W</td></tr>
-            <tr><td ><strong>Score</strong></td><td colspan="2" class="text-center">90</td><td>0–100</td></tr>
+            <tr><td>Max Motor Torque</td><td><span th:text="${maxTorque['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(maxTorque['deviation'], 1, 2)}"></span>%</td><td>Nm</td></tr>
+            <tr><td>Max Support</td><td><span th:text="${#numbers.formatDecimal(maxSupport['result'], 1, 2)}"></span></td><td><span th:text="${#numbers.formatDecimal(maxSupport['deviation'], 1, 2)}"></span>%</td><td>%</td></tr>
+            <tr><td>Max Wheel Power</td><td><span th:text="${maxWheelPower['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(maxWheelPower['deviation'], 1, 2)}"></span>%</td><td>W</td></tr>
+            <tr><td ><strong>Score</strong></td><td colspan="2" class="text-center"><span th:text="${#numbers.formatDecimal(score, 1, 2)}"></span></td><td>0–100</td></tr>
             </tbody>
           </table>
         </div>
@@ -219,7 +219,7 @@
             <tbody>
             <tr><td>Continuous Load</td><td><span th:text="${continuousLoad}"></span></td><td>W</td></tr>
             <tr><td>Temperature Increase</td><td><span th:text="${temperatureIncrease}"></span></td><td>°C</td></tr>
-            <tr><td><strong>Score</strong></td><td >98</td><td>0–100</td></tr>
+<!--            <tr><td><strong>Score</strong></td><td >98</td><td>0–100</td></tr>-->
             </tbody>
           </table>
         </div>
@@ -239,9 +239,9 @@
             </tr>
             </thead>
             <tbody>
-            <tr><td>Available Capacity</td><td>350</td><td>Wh</td></tr>
-            <tr><td>Battery Health</td><td>87</td><td>%</td></tr>
-            <tr><td><strong>Score</strong></td><td>87</td><td>0–100</td></tr>
+            <tr><td>Available Capacity</td><td><span th:text="${#numbers.formatDecimal(batteryTest['result'], 1, 2)}"></span></td><td>Wh</td></tr>
+            <tr><td>Battery Health</td><td><span th:text="${#numbers.formatDecimal(batteryTest['deviation'], 1, 2)}"></span></td><td>%</td></tr>
+<!--            <tr><td><strong>Score</strong></td><td>87</td><td>0–100</td></tr>-->
             </tbody>
           </table>
         </div>
@@ -260,9 +260,10 @@
             </tr>
             </thead>
             <tbody>
-            <tr><td>Front & Back Axis</td><td><span th:text="${healthBearings['horizontal']}"></span></td><td></td></tr>
-            <tr><td>Motor</td><td><span th:text="${healthBearings['vertical']}"></span></td><td></td></tr>
-            <tr><td><strong>Score</strong></td><td>92</td><td>0–100</td></tr>
+            <tr><td>Horizontal Axis</td><td><span th:text="${healthBearings['horizontal']}"></span></td><td></td></tr>
+            <tr><td>Vertical Axis</td><td><span th:text="${healthBearings['vertical']}"></span></td><td></td></tr>
+            <!--            <tr><td>Motor</td><td><span th:text="${healthBearings['vertical']}"></span></td><td></td></tr>-->
+<!--            <tr><td><strong>Score</strong></td><td>92</td><td>0–100</td></tr>-->
             </tbody>
           </table>
         </div>

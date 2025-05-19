@@ -33,7 +33,9 @@
                 <div class="col-lg-6">
                     <label for="measurements" class="form-label fw-semibold">Measurements</label>
                     <select id="measurements" class="form-select" multiple>
-                        <option th:each="m : ${bikeEval.measurementTypes}" th:text="${m}" th:value="${m}"></option>
+                        <option th:each="m, iterStat : ${bikeEval.measurementTypes}"
+                                th:value="${m}"
+                                th:text="${bikeEval.readableLabels[iterStat.index]}"></option>
                     </select>
                     <small class="text-muted">Hold Ctrl (or Cmd) to select multiple.</small>
                 </div>

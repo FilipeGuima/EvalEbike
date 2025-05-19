@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/evaluation")
@@ -31,12 +32,14 @@ public class BikeEvalController {
     private final TestReportService testReportService;
     private final EBikeService ebikeService;
     private final ComponentService componentService;
+    private final BikeEvaluationService bikeEvaluationService;
 
-    public BikeEvalController(BikeEvaluationService bikeEvalService, TestReportService testReportService, EBikeService ebikeService, ComponentService componentService) {
+    public BikeEvalController(BikeEvaluationService bikeEvalService, TestReportService testReportService, EBikeService ebikeService, ComponentService componentService, BikeEvaluationService bikeEvaluationService) {
         this.bikeEvalService = bikeEvalService;
         this.testReportService = testReportService;
         this.ebikeService = ebikeService;
         this.componentService = componentService;
+        this.bikeEvaluationService = bikeEvaluationService;
     }
 
 
@@ -71,11 +74,16 @@ public class BikeEvalController {
                 "loadPower"
         );
 
+        List<String> readableLabels = measurementTypes.stream()
+                .map(bikeEvaluationService::camelCaseToReadable)
+                .toList();
+
         model.addAttribute("eBikeId", eBikeId);
         model.addAttribute("testReportId", testReportId);
         model.addAttribute("bikeEval", Map.of(
                 "testResults", chartData,
-                "measurementTypes", measurementTypes
+                "measurementTypes", measurementTypes,
+                "readableLabels", readableLabels
         ));
         model.addAttribute("pages", "test");
         model.addAttribute("role", user.getRole().toString());
@@ -98,14 +106,31 @@ public class BikeEvalController {
 
         // The calculated values to be added to model
         Map<String,Double> maxEnginePower = bikeEvalService.getMaxEnginePower(bikeEval, eBike.getEbikeModel().getEnginePowerMax());
+        Map<String,Double> maxTorque = bikeEvalService.getMotorTorque(bikeEval,eBike.getEbikeModel().getMotorTorque());
+        Map<String,Double> maxSupport = bikeEvalService.getMaxSupport(maxEnginePower.get("deviation"),eBike.getEbikeModel().getBatteryMaxSupport());
+        Map<String,Double> maxWheelPower = bikeEvalService.getWheelPower(bikeEval, eBike.getEbikeModel().getEnginePowerMax());
+
+        List<Double> deviations = List.of(maxEnginePower.get("deviation"),maxTorque.get("deviation"),maxSupport.get("deviation"),maxWheelPower.get("deviation"));
+        Double score = bikeEvalService.calculateScore(deviations);
+
         Double continuousLoad = bikeEvalService.getContinuousLoad(bikeEval);
         Double temperatureIncrease = bikeEvalService.getTemperatureIncrease(bikeEval);
+
+        Map<String,Double> batteryTest = bikeEvalService.getAvailableCapacity(bikeEval, eBike.getEbikeModel().getBatteryCapacity());
+
         Map<String,String> healthBearings = bikeEvalService.getHealthBearings(bikeEval, eBike.getEbikeModel());
+
         // calculated values for model
         model.addAttribute("maxEnginePower", maxEnginePower);
+        model.addAttribute("maxTorque", maxTorque);
+        model.addAttribute("maxSupport", maxSupport);
+        model.addAttribute("maxWheelPower", maxWheelPower);
+        model.addAttribute("score", score);
 
         model.addAttribute("continuousLoad", continuousLoad);
         model.addAttribute("temperatureIncrease", temperatureIncrease);
+
+        model.addAttribute("batteryTest", batteryTest);
 
         model.addAttribute("healthBearings", healthBearings);
 

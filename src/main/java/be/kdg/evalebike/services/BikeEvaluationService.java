@@ -8,10 +8,9 @@ import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.repositories.BikeEvaluationRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.time.*;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class BikeEvaluationService {
@@ -127,4 +126,92 @@ public class BikeEvaluationService {
                 "vertical", verticalInclinationResult
         );
     }
+    public Map<String,Double> getMotorTorque(List<BikeEvaluation> bikeEval, double eBikeMotorTorque) {
+        double maxTorque = bikeEval.stream()
+                .mapToDouble(BikeEvaluation::getRollTorque)
+                .max()
+                .orElse(0);
+
+        Double deviationPercent = ((eBikeMotorTorque - maxTorque) /eBikeMotorTorque) * 100;
+
+        return  Map.of(
+                "result",maxTorque,
+                "deviation", deviationPercent
+        );
+    }
+
+    public Map<String,Double> getWheelPower(List<BikeEvaluation> bikeEval, double eBikeModelMaxEnginePower) {
+        double maxWheelPower = bikeEval.stream()
+                .mapToDouble(BikeEvaluation::getWheelPowerWatt)
+                .max()
+                .orElse(0);
+
+        Double deviationPercent = ((eBikeModelMaxEnginePower - maxWheelPower) /eBikeModelMaxEnginePower) * 100;
+
+        return  Map.of(
+                "result",maxWheelPower,
+                "deviation", deviationPercent
+        );
+    }
+
+    public Map<String,Double> getMaxSupport(double maxEngineDeviation, double eBikeMaxSupport) {
+        Double maxSupport = (eBikeMaxSupport / (100 + maxEngineDeviation)) * 100;
+        Double deviation = (eBikeMaxSupport - maxSupport) / eBikeMaxSupport * 100;
+        return  Map.of(
+                "result",maxSupport,
+                "deviation", deviation
+        );
+    }
+
+    public Map<String,Double> getAvailableCapacity(List<BikeEvaluation> bikeEval, double eBikeCapacity) {
+        List<Instant> timestamps = bikeEval.stream()
+                .map(be -> LocalDateTime.parse(be.getTimeStamp()).atZone(ZoneId.of("Europe/Brussels")).toInstant())
+                .toList();
+
+        List<Double> voltages = bikeEval.stream()
+                .map(BikeEvaluation::getBatteryVoltage)
+                .toList();
+
+        List<Double> currents = bikeEval.stream()
+                .map(BikeEvaluation::getBatteryCurrent)
+                .toList();
+
+        double totalEnergyWattSeconds = 0.0;
+        for (int i = 1; i < bikeEval.size(); i++) {
+            double deltaSeconds = Duration.between(timestamps.get(i - 1), timestamps.get(i)).toNanos() / 1_000_000_000.0;
+            double power = voltages.get(i - 1) * currents.get(i - 1);
+            totalEnergyWattSeconds += power * deltaSeconds;
+        }
+
+        double availableCapacity = totalEnergyWattSeconds / 3600.0;
+        double deviation = (availableCapacity/eBikeCapacity) * 100;
+
+        return Map.of(
+                "result",availableCapacity,
+                "deviation", deviation
+        );
+    }
+
+    public double calculateScore(List<Double> deviationPercentages) {
+        double avgDeviation = deviationPercentages.stream()
+                .mapToDouble(Double::doubleValue)
+                .average()
+                .orElse(0.0);
+
+        double score = 100.0 - avgDeviation;
+        return Math.max(0.0, score); // never below 0
+    }
+
+    public String camelCaseToReadable(String camelCase) {
+        StringBuilder result = new StringBuilder();
+        for (char c : camelCase.toCharArray()) {
+            if (Character.isUpperCase(c)) {
+                result.append(" ").append(c);
+            } else {
+                result.append(c);
+            }
+        }
+        return result.toString().trim().replaceAll("^[a-z]", String.valueOf(result.charAt(0)).toUpperCase());
+    }
+
 }
