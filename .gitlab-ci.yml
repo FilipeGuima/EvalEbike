@@ -88,13 +88,21 @@ deploy:
      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
 
   script:
-    - |
-      docker build -t $IMAGE_NAME:$IMAGE_TAG .
-      docker push $IMAGE_NAME:$IMAGE_TAG
-      ssh student@$EVALEBIKESERVER "docker pull $IMAGE_NAME:$IMAGE_TAG && docker stop spring-app || true && docker rm spring-app || true"
-      ssh student@$EVALEBIKESERVER "docker run -d --name spring-app -p 80:8080 $IMAGE_NAME:$IMAGE_TAG"
+    # Build and push the spring app image
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+    - docker push $IMAGE_NAME:$IMAGE_TAG
+    
+    # Copy docker-compose.yml to remote server
+    - scp docker-compose.yml student@$EVALEBIKESERVER:~/student/
+    
+    # SSH into server and run docker-compose
+    - ssh student@$EVALEBIKESERVER "
+      cd ~/student &&
+      docker compose pull &&
+      docker compose down &&
+      docker compose up -d
+      "
 
-  
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
 #  needs: ["test"]
