@@ -87,20 +87,20 @@ deploy:
      ssh-add ~/.ssh/gitlabrunner
      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
 
-script:
-  # Build and push the spring app image
-  - docker build -t $IMAGE_NAME:$IMAGE_TAG .
-  - docker push $IMAGE_NAME:$IMAGE_TAG
-  
-  # Send docker-compose.yml content to remote server using SSH and 'cat'
-  - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
-  
-  # SSH into server and run docker-compose using the uploaded file
-  - ssh student@$EVALEBIKESERVER "
-    docker compose -f /home/student/docker-compose.yml pull &&
-    docker compose -f /home/student/docker-compose.yml down &&
-    docker compose -f /home/student/docker-compose.yml up -d
-    "
+  script:
+    # Build and push the spring app image
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+    - docker push $IMAGE_NAME:$IMAGE_TAG
+    
+    # Send docker-compose.yml content to remote server using SSH and 'cat'
+    - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
+    
+    # SSH into server and run docker-compose using the uploaded file
+    - ssh student@$EVALEBIKESERVER "
+      docker compose -f /home/student/docker-compose.yml pull &&
+      docker compose -f /home/student/docker-compose.yml down &&
+      docker compose -f /home/student/docker-compose.yml up -d
+      "
 
 rules:
     - if: $CI_COMMIT_BRANCH == "main"
