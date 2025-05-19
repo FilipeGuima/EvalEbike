@@ -29,9 +29,7 @@ services:
   
   
   spring-app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: annamestres/spring-app:main
     depends_on:
       - postgres_evalebikeproject_db
     ports:
