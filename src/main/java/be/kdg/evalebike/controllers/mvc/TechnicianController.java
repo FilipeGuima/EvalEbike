@@ -81,6 +81,12 @@ public class TechnicianController {
         return "technician/addBikes";
     }
 
+    @GetMapping("/addBikeModel")
+    public String showAddBikeModel(Model model) {
+
+        return "technician/addBikeModel";
+    }
+
     @GetMapping("/types/{brandId}")
     @ResponseBody
     public List<String> getTypesByBrand(@PathVariable Long brandId) {
