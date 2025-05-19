@@ -80,12 +80,12 @@ deploy:
 
     # Decode the base64 private ssh key:
     - |
-     mkdir -p ~/.ssh
-     echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
-     chmod 600 ~/.ssh/gitlabrunner
-     eval "$(ssh-agent -s)"
-     ssh-add ~/.ssh/gitlabrunner
-     ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
+      mkdir -p ~/.ssh
+      echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
+      chmod 600 ~/.ssh/gitlabrunner
+      eval "$(ssh-agent -s)"
+      ssh-add ~/.ssh/gitlabrunner
+      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
 
   script:
     # Build and push the spring app image
@@ -102,7 +102,6 @@ deploy:
       docker compose -f /home/student/docker-compose.yml up -d
       "
 
-rules:
+  rules:
     - if: $CI_COMMIT_BRANCH == "main"
-      
 #  needs: ["test"]
