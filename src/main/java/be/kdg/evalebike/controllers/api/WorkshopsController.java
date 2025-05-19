@@ -30,7 +30,7 @@ public class WorkshopsController {
 
     // For ADMIN: provides ownerId
     @PostMapping()
-    public ResponseEntity<WorkshopResponseDto> addWorkshop(@RequestBody @Valid NewWorkshopDto newWorkshopDto) {
+    public ResponseEntity<WorkshopResponseDto> addWorkshop(@RequestBody @Valid NewWorkshopDto newWorkshopDto, @AuthenticationPrincipal UserDetailsImpl user) {
         var owner = workshopOwnerService.getWorkshopOwnerWithWorkshops(newWorkshopDto.ownerId());
         if (owner.isEmpty()) {
             return ResponseEntity.badRequest().build();
