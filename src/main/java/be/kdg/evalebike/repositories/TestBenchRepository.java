@@ -25,6 +25,15 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Long> {
        where tb.benchStatus = :benchStatus
 """)
     List<TestBench> findByBenchStatusWithWorkshop(BenchStatus benchStatus);
+
+    @Query(value = """
+SELECT *
+FROM test_bench t
+JOIN workshop w  on t.workshop_workshop_id = w.workshop_id
+WHERE t.bench_status = :benchStatus AND w.owner_user_id = :workshopWorkshopId;
+""", nativeQuery = true)
+    List<TestBench> findByBenchStatusAndWorkshop_WorkshopId(BenchStatus benchStatus, Long workshopWorkshopId);
+
     List<TestBench> findByBenchStatus(BenchStatus benchStatus);
 
     List<TestBench> findByWorkshop(WorkShop workshop);
@@ -45,6 +54,13 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Long> {
     )
     List<TestBench> findDetailedByWorkshopIdsActive(@Param("workshopIds") List<Long> workshopIds);
 
+    @Query("SELECT tb FROM TestBench tb " +
+            "LEFT JOIN FETCH tb.workshop w " +
+            "LEFT JOIN FETCH tb.testReports " +
+            "LEFT JOIN FETCH w.owner o " +
+            "WHERE w.workshopId IN :workshopIds and tb.benchStatus = 1 " // note this is only here for now but should be set to only 1
+    )
+    List<TestBench> findDetailedByWorkshopIdsNotActive(@Param("workshopIds") List<Long> workshopIds);
 
     List<TestBench> findByWorkshop_Owner_UserId(Long userId);
 
@@ -54,4 +70,5 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Long> {
             "WHERE o.userId = :userId AND tb.benchStatus = 0")
     List<TestBench> findByWorkshop_Owner_UserId_Active(@Param("userId") Long userId);
 
+    List<TestBench> findTestBenchByWorkshop_Owner_UserId(Long userId);
 }

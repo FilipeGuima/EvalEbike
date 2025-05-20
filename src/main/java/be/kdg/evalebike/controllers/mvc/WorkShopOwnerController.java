@@ -1,5 +1,7 @@
 package be.kdg.evalebike.controllers.mvc;
 
+import be.kdg.evalebike.controllers.api.dtos.EbikeDto;
+import be.kdg.evalebike.controllers.api.dtos.EbikeIdDto;
 import be.kdg.evalebike.controllers.mvc.viewmodels.WorkshopOwnerViewModel;
 import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
@@ -20,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 
 @Controller
@@ -75,14 +78,15 @@ public class WorkShopOwnerController {
         model.addAttribute("numberBenches", testBenchService.getTestBenchesByWorkshopOwnerId(workshopOwner.id()).size());
         model.addAttribute("numberActiveBenches", testBenchService.getTestBenchesByWorkshopOwnerIdActive(workshopOwner.id()).size());
 
-        model.addAttribute("maintenanceBenches", testBenchService.getBenchesByStatus(BenchStatus.OUT_OF_ORDER));
-        model.addAttribute("newBenches", testBenchService.getBenchesByStatus(BenchStatus.WAITING_APPROVAL));
+        model.addAttribute("maintenanceBenches", testBenchService.getBenchesByStatusandID(BenchStatus.OUT_OF_ORDER,workshopOwner.id()));
+        model.addAttribute("newBenches", testBenchService.getBenchesByStatusandID(BenchStatus.WAITING_APPROVAL,workshopOwner.id()));
 
-        model.addAttribute("testsPerBenchJson", testReportService.getTestsPerBenchJson());
+        model.addAttribute("testsPerBenchJson", testReportService.getTestsPerBenchAndIdJson(workshopOwner.id()));
 
         Map<String, Long> uptimeStats = new HashMap<>();
         for (BenchStatus status : BenchStatus.values()) {
-            uptimeStats.put(status.name(), (long) testBenchService.getBenchesByStatus(status).size());
+            List<TestBench> benches = testBenchService.getBenchesByStatusandID(status,workshopOwner.id()); // not working atm
+            uptimeStats.put(status.name(), (long) benches.size());
         }
         try {
             model.addAttribute("uptimeStatsJson", new ObjectMapper().writeValueAsString(uptimeStats));
@@ -91,24 +95,13 @@ public class WorkShopOwnerController {
             model.addAttribute("uptimeStatsJson", "{}");
         }
 
-        long currentMonthBikes = testReportService.countProcessedBikesThisMonth();
-        long lastMonthBikes = testReportService.countProcessedBikesLastMonth();
-        long thisMonthUse = testReportService.countReportsThisMonth();
-        long lastMonthUse = testReportService.countReportsLastMonth();
-        double percentage;
-        if (lastMonthBikes > 0) {
-            percentage = ((currentMonthBikes - lastMonthBikes) * 100.0) / lastMonthBikes;
-        } else {
-            percentage = 100.0;
-        }
+        long totalTests = testReportService.countAllReportsForWorkshopOwner(workshopOwner.id());
+        long new_customers = workshopOwnerService.countEbikeByCustomerId(workshopOwner.id());
+        long bikes = ebikeService.countEbikeByUserId(workshopOwner.id());
 
-        model.addAttribute("totalProcessedBikes", testReportService.countAllReportsForWorkshopOwner(workshopOwner.id()));
-
-        model.addAttribute("monthlyBikeDiff", percentage);
-
-        model.addAttribute("thisMonthUse", thisMonthUse);
-        model.addAttribute("lastMonthUse", lastMonthUse);
-
+        model.addAttribute("totalProcessedBikes", bikes);
+        model.addAttribute("thisMonthUse", totalTests);
+        model.addAttribute("new_customers",new_customers);
         return "workShopOwner/workShopOwnerDashboard";
     }
 
@@ -150,16 +143,13 @@ public class WorkShopOwnerController {
                 .map(owner -> new WorkshopOwnerViewModel(owner.getUserId(), owner.getFirstName(), owner.getLastName()))
                 .orElseThrow();
 
-        List<Test> activeTests = ebikeService.getActiveTestsInOwnerWorkshops(workshopOwner.id());
-        if (activeTests == null) {
-            activeTests = List.of();
-        }
+        List<EbikeIdDto> ebike = ebikeService.getEbikeByUserId(workshopOwner.id());
 
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("pages", "bikes");
         model.addAttribute("numberBenches", testBenchService.getTestBenchesByWorkshopOwnerId(workshopOwner.id()).size());
         model.addAttribute("numberActiveBenches", testBenchService.getTestBenchesByWorkshopOwnerIdActive(workshopOwner.id()).size());
-        model.addAttribute("activeTests", activeTests);
+        model.addAttribute("ebike", ebike);
         model.addAttribute("title", "Bikes");
         return "workShopOwner/workShopOwnerBikes";
     }

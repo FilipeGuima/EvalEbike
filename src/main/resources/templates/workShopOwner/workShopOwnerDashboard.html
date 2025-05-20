@@ -6,13 +6,13 @@
     <title>Dashboard</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="/js/chart.js" type="module"></script>
+    <script src="/js/workShopOwner/chartWorkshop.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerWorkshopOwner(${pages}, ${workshopOwner}, ${numberBenches}, ${numberActiveBenches})}"></header>
 
 <div class="container mt-4"
-     id="admin-dashboard"
+     id="workshop-owner-dashboard"
      th:attr="data-testsPerBench=${testsPerBenchJson},
               data-uptimeStats=${uptimeStatsJson}">
 
@@ -23,10 +23,10 @@
                 <h5>Monthly Use</h5>
                 <p class="fs-3">
                     <span th:text="${thisMonthUse}">0</span>
-                    <span th:class="'text-' + (${thisMonthUse} >= ${lastMonthUse} ? 'success' : 'danger')"
-                          th:text="${lastMonthUse > 0} ? ${#numbers.formatDecimal(((thisMonthUse - lastMonthUse) * 100.0) / lastMonthUse, 1, 1)} + '%' : '100.0%'">
-                +0%
-            </span>
+<!--                    <span th:class="'text-' + (${thisMonthUse} >= ${lastMonthUse} ? 'success' : 'danger')"-->
+<!--                          th:text="${lastMonthUse > 0} ? ${#numbers.formatDecimal(((thisMonthUse - lastMonthUse) * 100.0) / lastMonthUse, 1, 1)} + '%' : '100.0%'">-->
+<!--                +0%-->
+<!--            </span>-->
                 </p>
             </div>
         </div>
@@ -35,25 +35,26 @@
             <div class="card p-3">
                 <!--                dummy data for now-->
                 <h5>New Customers</h5>
-                <p class="fs-3">159 <span class="text-danger">-1.2%</span></p>
+                <p class="fs-3"><span th:text="${new_customers}"></span>
+<!--                    <span class="text-danger">-1.2%</span>-->
+                </p>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card p-3">
-                <!--                dummy data for now as error is for sprint 4-->
-                <h5>Monthly Error Reports</h5>
-                <p class="fs-3">89 <span class="text-success">+11%</span></p>
-            </div>
-        </div>
+<!--        <div class="col-md-3">-->
+<!--            <div class="card p-3">-->
+<!--                &lt;!&ndash;                dummy data for now as error is for sprint 4&ndash;&gt;-->
+<!--                <h5>Monthly Error Reports</h5>-->
+<!--                <p class="fs-3">89 <span class="text-success">+11%</span></p>-->
+<!--            </div>-->
+<!--        </div>-->
         <div class="col-md-3">
             <div class="card p-3">
                 <h5>Total Processed Bicycles</h5>
                 <p class="fs-3" th:text="${totalProcessedBikes}">0</p>
 
-                <p th:class="'text-' + (${monthlyBikeDiff} >= 0 ? 'success' : 'danger')"
-                   th:text="'Monthly difference: ' + ${#numbers.formatDecimal(monthlyBikeDiff, 1, 1)} + '%'">
-                    Monthly difference: 0.0%
-                </p>
+<!--                <p th:class="'text-' + (${monthlyBikeDiff} >= 0 ? 'success' : 'danger')"-->
+<!--                   th:text="'Monthly difference: ' + ${#numbers.formatDecimal(monthlyBikeDiff, 1, 1)} + '%'">-->
+<!--                </p>-->
             </div>
 
 

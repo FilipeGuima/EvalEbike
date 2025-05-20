@@ -21,6 +21,7 @@ public class Test {
     private Components components;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "test_bench_serial_number", referencedColumnName = "serial_number", nullable = false)
     private TestBench testBench;
 
     @OneToOne(mappedBy = "test", fetch = FetchType.LAZY, orphanRemoval = true)
@@ -121,4 +122,10 @@ public class Test {
     public void setTestReport(TestReport testReport) {
         this.testReport = testReport;
     }
+
+    public long getTestBenchSerialNumber() {
+        return testBench != null ? testBench.getSerialNumber() : -1;
+    }
+
+
 }

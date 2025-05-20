@@ -67,6 +67,11 @@
       <input type="hidden" id="ebikeId" name="ebikeId" th:field="*{ebikeId}">
       <input type="hidden" name="testBenchId" id="testBenchId" value="1" />
 
+      <label for="serialId">Test Bench:</label>
+      <select id="serialId" th:field="*{serialId}" required>
+        <option th:each="testBench : ${testBenches}" th:value="${testBench.serialNumber}" th:text="${testBench.serialNumber}"></option>
+      </select><br/>
+
       <div class="text-center">
         <button type="submit" id="confirmPreTestBtn" class="btn btn-secondary w-25 mt-4" disabled>
           Confirm Pre-Test

@@ -29,6 +29,9 @@ public class TestBenchService {
         return testBenchRepository.findByBenchStatusWithWorkshop(benchStatus);
     }
 
+    public List<TestBench> getBenchesByStatusandID(BenchStatus benchStatus, Long workshopId) {
+        return testBenchRepository.findByBenchStatusAndWorkshop_WorkshopId(benchStatus, workshopId);
+    }
     public List<TestBench> getTestBenchesByWorkshop(WorkShop workshop) {
         return testBenchRepository.findByWorkshop(workshop);
     }
@@ -49,6 +52,9 @@ public class TestBenchService {
         return testBenchRepository.findDetailedByWorkshopIdsActive(workshopIds);
     }
 
+    public List<TestBench> getNotActiveTestBenchesByWorkshopIds(List<Long> workshopIds) {
+        return testBenchRepository.findDetailedByWorkshopIdsNotActive(workshopIds);
+    }
     public TestBench saveTestBench(TestBench testBench) {
         return testBenchRepository.save(testBench);
     }

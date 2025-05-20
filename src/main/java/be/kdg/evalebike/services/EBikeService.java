@@ -1,5 +1,7 @@
 package be.kdg.evalebike.services;
 
+import be.kdg.evalebike.controllers.api.dtos.EbikeDto;
+import be.kdg.evalebike.controllers.api.dtos.EbikeIdDto;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Test;
 import be.kdg.evalebike.domain.TestReport;
@@ -54,5 +56,17 @@ public class EBikeService {
 
     public List<Test> getActiveTestsInOwnerWorkshops(Long ownerId) {
         return ebikeRepository.findActiveTestsInOwnerWorkshops(ownerId);
+    }
+
+    public long countEbikesByWorkshopId(Long workshopId) {
+        return ebikeRepository.countEbikesByWorkshopOwnerId(workshopId);
+    }
+
+    public long countEbikeByUserId(Long userId) {
+        return ebikeRepository.countEBikesByUserId(userId);
+    }
+
+    public List<EbikeIdDto> getEbikeByUserId(Long userId) {
+        return ebikeRepository.findEbikeByUserId(userId);
     }
 }

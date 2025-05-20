@@ -55,4 +55,7 @@ public class WorkshopOwnerService {
 //        return workshopownerRepository.findTechniciansByWorkshopId(workshopId);
 //    }
 
+    public long countEbikeByCustomerId(Long userId) {
+        return workshopOwnerRepository.countCustomersByWorkshopOwnerId(userId);
+    }
 }

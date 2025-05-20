@@ -39,13 +39,25 @@ public class TestController {
     }
 
     @GetMapping("/pre-check")
-    public String getPreTestCheck(Model model) {
-        long bench = 1L;
+    public String getPreTestCheck(@AuthenticationPrincipal UserDetailsImpl user, Model model ) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        Optional<Technician> technician = technicianService.getTechnicianById(user.getUserId());
+        TestViewModel test = technician.map(tech -> {
+                    TestViewModel testViewModel = new TestViewModel();
+                    testViewModel.setWorkshopId(tech.getWorkshop().getWorkshopId());
+                    return testViewModel;
+                })
+                .orElse(new TestViewModel());
 
-        TestViewModel test = new TestViewModel();
-        test.setTestBenchId(bench);
+        Long workshopId = technician.get().getWorkshop().getWorkshopId();
+        List<TestBench> testBenches = testBenchService.getNotActiveTestBenchesByWorkshopIds(List.of(workshopId));
+        model.addAttribute("testBenches", testBenches);
+
         test.setDate(LocalDate.now());
         test.setStatus(TestStatus.NOT_STARTED);
+
 
         model.addAttribute("pages", "test");
         model.addAttribute("newTest", test);
@@ -66,7 +78,7 @@ public class TestController {
         }
 
         Optional<Ebike> ebike = eBikeService.getEbike(testvm.getEbikeId());
-        Optional<TestBench> testBench = testBenchService.getBenchById(testvm.getTestBenchId());
+        Optional<TestBench> testBench = testBenchService.getBenchById(testvm.getSerialId());
         var tech = technicianService.getTechnicianById(userDetails.getUserId());
 
         logger.info("Ebike Optional: {}", ebike);
