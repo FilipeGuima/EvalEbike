@@ -84,6 +84,7 @@ public class TechnicianController {
             return "redirect:/login";
         }
 
+        model.addAttribute("pages", "addBikeModel");
 
 
         return "technician/addBikeModel";

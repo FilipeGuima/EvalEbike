@@ -1,57 +1,89 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
-    <title>Bikes</title>
+    <title>Bike Dashboard</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="../../static/css/technician/dashStyle.css">
 </head>
 <body>
-<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+
+<header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+
 <div class="container mt-4">
-    <h2>All Bikes</h2>
-<!-- Table -->
-<div class="table-responsive mt-3">
-    <table class="table table-hover align-middle">
-        <thead class="table-light">
-        <tr>
-            <th>Bikes</th>
-            <th>Engine Power AVG</th>
-            <th>Battery Capacity</th>
-            <th>Rol Torque</th>
-            <th>Mileage</th>
-            <!--<th>Status</th>-->
-            <th></th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="bike : ${bikes}">
-            <td>
-                <div class="d-flex align-items-center">
-                    <i class="bi bi-bicycle me-2"></i>
-                    <div>
-                        <strong th:text="'Bike ' + ${bike.ebikeId}">Bike 1</strong><br>
-                        <small class="text-muted" th:text="'#' + ${bike.chassisNumber}">#34563</small>
-                    </div>
-                </div>
-            </td>
-            <td th:text="${bike.ebikeModel.enginePowerMax} + ' W'">120W</td>
-            <td th:text="${bike.ebikeModel.batteryCapacity} + '%'">85%</td>
-            <td th:text="${bike.ebikeModel.motorTorque} + 'Nm'">21,68Nm</td>
-            <td th:text="${bike.ebikeModel.mileage} + 'kmpl'">75rpm</td>
-            <!--<td>
-                        <span class="badge rounded-pill"
-                              th:classappend="${bike.status == 'Ready' ? 'bg-warning text-dark' :
-                                              (bike.status == 'Collected' ? 'bg-success' : 'bg-danger')}"
-                              th:text="${bike.status}">Ready</span>
-            </td>-->
-            <td>
-                <i class="bi bi-three-dots-vertical"></i>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Your bikes</h1>
+        <div class="d-flex gap-2">
+            <a th:href="@{/technician/addBikes}" class="btn btn-primary">Add Bike</a>
+            <a th:href="@{/technician/addBikeModel}" class="btn btn-primary">Add New Model</a>
+        </div>
+
+    </div>
+    <div class="table-responsive mt-3">
+        <table class="table table-hover">
+            <thead class="table-light">
+            <tr>
+                <th>Bikes</th>
+                <th>Engine Power Max</th>
+                <th>Battery Capacity</th>
+                <th>Rol Torque</th>
+                <th>Mileage</th>
+                <th>Test Status</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="bike : ${bikes}" th:with="test=${latestTests[bike.ebikeId]}">
+                <td>
+        <span class="bi bi-bicycle"
+              th:text="' ' + ${bike.ebikeModel.brand} + ' ' + ${bike.ebikeModel.model}">
+        </span><br>
+                    <small th:text="${bike.customer.firstName} + ' ' + ${bike.customer.lastName} + ' (' + ${bike.customer.email} + ')'">
+                    </small>
+                </td>
+                <td class="align-middle" th:text="${bike.ebikeModel.enginePowerMax} + ' W'">120W</td>
+                <td class="align-middle" th:text="${bike.ebikeModel.batteryCapacity} + '%'">85%</td>
+                <td class="align-middle" th:text="${bike.ebikeModel.motorTorque} + 'Nm'">21,68Nm</td>
+                <td class="align-middle" th:text="${bike.ebikeModel.mileage} + 'kmpl'">75rpm</td>
+                <td class="align-middle">
+                    <span class="badge"
+                          th:if="${test != null}"
+                          th:switch="${test.status.name()}">
+                        <span th:case="'COMPLETED'" class="bg-success text-white">Completed</span>
+                        <span th:case="'STARTED'" class="bg-warning text-dark">In Progress</span>
+                        <span th:case="'NOT_STARTED'" class="bg-secondary text-white">Not Started</span>
+                    </span>
+                    <!--                    TODO: WHEN ADDING A NEW BIKE THE TEST STATUS IS NULL-->
+                </td>
+                <td class="align-middle">⋮</td>
+            </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <nav>
+        <ul class="pagination justify-content-center">
+            <!-- Previous button -->
+            <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+                <a class="page-link" th:href="@{/technician/bikes(page=${currentPage - 1})}">Previous</a>
+            </li>
+
+            <!--Page number buttons -->
+            <li th:each="i : ${#numbers.sequence(1, totalPages)}"
+                th:classappend="${i == currentPage} ? 'active'"
+                class="page-item">
+                <a class="page-link" th:href="@{/technician/bikes(page=${i})}" th:text="${i}"></a>
+            </li>
+
+            <!-- Next button -->
+            <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
+                <a class="page-link" th:href="@{/technician/bikes(page=${currentPage + 1})}">Next</a>
+            </li>
+        </ul>
+    </nav>
+
 </div>
-</div>
+
 </body>
 </html>
