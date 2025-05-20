@@ -1,12 +1,19 @@
 package be.kdg.evalebike.security;
 
+import be.kdg.evalebike.domain.Role;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.LockedException;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.security.web.authentication.AuthenticationFailureHandler;
+import org.springframework.security.web.authentication.SimpleUrlAuthenticationFailureHandler;
 
 import java.util.Objects;
 
@@ -19,9 +26,13 @@ public class SecurityConfig {
         return httpSecurity
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
                         .requestMatchers("/", "/register", "/register/**", "/api/**").permitAll() // ✅ Allow all requests to /register
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/customer/**").hasRole("USER")
+                        .requestMatchers("/technician/**").hasRole("TECHNICIAN")
+                        .requestMatchers("/workshopowner/**").hasRole("WORKSHOP_OWNER")
                         .requestMatchers("/css/**", "/webjars/**", "/js/**").permitAll()
                         .anyRequest().authenticated()) // Other requests need authentication
-                .csrf(AbstractHttpConfigurer::disable)
+//                .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(login -> login.loginPage("/login")
                         .successHandler((req, resp, auth) -> {
                             var userDetails = (UserDetailsImpl) auth.getPrincipal();
@@ -34,8 +45,34 @@ public class SecurityConfig {
                                 default -> throw new IllegalArgumentException("Invalid role: " + userDetails.getRole());
                             }
                         })
+
+                        .failureHandler((req, resp, exception) -> {
+                            String errorMessage;
+
+                            if (exception instanceof BadCredentialsException) {
+                                errorMessage = "Invalid username or password";
+                            } else {
+                                errorMessage = "Authentication failed: " + exception.getMessage();
+                            }
+
+                            // Store the error message in session so you can show it on the login page
+                            req.getSession().setAttribute("errorMessage", errorMessage);
+
+                            // Redirect back to login page
+                            resp.sendRedirect("/login?error");
+                        })
                         .permitAll())
+                .exceptionHandling(handling -> handling
+                        .accessDeniedHandler(accessDeniedHandler())) // Handle access denied errors
                 .build();
+    }
+
+
+    @Bean
+    public AccessDeniedHandler accessDeniedHandler() {
+        return (req, resp, accessDeniedException) -> {
+            resp.sendRedirect("/access-denied"); // Redirect to a custom denied page
+        };
     }
 
 

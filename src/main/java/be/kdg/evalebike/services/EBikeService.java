@@ -2,6 +2,7 @@ package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Test;
+import be.kdg.evalebike.domain.TestReport;
 import org.springframework.stereotype.Service;
 import be.kdg.evalebike.repositories.EBikeRepository;
 
@@ -26,6 +27,10 @@ public class EBikeService {
 
     public List<Ebike> getAllEBikeByCustomer(Long userId) {
         return ebikeRepository.findByCustomer_UserId(userId);
+    }
+
+    public List<Ebike> getAllEBikesWithEBikeModelAndTests() {
+        return ebikeRepository.findAllByEbikeModelAndTests();
     }
 
     public List<Ebike> getAllEBikesWithEBikeModel() {
@@ -59,15 +64,15 @@ public class EBikeService {
         return ebikeRepository.save(eBike);
     }
 
-    public Optional<Test> getLastTestReportFromEbike(Long ebikeId) {
+    public Optional<Test> getLastTestFromEbike(Long ebikeId) {
         return ebikeRepository.findLastTestFromEbike(ebikeId);
     }
+
+    public Ebike getEbikeWithTests(Long ebikeId) {return ebikeRepository.findByIdWithTests(ebikeId);}
 
     public Ebike getEbikebyIdWithEBikeModel(Long ebikeId) {return ebikeRepository.findbyIdWithEBikeModel(ebikeId);}
 
     public List<Test> getActiveTestsInOwnerWorkshops(Long ownerId) {
         return ebikeRepository.findActiveTestsInOwnerWorkshops(ownerId);
     }
-
-
 }

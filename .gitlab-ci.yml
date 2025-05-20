@@ -1,0 +1,88 @@
+stages:
+  - build
+  - test
+  - deploy
+
+image: eclipse-temurin:21-alpine
+
+before_script:
+  - GRADLE_USER_HOME="$(pwd)/.gradle"
+  - export GRADLE_USER_HOME
+
+build:
+  stage: build
+  script:
+    - chmod +x ./gradlew
+    - ./gradlew --build-cache assemble
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: push
+    paths:
+      - build
+      - .gradle
+
+test:
+  stage: test
+  services:
+    - postgres:17.2-alpine
+  variables:
+    POSTGRES_DB: 'boardgames-test'
+    POSTGRES_USER: 'spring'
+    POSTGRES_PASSWORD: 'spring'
+    CI_DB_HOST_PORT: 'postgres:5432'
+  script: 
+      - chmod +x ./gradlew
+      - ./gradlew check
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+      - build
+      - .gradle
+
+
+
+#build_app:
+#  stage: build
+#  tags:
+#    - azure
+#    - evalebike
+#  script:
+#    # Ensure gradlew has execute permissions
+#    - echo "Setting execute permissions for gradlew..."
+#    - chmod +x ./gradlew # Set the execute permission on gradlew
+#    - echo "Building the Java application with Gradle..."
+#    - ./gradlew build # Builds the .jar file
+#    - ls build/libs/ # Check if the .jar file exists
+
+#deploy_app:
+#  stage: deploy
+#  tags:
+#    - azure
+#    - evalebike
+#  before_script:
+#    # Start SSH agent and add the private key from CI/CD variables
+#    - eval $(ssh-agent -s)
+#    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+#    - mkdir -p ~/.ssh
+#    - ssh-keyscan "$SERVER_IP" >> ~/.ssh/known_hosts
+#  script:
+#    - echo "Cloning the repository and deploying the app..."
+#    - |
+#      ssh "$SSH_USER@$SERVER_IP" << EOF
+#        if [ ! -d "eVALeBike" ]; then
+#          git clone https://gitlab.com/kdg-ti/integration-4/2024-2025/team-5/evalebike.git eVALeBike
+#        else
+#          cd eVALeBike && git pull origin main
+#        fi
+#
+#        cd ~/eVALeBike
+#        docker-compose down
+#        docker-compose up -d
+#        docker ps
+#        docker-compose logs
+#      EOF

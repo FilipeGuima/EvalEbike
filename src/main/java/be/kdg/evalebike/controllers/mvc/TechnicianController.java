@@ -61,6 +61,7 @@ public class TechnicianController {
         List<Customer> customers = customerService.getAllCustomers();
         model.addAttribute("customers", customers);
         model.addAttribute("pages", "customers");
+        model.addAttribute("role", "technician");
         return "/technician/yourCustomer";
     }
 
@@ -98,7 +99,7 @@ public class TechnicianController {
     public String addBike(@RequestParam Long brandId,
                           @RequestParam Long customerId,
                           @RequestParam(required = false) String chassisNumber,
-                          @RequestParam(required = false) String productionDate) {
+                          @RequestParam(required = false) String registrationDate) {
 
         EbikeModel model = ebikeModelService.getEbikeModelById(brandId);
 
@@ -116,10 +117,10 @@ public class TechnicianController {
         ebike.setCustomer(customer);
         ebike.setChassisNumber(chassisNumber);
 
-        if (productionDate != null && !productionDate.isEmpty()) {
-            ebike.setProductionDate(LocalDate.parse(productionDate));
+        if (registrationDate != null && !registrationDate.isEmpty()) {
+            ebike.setRegistrationDate(LocalDate.parse(registrationDate));
         } else {
-            ebike.setProductionDate(null);
+            ebike.setRegistrationDate(null);
         }
 
         eBikeService.createEBike(ebike);
@@ -148,6 +149,7 @@ public class TechnicianController {
         int pageSize = 10;
         long totalBikes = bikes.size();
         int totalPages = (int) Math.ceil((double) totalBikes / pageSize);
+
         if (page < 1) page = 1;
         if (page > totalPages) page = totalPages;
 
@@ -185,7 +187,7 @@ public class TechnicianController {
                                @RequestParam String brand,
                                @RequestParam String motorType,
                                @RequestParam String bikeSize,
-                               @RequestParam String gear,
+                               @RequestParam String gearType,
                                @RequestParam int mileage,
                                @RequestParam String powerTrain,
                                @RequestParam int batteryCapacity,
@@ -199,7 +201,7 @@ public class TechnicianController {
         ebikeModel.setBrand(brand);
         ebikeModel.setMotorType(motorType);
         ebikeModel.setBikeSize(bikeSize);
-        ebikeModel.setGear(gear);
+        ebikeModel.setGearType(gearType);
         ebikeModel.setMileage(mileage);
         ebikeModel.setPowerTrain(powerTrain);
         ebikeModel.setBatteryCapacity(batteryCapacity);
@@ -211,6 +213,34 @@ public class TechnicianController {
         ebikeModelService.createEbikeModel(ebikeModel);
 
         return "redirect:/technician/bikes";
+    }
+
+
+    @GetMapping("/user/{type}")
+    public String getCustomerProfile(@PathVariable String type,
+                                     @RequestParam Long userId,
+                                     @AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+
+
+        if (!type.equalsIgnoreCase("customer")) {
+            throw new IllegalArgumentException("Only customer type supported for technician access");
+        }
+
+        model.addAttribute("headerRole", "technician");
+
+        var customer = customerService
+                .getCustomerWithEbikesById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("Customer not found"));
+        model.addAttribute("customer", customer);
+        model.addAttribute("pages", "user-profile-customer");
+        model.addAttribute("ebikes", customer.getEbikes());
+
+
+        return "/userProfile";
     }
 
 }

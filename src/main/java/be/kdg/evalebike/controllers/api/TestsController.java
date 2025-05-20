@@ -1,7 +1,7 @@
 package be.kdg.evalebike.controllers.api;
 
 import be.kdg.evalebike.controllers.api.dtos.PreTestDto;
-import be.kdg.evalebike.domain.Test;
+import be.kdg.evalebike.controllers.api.dtos.TestStatusResponseDto;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.services.TestReportService;
 import be.kdg.evalebike.services.TestService;
@@ -11,8 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
-
-import static org.springframework.http.HttpStatus.CREATED;
 
 @RestController
 @RequestMapping("api/test")
@@ -55,15 +53,16 @@ public class TestsController {
     }
 
     @GetMapping("{id}/status")
-    public ResponseEntity<String> getTestStatus(@PathVariable Long id) {
+    public ResponseEntity<TestStatusResponseDto> getTestStatus(@PathVariable Long id) {
         try {
             var test = testService.getTest(id);
             TestReport testReport = test.getTestReport();
 
             String testState = testService.testStatus(testReport.getGeneratedId());
-            return ResponseEntity.ok(testState);
+
+            return ResponseEntity.ok(new TestStatusResponseDto(testState, testReport.getReportId()));
         } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Error retrieving test status: " + e.getMessage());
+            return ResponseEntity.internalServerError().build();
         }
     }
 
@@ -71,12 +70,26 @@ public class TestsController {
     public ResponseEntity<String> getTestReport(@PathVariable Long id) {
         try{
             var test = testService.getTest(id);
-            return testReportService.getTestReport(test.getTestReport());
+            return testReportService.createTestReport(test.getTestReport());
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body("Error retrieving test status: " + e.getMessage());
 
         }
+    }
 
+    @PatchMapping("{id}/comments")
+    public ResponseEntity<String> updateComments(@PathVariable Long id, @RequestBody String commentsJson) {
+        String comments = commentsJson.replaceAll("^\"|\"$", "");
+
+        TestReport testReport = testService.getTestWithReport(id).get().getTestReport();
+        if (comments.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("Comment must not be empty");
+        }
+        if(testReportService.updateComments(testReport.getReportId(),comments)){
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
 }

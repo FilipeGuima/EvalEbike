@@ -6,56 +6,80 @@
     <title>Dashboard</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="/js/admin/chart.js" type="module"></script>
+    <script src="/js/chart.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
 
-<div class="container mt-4">
+<div class="container mt-4"
+      id="admin-dashboard"
+      th:attr="data-testsPerBench=${testsPerBenchJson},
+              data-uptimeStats=${uptimeStatsJson}">
+
     <div class="row">
         <!-- Metrics -->
         <div class="col-md-3">
             <div class="card p-3">
                 <h5>Monthly Use</h5>
-                <p class="fs-3">925 <span class="text-success">+2.5%</span></p>
+                <p class="fs-3">
+                    <span th:text="${thisMonthUse}">0</span>
+                    <span th:class="'text-' + (${thisMonthUse} >= ${lastMonthUse} ? 'success' : 'danger')"
+                          th:text="${lastMonthUse > 0} ? ${#numbers.formatDecimal(((thisMonthUse - lastMonthUse) * 100.0) / lastMonthUse, 1, 1)} + '%' : '100.0%'">
+                +0%
+            </span>
+                </p>
             </div>
         </div>
+
         <div class="col-md-3">
             <div class="card p-3">
+<!--                dummy data for now-->
                 <h5>New Customers</h5>
                 <p class="fs-3">159 <span class="text-danger">-1.2%</span></p>
             </div>
         </div>
         <div class="col-md-3">
             <div class="card p-3">
+<!--                dummy data for now as error is for sprint 4-->
                 <h5>Monthly Error Reports</h5>
                 <p class="fs-3">89 <span class="text-success">+11%</span></p>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card p-3">
-                <h5>Total Processed Bicycles</h5>
-                <p class="fs-3">2,540 <span class="text-success">+5.2%</span></p>
-            </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Total Processed Bicycles</h5>
+            <p class="fs-3" th:text="${totalProcessedBikes}">0</p>
+
+            <p th:class="'text-' + (${monthlyBikeDiff} >= 0 ? 'success' : 'danger')"
+               th:text="'Monthly difference: ' + ${#numbers.formatDecimal(monthlyBikeDiff, 1, 1)} + '%'">
+                Monthly difference: 0.0%
+            </p>
         </div>
+
+
     </div>
+    </div>
+
 
     <div class="row mt-4">
         <!-- Notifications -->
         <div class="col-md-6">
             <div class="card p-3">
                 <h5>Notifications</h5>
-                <ul>
-                    <li>Test bench 'E-bis 2' pending approval</li>
-                    <li>Test bench 'E-bis 1' needs Maintenance</li>
-                </ul>INSERT INTO public.technician (user_id, training_date, workshop_workshop_id)
-
+                <ul th:each="mantainanceBench : ${maintenanceBenches}">
+                    <li>Test bench <span th:text="${mantainanceBench.workshop.getName()} +' ' + ${mantainanceBench.serialNumber}">E-bis 2</span> needs Maintenance</li>
+                </ul>
+                <ul th:each="newBench : ${newBenches}">
+                    <li>Test bench <span th:text="${newBench.workshop.getName()} +' ' + ${newBench.serialNumber}">E-bis 2</span> pending approval</li>
+                </ul>
+                <p th:classappend="${newBenches.isEmpty() and maintenanceBenches.isEmpty()} ? '' : ' d-none'">There are no notifications</p>
             </div>
         </div>
 
         <!-- Error Log -->
         <div class="col-md-6">
             <div class="card p-3">
+                <!--                dummy data for now as error is for sprint 4-->
                 <h5>Error Log</h5>
                 <table class="table">
                     <thead>
@@ -80,8 +104,6 @@
                 </table>
             </div>
         </div>
-
-
     </div>
 
     <div class="row mt-4">

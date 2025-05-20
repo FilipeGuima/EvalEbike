@@ -42,7 +42,7 @@ public class CustomerController {
         // Store the last test reports in a map (Ebike ID → Last TestReport)
         Map<Long, TestVersionViewModel> lastTestReports = new HashMap<>();
         for (EBikeViewModel bike : bikes) {
-            ebikeService.getLastTestReportFromEbike(bike.ebikeId())
+            ebikeService.getLastTestFromEbike(bike.ebikeId())
                     .ifPresent(test -> lastTestReports.put(bike.ebikeId(), new TestVersionViewModel(test.getTestID(), test.getTechnician(), test.getTestReport().getTotalScore(), test.getDate(), test.getTestBench().getWorkshop())));
         }
 

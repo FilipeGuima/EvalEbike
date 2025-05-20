@@ -1,4 +1,6 @@
-console.log("workshop js working")
+import {token, header} from '../util/csrf.js'
+
+console.log(token)
 
 const addWorkshopButton = document.getElementById("addWorkshopButton");
 addWorkshopButton.addEventListener("click", addWorkshop)
@@ -9,12 +11,13 @@ const ownerSelect = document.getElementById("owner");
 
 async function addWorkshop(event){
     event.preventDefault();
-    const selectedOwner = parseInt(ownerSelect.value);
+    const selectedOwner = ownerSelect.value;
     const response = await fetch(`/api/workshops`, {
         method : "POST",
         headers: {
             "Accept": "application/json",
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            [header]: token
         },
         body: JSON.stringify(
             {
@@ -36,12 +39,10 @@ const workshopTable = document.getElementById("workshopTable");
 function addWorkshopTable(workshop){
     const tableRow = document.createElement("tr");
 
-    const ownerName = workshop.owner ? `${workshop.owner.firstName} ${workshop.owner.lastName}` : "No Owner";
-
     tableRow.innerHTML = `
          <td>${workshop.name}</td>
         <td>${workshop.location}</td>
-        <td>${ownerName}</td>
+        <td>${workshop.ownerName}</td>
         <td>⋮</td>
     `
     workshopTable.appendChild(tableRow);

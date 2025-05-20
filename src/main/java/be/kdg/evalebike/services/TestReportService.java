@@ -1,10 +1,13 @@
 package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.BikeEvaluation;
+import be.kdg.evalebike.domain.TestBench;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.repositories.BikeEvaluationRepository;
 import be.kdg.evalebike.repositories.TestReportRepository;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpEntity;
@@ -22,6 +25,10 @@ import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class TestReportService {
@@ -41,8 +48,12 @@ public class TestReportService {
     @Transactional
     public TestReport addTestReport(TestReport report) {return reportRepository.save(report);}
 
+    public TestReport getTestReport(Long testReportId) { return reportRepository.findById(testReportId).get();}
+
+    public TestReport getTestReportWithTestAndComponents(Long testReportId) { return reportRepository.findByIdWithTestAndComponents(testReportId).get();}
+
     @Transactional
-    public ResponseEntity<String> getTestReport(TestReport testReport) {
+    public ResponseEntity<String> createTestReport(TestReport testReport) {
 
 //        var test = testService.getTestWithReport(testId);
 //        logger.info("Test: {}", test.get().getTestID());
@@ -121,5 +132,71 @@ public class TestReportService {
         }
     }
 
+    public Map<String, Long> getTestsPerBench() {
+        List<TestReport> reports = reportRepository.findAll();
+        return reports.stream()
+                .collect(Collectors.groupingBy(
+                        r -> {
+                            TestBench bench = r.getTest().getTestBench();
+                            return bench.getWorkshop().getName() + " " + bench.getSerialNumber();
+                        },
+                        Collectors.counting()
+                ));
+    }
+
+    @Transactional
+    public String getTestsPerBenchJson() {
+        try {
+            Map<String, Long> testsPerBench = getTestsPerBench(); // your existing method
+            return new ObjectMapper().writeValueAsString(testsPerBench);
+        } catch (JsonProcessingException e) {
+            logger.error("Failed to serialize tests per bench", e);
+            return "{}";
+        }
+    }
+
+    public long countProcessedBikesThisMonth() {
+        LocalDate start = LocalDate.now().withDayOfMonth(1);
+        LocalDate end = LocalDate.now();
+        return reportRepository.countDistinctBikesBetween(start, end);
+    }
+
+    public long countProcessedBikesLastMonth() {
+        LocalDate start = LocalDate.now().minusMonths(1).withDayOfMonth(1);
+        LocalDate end = LocalDate.now().withDayOfMonth(1).minusDays(1);
+        return reportRepository.countDistinctBikesBetween(start, end);
+    }
+
+    public long countReportsThisMonth() {
+        LocalDate now = LocalDate.now();
+        return reportRepository.countByDateBetween(
+                now.withDayOfMonth(1),
+                now.withDayOfMonth(now.lengthOfMonth())
+        );
+
+    }
+
+    public long countAllReports() {
+        return reportRepository.count();
+    }
+
+    public long countReportsLastMonth() {
+        LocalDate now = LocalDate.now().minusMonths(1);
+        return reportRepository.countByDateBetween(
+                now.withDayOfMonth(1),
+                now.withDayOfMonth(now.lengthOfMonth())
+        );
+    }
+
+    public boolean updateComments(Long id, String comments) {
+        var testReport = reportRepository.findById(id);
+        if(testReport.isEmpty()) {
+            return false;
+        }
+        testReport.get().setComments(comments);
+        reportRepository.save(testReport.get());
+        return true;
+
+    }
 
 }

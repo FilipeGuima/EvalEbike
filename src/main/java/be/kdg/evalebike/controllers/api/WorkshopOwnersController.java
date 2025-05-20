@@ -4,8 +4,11 @@ package be.kdg.evalebike.controllers.api;
 import be.kdg.evalebike.controllers.api.dtos.WorkshopOwnerDto;
 import be.kdg.evalebike.controllers.api.dtos.WorkshopOwnerMapper;
 import be.kdg.evalebike.domain.WorkShopOwner;
+import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.WorkshopOwnerService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -33,12 +36,13 @@ public class WorkshopOwnersController {
     }
 
     @PostMapping("{workshopOwnerId}")
-    public ResponseEntity<WorkshopOwnerDto> updateWorkshopOwner(@PathVariable long workshopOwnerId) {
+    public ResponseEntity<WorkshopOwnerDto> updateWorkshopOwner(@PathVariable long workshopOwnerId, @AuthenticationPrincipal UserDetailsImpl userDetails,
+                                                                HttpServletRequest request) {
+
         if (workshopOwnerService.approveWorkshopOwner(workshopOwnerId)) {
                 return ResponseEntity.noContent().build();
         } else {
             return ResponseEntity.notFound().build();
         }
-
     }
 }

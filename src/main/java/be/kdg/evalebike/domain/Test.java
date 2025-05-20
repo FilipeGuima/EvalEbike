@@ -17,10 +17,13 @@ public class Test {
     @Column(nullable = false)
     private boolean preTest;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    private Components components;
+
     @ManyToOne(fetch = FetchType.LAZY)
     private TestBench testBench;
 
-    @OneToOne(mappedBy = "test", fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "test", fetch = FetchType.LAZY, orphanRemoval = true)
     private TestReport testReport;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -37,12 +40,21 @@ public class Test {
     // Constructors
     public Test() {}
 
-    public Test(Ebike eBike, boolean preTest, TestBench testBench, LocalDate date, TestStatus status) {
+    public Test(Ebike eBike, boolean preTest, TestBench testBench, LocalDate date, TestStatus status, Technician technician) {
         this.eBike = eBike;
         this.preTest = preTest;
         this.testBench = testBench;
         this.date = date;
         this.status = status;
+        this.technician = technician;
+    }
+
+    public Components getComponents() {
+        return components;
+    }
+
+    public void setComponents(Components components) {
+        this.components = components;
     }
 
     // Getters and Setters

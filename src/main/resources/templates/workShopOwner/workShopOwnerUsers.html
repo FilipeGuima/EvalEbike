@@ -5,6 +5,7 @@
 <head>
     <title>Technicians</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/users.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerWorkshopOwner(${pages}, ${workshopOwner}, ${numberBenches}, ${numberActiveBenches})}"></header>
@@ -24,7 +25,8 @@
             </thead>
             <tbody>
             <tr th:each="technic : ${technicians}">
-                <td>
+                <td style="cursor: pointer;"
+                    th:onclick="|window.location.href='/workshopowner/user/technician?userId=${technic.userId}'|">
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>
@@ -33,13 +35,17 @@
                         </div>
                     </div>
                 </td>
-                <td th:text="${technic.workshop != null ? technic.workshop.name : 'Unassigned'}">Workshop Name</td>
+
+                <td th:if="${technic.workshop != null}"
+                    th:text="${technic.workshop.name}">
+                </td>
+                <td th:if="${technic.workshop == null}">Unassigned</td>
                 <td th:text="${technic.workshop != null ? technic.workshop.location : 'N/A'}">Workshop Location</td>
                 <td th:text="${technic.trainingDate}">2022-01-15</td>
-                <td>
-                    <i class="bi bi-three-dots-vertical"></i>
-                </td>
+
+                <td><i class="bi bi-three-dots-vertical"></i></td>
             </tr>
+
             </tbody>
         </table>
     </div>

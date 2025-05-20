@@ -13,7 +13,7 @@ public class EbikeModel {
     private String brand;
     private String motorType;
     private String bikeSize;
-    private String gear;
+    private String gearType;
     private int mileage;
     private String powerTrain;
     private int batteryCapacity;
@@ -21,13 +21,15 @@ public class EbikeModel {
     private int enginePowerMax;
     private int enginePowerNominal;
     private int motorTorque;
+    private double horizontalInclinationRange;
+    private double verticalInclinationRange;
 
     @OneToMany(mappedBy = "ebikeModel", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Ebike> ebikes;
 
     public EbikeModel( int motorTorque, int enginePowerNominal,
                       int enginePowerMax, int batteryMaxSupport, int batteryCapacity, String powerTrain, int mileage,
-                      String gear, String bikeSize, String motorType,String model, String brand ) {
+                      String gearType, String bikeSize, String motorType,String model, String brand ) {
         this.motorTorque = motorTorque;
         this.enginePowerNominal = enginePowerNominal;
         this.enginePowerMax = enginePowerMax;
@@ -35,7 +37,7 @@ public class EbikeModel {
         this.batteryCapacity = batteryCapacity;
         this.powerTrain = powerTrain;
         this.mileage = mileage;
-        this.gear = gear;
+        this.gearType = gearType;
         this.bikeSize = bikeSize;
         this.motorType = motorType;
         this.model = model;
@@ -84,12 +86,12 @@ public class EbikeModel {
         this.bikeSize = bikeSize;
     }
 
-    public String getGear() {
-        return gear;
+    public String getGearType() {
+        return gearType;
     }
 
-    public void setGear(String gear) {
-        this.gear = gear;
+    public void setGearType(String gearType) {
+        this.gearType = gearType;
     }
 
     public int getMileage() {
@@ -148,4 +150,19 @@ public class EbikeModel {
         this.motorTorque = motorTorque;
     }
 
+    public double getHorizontalInclinationRange() {
+        return horizontalInclinationRange;
+    }
+
+    public void setHorizontalInclinationRange(double horizontalInclinationRange) {
+        this.horizontalInclinationRange = horizontalInclinationRange;
+    }
+
+    public double getVerticalInclinationRange() {
+        return verticalInclinationRange;
+    }
+
+    public void setVerticalInclinationRange(double verticalInclinationRange) {
+        this.verticalInclinationRange = verticalInclinationRange;
+    }
 }

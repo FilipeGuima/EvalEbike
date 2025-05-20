@@ -17,22 +17,13 @@ public class TestReport {
     @OneToOne(fetch = FetchType.LAZY)
     private Test test;
 
-    @Column(nullable = false)
+
     private String generatedId;
 
     @OneToMany(mappedBy = "testReport", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<BikeEvaluation> evaluations = new ArrayList<>();
 
-    @Column(nullable = false)
     private Boolean preTest;
-//
-//    @ManyToOne
-//    @JoinColumn(name = "test_bench_id", nullable = false)
-//    private TestBench testBench;
-    
-//    @ManyToOne
-//    @JoinColumn(name = "technician_id")
-//    private Technician technician;
 
     @Column
     private int totalScore;
@@ -40,10 +31,8 @@ public class TestReport {
     @Column
     private String comments;
 
-    @Column(nullable = false)
     private LocalDate date;
 
-    @Column(nullable = false)
     private String type;
 
 
