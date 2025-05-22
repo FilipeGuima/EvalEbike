@@ -60,6 +60,28 @@ public class WorkshopsControllerUnitTest {
     }
 
     @Test
+    @WithUserDetails(value = "workshopowner@kdg.be", setupBefore = TestExecutionEvent.TEST_EXECUTION)
+    void shouldReturnBadRequestWhenUserIsNotAdmin() throws Exception {
+
+        // Act
+        mockMvc.perform(post("/api/workshops")
+                        .accept(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                         {
+                                            "name": "My Workshop",
+                                            "location": "Antwerp",
+                                            "ownerId": <workshopOwner>
+                                        }
+                                        """.replaceAll("<workshopOwner>", String.valueOf(workshopOwner.getUserId())))
+                        .with(csrf()))
+                // Assert
+                .andDo(print())
+                .andExpect(status().isBadRequest());
+
+    }
+
+    @Test
     @WithUserDetails(value = "admin@kdg.be", setupBefore = TestExecutionEvent.TEST_EXECUTION)
     void shouldCreate() throws Exception {
 
