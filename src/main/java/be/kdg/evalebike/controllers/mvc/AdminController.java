@@ -127,7 +127,7 @@ public class AdminController {
         model.addAttribute("role", "admin");
         model.addAttribute("customers", customerService.getAllCustomers());
 
-        return "/admin/users";
+        return "admin/users";
     }
 
     @GetMapping("/bikes")
@@ -144,7 +144,7 @@ public class AdminController {
 
         model.addAttribute("bikes", ebikeService.getAllEBikesWithEBikeModelAndTests());
 
-        return "/admin/bikes";
+        return "admin/bikes";
     }
 
     @GetMapping("/benches")
@@ -161,7 +161,7 @@ public class AdminController {
 
         model.addAttribute("benches", testBenchService.getAllBenches());
 
-        return "/admin/benches";
+        return "admin/benches";
     }
 
     @GetMapping("/active-benches")
@@ -178,7 +178,7 @@ public class AdminController {
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        return "/admin/activeBenches";
+        return "admin/activeBenches";
     }
 
     @GetMapping("/approvetechnician")
@@ -194,7 +194,7 @@ public class AdminController {
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        return "/admin/users/approveTechnician";
+        return "admin/users/approveTechnician";
     }
 
     @GetMapping("/approveworkshopowner")
@@ -211,7 +211,7 @@ public class AdminController {
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        return "/admin/users/approveWorkshopOwner";
+        return "admin/users/approveWorkshopOwner";
     }
 
     @GetMapping("/user/{type}")
@@ -241,7 +241,7 @@ public class AdminController {
                         .orElseThrow(() -> new IllegalArgumentException("Technician not found"));
                 model.addAttribute("technician", technician);
                 model.addAttribute("pages", "user-profile-technician");
-                return "/userProfile";
+                return "userProfile";
             }
             case "workshopowner" -> {
                 var workshopOwner = workshopOwnerService
@@ -250,7 +250,7 @@ public class AdminController {
                 model.addAttribute("workshopOwner", workshopOwner);
                 model.addAttribute("pages", "user-profile-workshopOwner");
                 model.addAttribute("workShops", workshopOwner.getWorkShops());
-                return "/userProfile";
+                return "userProfile";
             }
             case "customer" -> {
                 var customer = customerService
@@ -259,7 +259,7 @@ public class AdminController {
                 model.addAttribute("customer", customer);
                 model.addAttribute("pages", "user-profile-customer");
                 model.addAttribute("ebikes", customer.getEbikes());
-                return "/userProfile";
+                return "userProfile";
             }
             default -> throw new IllegalArgumentException("Invalid user type");
         }
