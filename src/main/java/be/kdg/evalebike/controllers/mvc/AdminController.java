@@ -107,7 +107,7 @@ public class AdminController {
         model.addAttribute("workshopOwners", workshopOwnerService.getAllWorkshopOwner());
         model.addAttribute("workshops", workshopService.findAll());
 
-        return "/admin/workshop";
+        return "admin/workshop";
     }
 
     @GetMapping("/users")
