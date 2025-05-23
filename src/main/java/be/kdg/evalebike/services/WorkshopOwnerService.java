@@ -50,7 +50,6 @@ public class WorkshopOwnerService {
         return workshopOwnerRepository.findByIdWithWorkshops(id);
     }
 
-
     //    public List<WorkshopOwner> getTechniciansByWorkshopId(Long workshopId) {
 //        return workshopownerRepository.findTechniciansByWorkshopId(workshopId);
 //    }

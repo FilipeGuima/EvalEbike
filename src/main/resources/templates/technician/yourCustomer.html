@@ -39,10 +39,10 @@
             <!-- Loop through the list of customers -->
             <tr th:each="customer : ${customers}"
                 class="clickable-row-customer"
-                th:attr="data-userid=${customer.userId}, data-role=${role}"
+                th:onclick="'window.location.href=\'' + @{/technician/customerProfile(userId=${customer.userId})} + '\''"
                 style="cursor: pointer;">
 
-            <td>
+                <td>
                     <span class="bi bi-person" th:text="' Customer'"></span><br>
                     <small th:text="'#' + ${customer.userId}"></small>
                 </td>

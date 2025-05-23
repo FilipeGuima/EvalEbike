@@ -1,5 +1,6 @@
 package be.kdg.evalebike.repositories;
 
+import be.kdg.evalebike.controllers.api.dtos.EbikeCustomerIdDto;
 import be.kdg.evalebike.controllers.api.dtos.EbikeDto;
 import be.kdg.evalebike.controllers.api.dtos.EbikeIdDto;
 import be.kdg.evalebike.domain.Ebike;
@@ -186,4 +187,59 @@ FROM
 """, nativeQuery = true)
     List<EbikeIdDto> findEbikeByUserId(@Param("userId") Long userId);
 
+    @Query(value = """
+WITH OwnerWorkshops AS (
+    SELECT 
+        ws.workshop_id,
+        ws.name AS workshop_name,
+        ws.owner_user_id
+    FROM
+        workshop ws
+    WHERE
+        ws.owner_user_id = :userId
+),
+    TechnicianUserIDs AS (
+        SELECT DISTINCT
+            t.user_id
+        FROM
+            technician t
+                JOIN 
+            OwnerWorkshops ow ON t.workshop_workshop_id = ow.workshop_id
+    ),
+    CustomersServicedDetails AS (
+        SELECT DISTINCT
+            eb.customer_user_id
+        FROM
+            test t
+        JOIN 
+            e_bike eb ON t.e_bike_ebike_id = eb.ebike_id
+        JOIN 
+            technician tech ON t.technician_user_id = tech.user_id
+        JOIN 
+            OwnerWorkshops ow ON tech.workshop_workshop_id = ow.workshop_id
+    ),
+    UniqueBikeOwnerCandidateIDs AS (
+        SELECT customer_user_id AS user_id FROM CustomersServicedDetails
+                                           UNION 
+                                           SELECT :userId as user_id 
+                                           UNION
+                                           SELECT user_id FROM TechnicianUserIDs
+    )
+SELECT 
+    ebm.brand,
+    eb.chassis_number,
+    eb.customer_user_id,
+    eb.ebike_id,
+    ebm.model,
+    eb.registration_date
+FROM 
+    e_bike eb
+        INNER JOIN
+    UniqueBikeOwnerCandidateIDs ubo_ids ON eb.customer_user_id = ubo_ids.user_id
+        INNER JOIN
+    e_bike_model ebm ON eb.ebike_model_ebike_model_id = ebm.ebike_model_id
+        ORDER BY
+        eb.customer_user_id, eb.ebike_id;
+""", nativeQuery = true)
+    List<EbikeCustomerIdDto> findEbikeByCustomerId(@Param("userId") Long userId);
 }

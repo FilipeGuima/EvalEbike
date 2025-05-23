@@ -1,5 +1,6 @@
 package be.kdg.evalebike.services;
 
+import be.kdg.evalebike.controllers.api.dtos.EbikeCustomerIdDto;
 import be.kdg.evalebike.controllers.api.dtos.EbikeDto;
 import be.kdg.evalebike.controllers.api.dtos.EbikeIdDto;
 import be.kdg.evalebike.domain.Ebike;
@@ -68,5 +69,9 @@ public class EBikeService {
 
     public List<EbikeIdDto> getEbikeByUserId(Long userId) {
         return ebikeRepository.findEbikeByUserId(userId);
+    }
+
+    public List<EbikeCustomerIdDto> getEbikeByCustomerId(Long userId) {
+        return ebikeRepository.findEbikeByCustomerId(userId);
     }
 }

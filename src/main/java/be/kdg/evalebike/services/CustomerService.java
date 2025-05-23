@@ -1,5 +1,7 @@
 package be.kdg.evalebike.services;
 
+import be.kdg.evalebike.controllers.api.dtos.CustomerBikeDTO;
+import be.kdg.evalebike.controllers.api.dtos.CustomerDisplayDto;
 import be.kdg.evalebike.domain.Customer;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.repositories.CustomerRepository;
@@ -32,6 +34,14 @@ public class CustomerService {
 
     public Optional<Customer> getCustomerWithEbikesById(Long id) {
         return customerRepository.findByIdWithEbikes(id);
+    }
+
+    public List<CustomerBikeDTO> getCustomerWithEbikesByIdByCustomer(Long userId) {
+        return customerRepository.findByIdWithEbikesByCustomer(userId);
+    }
+
+    public List<CustomerDisplayDto> findAllCustomersById(Long userId) {
+        return customerRepository.findAllByTechnicianId(userId);
     }
 
     @Transactional
