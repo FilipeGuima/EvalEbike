@@ -265,4 +265,23 @@ public class AdminController {
         }
 
     }
+
+    @GetMapping("/benches")
+    public String getBenchReport(@AuthenticationPrincipal UserDetailsImpl user, Model model, @RequestParam Long benchID) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
+                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
+        model.addAttribute("pages", "benches");
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
+
+        model.addAttribute("benches", testBenchService.getAllBenches());
+
+        return "/admin/bench-report";
+    }
+
 }
