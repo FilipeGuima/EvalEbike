@@ -6,7 +6,6 @@
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
   <link rel="stylesheet" href="/css/technician/reportStyle.css">
   <script type="module" src="/js/bikeEval/report.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
@@ -25,7 +24,8 @@
       <h1 class="mb-0">Bike Evaluation Report</h1>
       <div class="d-flex">
         <button class="btn btn-secondary me-2" onclick="window.print()">Download PDF</button>
-        <a href="#" th:href="@{/evaluation/2(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-primary">Next Page</a>
+        <a href="#" th:href="@{/evaluation/comparison(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-success text-light me-2">Compare Report</a>
+        <a href="#" th:href="@{/evaluation/graphs(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-primary">Next Page</a>
       </div>
     </div>
   </div>

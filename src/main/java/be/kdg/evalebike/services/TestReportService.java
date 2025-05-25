@@ -121,7 +121,7 @@ public class TestReportService {
                     testService.updateTestStatus( testReport.getTest().getTestID(), TestStatus.COMPLETED);
                 }
 
-                return ResponseEntity.ok("Report saved successfully as " + filename);
+                return ResponseEntity.ok("Report saved to database");
 
             } catch (Exception e) {
                 e.printStackTrace();

@@ -43,7 +43,7 @@ public class BikeEvalController {
     }
 
 
-    @GetMapping("/2")
+    @GetMapping("/graphs")
     private String getGraphs(@AuthenticationPrincipal UserDetailsImpl user, @RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
         if (user == null) {
             return "redirect:/login";
@@ -92,7 +92,7 @@ public class BikeEvalController {
         return "bikeEval/graphs";
     }
 
-    @GetMapping("/1")
+    @GetMapping("/report")
     private String getReport(@AuthenticationPrincipal UserDetailsImpl user, @RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
         if (user == null) {
             return "redirect:/login";
@@ -143,5 +143,21 @@ public class BikeEvalController {
         model.addAttribute("fCComponents", functionalPerformanceComponents);
         model.addAttribute("role", user.getRole().toString());
         return "bikeEval/report";
+    }
+
+    @GetMapping("/comparison")
+    public String getComparison(@AuthenticationPrincipal UserDetailsImpl user,@RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
+        var eBike = ebikeService.getEbikebyIdWithEBikeModel(eBikeId);
+        var testReport = testReportService.getTestReportWithTestAndComponents(testReportId);
+        List<BikeEvaluation> bikeEval = bikeEvalService.getBikeEvalByTestReport(testReport);
+        var test = testReport.getTest();
+        var visualInspectionComponents = componentService.createMapOfVIComponents(test.getComponents());
+        var functionalPerformanceComponents = componentService.createMapOfFPComponents(test.getComponents());
+
+        model.addAttribute("eBikeModel",eBike.getEbikeModel());
+        model.addAttribute("testReport", testReport);
+        model.addAttribute("role", user.getRole().toString());
+
+        return "bikeEval/compareReport";
     }
 }

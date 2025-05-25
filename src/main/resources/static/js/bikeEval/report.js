@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             try {
-                const response = await fetch(`/api/test/${testId}/comments`, {
+                const response = await fetch(`/api/tests/${testId}/comments`, {
                     method: 'PATCH',
                     headers: {
                         'Content-Type': 'application/json',

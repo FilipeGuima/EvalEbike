@@ -107,10 +107,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
     function validateForm() {
         const allChecked = Array.from(checklistItems).every(checkbox => checkbox.checked);
-        console.log('All checkboxes checked:', allChecked);  // Log if all checkboxes are checked
-        console.log('Selected bike ID:', selectedBikeId);  // Log selected bike ID
+        // console.log('All checkboxes checked:', allChecked);  // Log if all checkboxes are checked
+        // console.log('Selected bike ID:', selectedBikeId);  // Log selected bike ID
         confirmButton.disabled = !(selectedBikeId && allChecked);  // Disable button if conditions aren't met
-        console.log('Confirm button disabled:', confirmButton.disabled);  // Log button state
+        // console.log('Confirm button disabled:', confirmButton.disabled);  // Log button state
     }
 
     checklistItems.forEach(checkbox => {

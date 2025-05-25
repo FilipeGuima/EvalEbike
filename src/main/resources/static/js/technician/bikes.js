@@ -9,22 +9,30 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
+            const reportRow = document.createElement("tr");
+            reportRow.classList.add("report-row");
+
+            const cell = document.createElement("td");
+            cell.colSpan = 7;
+
             try {
                 const response = await fetch(`/api/ebikes/${bikeId}/reports`);
+
                 if (!response.ok) {
+                    if (response.status === 404) {
+                        // Bike found, but no reports
+                        cell.innerHTML = "<em>No tests performed yet.</em>";
+                        reportRow.appendChild(cell);
+                        row.parentNode.insertBefore(reportRow, row.nextSibling);
+                        return;
+                    }
                     throw new Error("Failed to fetch test reports");
                 }
 
-                const reports = await response.json(); // array of { id, date, status }
-
-                const reportRow = document.createElement("tr");
-                reportRow.classList.add("report-row");
-
-                const cell = document.createElement("td");
-                cell.colSpan = 7;
+                const reports = await response.json();
 
                 if (reports.length === 0) {
-                    cell.innerHTML = "<em>No test reports found.</em>";
+                    cell.innerHTML = "<em>No tests performed yet.</em>";
                 } else {
                     const list = document.createElement("ul");
                     list.classList.add("list-group", "mt-2");
@@ -36,14 +44,14 @@ document.addEventListener("DOMContentLoaded", () => {
                         const badgeClass = report.status === "COMPLETED" ? "badge bg-success" : "badge bg-secondary";
 
                         const link = document.createElement("a");
-                        link.href = `/evaluation/1?eBikeId=${bikeId}&testReportId=${report.id}`;
+                        link.href = `/evaluation/report?eBikeId=${bikeId}&testReportId=${report.id}`;
                         link.textContent = `Test: ${report.date}`;
                         link.style.textDecoration = "none";
                         link.style.color = "inherit";
 
                         const statusSpan = document.createElement("span");
                         statusSpan.className = badgeClass;
-                        statusSpan.textContent = `Status: ${formatStatus(report.status)}`;
+                        statusSpan.textContent = `${formatStatus(report.status)}`;
 
                         item.appendChild(link);
                         item.appendChild(statusSpan);
@@ -58,6 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } catch (error) {
                 console.error("Error loading reports:", error);
+                cell.innerHTML = "<em class='text-danger'>Error loading reports.</em>";
+                reportRow.appendChild(cell);
+                row.parentNode.insertBefore(reportRow, row.nextSibling);
             }
         });
     });

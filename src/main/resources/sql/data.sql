@@ -38,11 +38,30 @@ VALUES
 INSERT INTO public.e_bike_model (battery_capacity, battery_max_support, engine_power_max, engine_power_nominal, mileage, motor_torque, bike_size, brand, gear_type, model, motor_type, power_train, horizontal_inclination_range, vertical_inclination_range)
 VALUES ( 5000, 100, 500, 500, 1000, 105, 'Large','Carrera', '10-speed', 'R 1000','Brushless', 'Mid-drive',2.5,5);
 
+INSERT INTO public.e_bike_model (
+    battery_capacity, battery_max_support, engine_power_max, engine_power_nominal,
+    mileage, motor_torque, bike_size, brand, gear_type, model, motor_type, power_train,
+    horizontal_inclination_range, vertical_inclination_range
+)
+VALUES (
+           6000, 120, 750, 700,
+           1200, 110, 'Medium', 'Specialized', '12-speed', 'Turbo Vado SL', 'Brushless', 'Rear-hub',
+           3.0, 6.0
+       );
+
 
 -- Insert into e_bike
 INSERT INTO public.e_bike (chassis_number, registration_date, customer_user_id, ebike_model_ebike_model_id)
 VALUES
     (5000,  '2022-05-01', 4, 1);
+
+-- Insert new e_bike for John Doe
+INSERT INTO public.e_bike (
+    chassis_number, registration_date, customer_user_id, ebike_model_ebike_model_id
+)
+VALUES (
+           5001, '2025-05-25', 1, 2
+       );
 
 -- Insert into test_bench
 INSERT INTO public.test_bench (bench_status, creation_date, workshop_workshop_id)

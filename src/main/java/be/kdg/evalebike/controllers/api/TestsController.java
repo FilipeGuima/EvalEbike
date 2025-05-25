@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 
 @RestController
-@RequestMapping("api/test")
+@RequestMapping("api/tests")
 public class TestsController {
     private final TestService testService;
     private final TestReportService testReportService;
