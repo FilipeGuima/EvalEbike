@@ -27,10 +27,11 @@ services:
     volumes:
       - db-data-test:/var/lib/postgresql/data-test
   
-  
+
   spring-app:
     image: annamestres/spring-app:main
-#    depends_on:
+    container_name: spring-app
+    #    depends_on:
 #      - postgres_evalebikeproject_db
     ports:
       - '8080:8080'
@@ -40,7 +41,25 @@ services:
       SPRING_DATASOURCE_PASSWORD: admin
     networks: 
       - spring_network
-      
+
+
+  nginx:
+    image: nginx:latest
+    container_name: revproxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates
+      - /home/student/certs:/etc/letsencrypt/live/evalebikeproject.duckdns.org:ro
+    environment:
+      - SERV_ADDR=evalebikeproject.duckdns.org
+    depends_on:
+      - spring-app
+    networks:
+      - spring_network
+    command: nginx -g 'daemon off;'
+
 volumes:
   db-data:
   db-data-test:
