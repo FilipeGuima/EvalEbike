@@ -88,14 +88,20 @@ deploy:
       ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
 
   script:
-    # Build and push the spring app image
+    # Build and push the Spring Boot app image
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     - docker push $IMAGE_NAME:$IMAGE_TAG
-    
-    # Send docker-compose.yml content to remote server using SSH and 'cat'
+
+    # Ensure nginx directory exists on the server
+    - ssh student@$EVALEBIKESERVER "mkdir -p /home/student/nginx/templates"
+
+    # Copy nginx templates to the server
+    - scp -r ./nginx/templates student@$EVALEBIKESERVER:/home/student/nginx/
+
+    # Copy the docker-compose file to the remote server
     - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
-    
-    # SSH into server and run docker-compose using the uploaded file
+
+    # Pull, stop, and redeploy containers
     - ssh student@$EVALEBIKESERVER "
       docker compose -f /home/student/docker-compose.yml pull &&
       docker compose -f /home/student/docker-compose.yml down &&
