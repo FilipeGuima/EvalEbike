@@ -35,7 +35,8 @@ public class EBikesController {
                     .map(test -> new TestReportDto(
                             test.getTestReport().getReportId(),
                             test.getTestReport().getDate().toString(),
-                            test.getStatus().toString()
+                            test.getStatus().toString(),
+                            test.getTestReport().getType()
                     ))
                     .toList();
 

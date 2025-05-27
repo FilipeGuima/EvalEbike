@@ -21,3 +21,14 @@
         size: A4;
     }
 }
+
+.report-summary {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+    background-color: #f9f9f9;
+}
+.dropdown-checkboxes {
+    max-height: 200px;
+    overflow-y: auto;
+}

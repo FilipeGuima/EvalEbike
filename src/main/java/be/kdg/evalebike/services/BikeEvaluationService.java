@@ -1,5 +1,6 @@
 package be.kdg.evalebike.services;
 
+import be.kdg.evalebike.controllers.mvc.viewmodels.BikeEvaluationReportViewModel;
 import be.kdg.evalebike.controllers.mvc.viewmodels.ChartDataViewModel;
 import be.kdg.evalebike.domain.BikeEvaluation;
 import be.kdg.evalebike.domain.EbikeModel;
@@ -66,6 +67,35 @@ public class BikeEvaluationService {
                     return new ChartDataViewModel(eval.getTimeStamp(), values, measurementTypes);
                 }).toList();
     }
+
+    public BikeEvaluationReportViewModel getEvaluationReport(List<BikeEvaluation> bikeEval, EbikeModel model) {
+        var report = new BikeEvaluationReportViewModel();
+
+        var maxEnginePower = getMaxEnginePower(bikeEval, model.getEnginePowerMax());
+        var maxTorque = getMotorTorque(bikeEval, model.getMotorTorque());
+        var maxSupport = getMaxSupport(maxEnginePower.get("deviation"), model.getBatteryMaxSupport());
+        var maxWheelPower = getWheelPower(bikeEval, model.getEnginePowerMax());
+
+        List<Double> deviations = List.of(
+                maxEnginePower.get("deviation"),
+                maxTorque.get("deviation"),
+                maxSupport.get("deviation"),
+                maxWheelPower.get("deviation")
+        );
+
+        report.setMaxEnginePower(maxEnginePower);
+        report.setMaxTorque(maxTorque);
+        report.setMaxSupport(maxSupport);
+        report.setMaxWheelPower(maxWheelPower);
+        report.setScore(calculateScore(deviations));
+        report.setContinuousLoad(getContinuousLoad(bikeEval));
+        report.setTemperatureIncrease(getTemperatureIncrease(bikeEval));
+        report.setBatteryTest(getAvailableCapacity(bikeEval, model.getBatteryCapacity()));
+        report.setHealthBearings(getHealthBearings(bikeEval, model));
+
+        return report;
+    }
+
 
     public Map<String,Double> getMaxEnginePower(List<BikeEvaluation> bikeEval, double eBikeModelMaxEnginePower) {
         double maxEnginePower = bikeEval.stream()

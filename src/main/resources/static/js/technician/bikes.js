@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         const link = document.createElement("a");
                         link.href = `/evaluation/report?eBikeId=${bikeId}&testReportId=${report.id}`;
-                        link.textContent = `Test: ${report.date}`;
+                        link.textContent = `Test ${report.id} - ${report.date} - ${report.type} Test`;
                         link.style.textDecoration = "none";
                         link.style.color = "inherit";
 

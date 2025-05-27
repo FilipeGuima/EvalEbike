@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
     const searchInput = document.getElementById("customerSearchInput");
     const searchDropdown = document.getElementById("customerSearchDropdown");
     const bikeInput = document.getElementById("bikeSearchInput");
@@ -7,10 +7,12 @@ document.addEventListener("DOMContentLoaded", function() {
     const testDropdown = document.getElementById("testSearchDropdown");
     const hiddenBikeIdInput = document.getElementById("ebikeId");
     const compareButton = document.getElementById("compareButton");
+    const eBikeId1 = document.getElementById("eBike1").value;
 
     let customerBikes = [];
     let testReports = [];
     let selectedBikeId = null;
+    let selectedTestReportId2 = null;
 
     function adjustDropdownWidth(inputElement, dropdownElement) {
         dropdownElement.style.width = `${inputElement.offsetWidth}px`;
@@ -21,11 +23,10 @@ document.addEventListener("DOMContentLoaded", function() {
         const customerFilled = searchInput.value.trim() !== "";
         const bikeFilled = bikeInput.value.trim() !== "";
         const testFilled = testInput.value.trim() !== "";
-
         compareButton.disabled = !(customerFilled && bikeFilled && testFilled);
     }
 
-    searchInput.addEventListener("input", function() {
+    searchInput.addEventListener("input", function () {
         const query = searchInput.value.trim();
         if (query.length > 0) {
             fetch(`/api/customer/${query}`)
@@ -40,13 +41,13 @@ document.addEventListener("DOMContentLoaded", function() {
                             item.href = "#";
                             item.textContent = `${customer.firstName} ${customer.lastName}`;
 
-                            item.addEventListener("click", function() {
+                            item.addEventListener("click", function () {
                                 searchInput.value = `${customer.firstName} ${customer.lastName}`;
                                 searchDropdown.style.display = "none";
 
                                 customerBikes = customer.bikes || [];
                                 populateBikeDropdown();
-                                validateCompareButton(); // ✅ Added
+                                validateCompareButton();
                             });
 
                             searchDropdown.appendChild(item);
@@ -78,13 +79,13 @@ document.addEventListener("DOMContentLoaded", function() {
             item.textContent = `${bike.brand} ${bike.model}`;
             item.dataset.bikeId = bike.ebikeId;
 
-            item.addEventListener("click", function() {
+            item.addEventListener("click", function () {
                 bikeInput.value = `${bike.brand} ${bike.model}`;
                 selectedBikeId = bike.ebikeId;
                 hiddenBikeIdInput.value = selectedBikeId;
                 bikeDropdown.style.display = "none";
                 fetchTestReports(selectedBikeId);
-                validateCompareButton(); // ✅ Added
+                validateCompareButton();
             });
 
             bikeDropdown.appendChild(item);
@@ -120,13 +121,14 @@ document.addEventListener("DOMContentLoaded", function() {
             const item = document.createElement("a");
             item.classList.add("dropdown-item");
             item.href = "#";
-            item.textContent = `Report ${report.id} - ${report.date} (${report.status})`;
+            item.textContent = `Report ${report.id} - ${report.date} - ${report.type}`;
             item.dataset.reportId = report.id;
 
-            item.addEventListener("click", function() {
-                testInput.value = `Report ${report.id} - ${report.date}`;
+            item.addEventListener("click", function () {
+                testInput.value = `Report ${report.id} - ${report.date} - ${report.type}`;
+                selectedTestReportId2 = report.id;
                 testDropdown.style.display = "none";
-                validateCompareButton(); // ✅ Added
+                validateCompareButton();
             });
 
             testDropdown.appendChild(item);
@@ -136,19 +138,19 @@ document.addEventListener("DOMContentLoaded", function() {
         testDropdown.style.display = "block";
     }
 
-    bikeInput.addEventListener("focus", function() {
+    bikeInput.addEventListener("focus", function () {
         if (customerBikes.length > 0) {
             populateBikeDropdown();
         }
     });
 
-    testInput.addEventListener("focus", function() {
+    testInput.addEventListener("focus", function () {
         if (testReports.length > 0) {
             populateTestDropdown();
         }
     });
 
-    document.addEventListener("click", function(event) {
+    document.addEventListener("click", function (event) {
         if (!searchInput.contains(event.target) && !searchDropdown.contains(event.target)) {
             searchDropdown.style.display = "none";
         }
@@ -160,14 +162,25 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
-    window.addEventListener("resize", function() {
+    window.addEventListener("resize", function () {
         adjustDropdownWidth(searchInput, searchDropdown);
         adjustDropdownWidth(bikeInput, bikeDropdown);
         adjustDropdownWidth(testInput, testDropdown);
     });
 
-    // Still allow input-based activation too
+    // Re-validate button on input
     searchInput.addEventListener("input", validateCompareButton);
     bikeInput.addEventListener("input", validateCompareButton);
     testInput.addEventListener("input", validateCompareButton);
+
+    // 🚀 Redirection logic on compare click
+    compareButton.addEventListener("click", function () {
+        const testReportId1 = document.getElementById("testReportId1").value;
+        const testReportId2 = selectedTestReportId2;
+
+        if (testReportId1 && testReportId2) {
+            const url = `/evaluation/comparison?eBikeId1=${eBikeId1}&testReportId1=${testReportId1}&eBikeId2=${selectedBikeId}&testReportId2=${testReportId2}`;
+            window.location.href = url;
+        }
+    });
 });

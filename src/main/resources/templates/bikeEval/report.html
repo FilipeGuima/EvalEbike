@@ -24,7 +24,7 @@
       <h1 class="mb-0">Bike Evaluation Report</h1>
       <div class="d-flex">
         <button class="btn btn-secondary me-2" onclick="window.print()">Download PDF</button>
-        <a href="#" th:href="@{/evaluation/comparison(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-success text-light me-2">Compare Report</a>
+        <a href="#" th:href="@{/evaluation/comparison/select(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-success text-light me-2">Compare Report</a>
         <a href="#" th:href="@{/evaluation/graphs(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-primary">Next Page</a>
       </div>
     </div>
@@ -33,7 +33,7 @@
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
       <h5 class="mb-1">Total Score</h5>
-      <p class="fs-4 fw-bold text-primary"><span th:text="${#numbers.formatDecimal(score, 1, 2)}"></span> / 100</p> <!-- Adjust score dynamically -->
+      <p class="fs-4 fw-bold text-primary"><span th:text="${#numbers.formatDecimal(evaluationReport.score, 1, 2)}"></span> / 100</p> <!-- Adjust score dynamically -->
     </div>
     <div class="text-end">
       <h5 class="mb-1">Date</h5>
@@ -184,7 +184,7 @@
 
       <!-- Overview of Test Procedures -->
       <div class="card mt-4">
-        <div class="card-header bg-primary text-white">Overview of Test Procedures</div>
+        <div class="card-header bg-primary text-white">'Max' Test Results</div>
         <div class="card-body">
           <table class="table table-sm table-bordered">
             <thead class="table-light">
@@ -196,11 +196,11 @@
             </tr>
             </thead>
             <tbody>
-            <tr><td>Max Motor Power</td><td><span th:text="${maxEnginePower['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(maxEnginePower['deviation'], 1, 2)}"></span>%</td><td>W</td></tr>
-            <tr><td>Max Motor Torque</td><td><span th:text="${maxTorque['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(maxTorque['deviation'], 1, 2)}"></span>%</td><td>Nm</td></tr>
-            <tr><td>Max Support</td><td><span th:text="${#numbers.formatDecimal(maxSupport['result'], 1, 2)}"></span></td><td><span th:text="${#numbers.formatDecimal(maxSupport['deviation'], 1, 2)}"></span>%</td><td>%</td></tr>
-            <tr><td>Max Wheel Power</td><td><span th:text="${maxWheelPower['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(maxWheelPower['deviation'], 1, 2)}"></span>%</td><td>W</td></tr>
-            <tr><td ><strong>Score</strong></td><td colspan="2" class="text-center"><span th:text="${#numbers.formatDecimal(score, 1, 2)}"></span></td><td>0–100</td></tr>
+            <tr><td>Max Motor Power</td><td><span th:text="${evaluationReport.maxEnginePower['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(evaluationReport.maxEnginePower['deviation'], 1, 2)}"></span>%</td><td>W</td></tr>
+            <tr><td>Max Motor Torque</td><td><span th:text="${evaluationReport.maxTorque['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(evaluationReport.maxTorque['deviation'], 1, 2)}"></span>%</td><td>Nm</td></tr>
+            <tr><td>Max Support</td><td><span th:text="${#numbers.formatDecimal(evaluationReport.maxSupport['result'], 1, 2)}"></span></td><td><span th:text="${#numbers.formatDecimal(evaluationReport.maxSupport['deviation'], 1, 2)}"></span>%</td><td>%</td></tr>
+            <tr><td>Max Wheel Power</td><td><span th:text="${evaluationReport.maxWheelPower['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(evaluationReport.maxWheelPower['deviation'], 1, 2)}"></span>%</td><td>W</td></tr>
+            <tr><td ><strong>Score</strong></td><td colspan="2" class="text-center"><span th:text="${#numbers.formatDecimal(evaluationReport.score, 1, 2)}"></span></td><td>0–100</td></tr>
             </tbody>
           </table>
         </div>
@@ -220,8 +220,8 @@
             </tr>
             </thead>
             <tbody>
-            <tr><td>Continuous Load</td><td><span th:text="${continuousLoad}"></span></td><td>W</td></tr>
-            <tr><td>Temperature Increase</td><td><span th:text="${temperatureIncrease}"></span></td><td>°C</td></tr>
+            <tr><td>Continuous Load</td><td><span th:text="${evaluationReport.continuousLoad}"></span></td><td>W</td></tr>
+            <tr><td>Temperature Increase</td><td><span th:text="${evaluationReport.temperatureIncrease}"></span></td><td>°C</td></tr>
 <!--            <tr><td><strong>Score</strong></td><td >98</td><td>0–100</td></tr>-->
             </tbody>
           </table>
@@ -242,8 +242,8 @@
             </tr>
             </thead>
             <tbody>
-            <tr><td>Available Capacity</td><td><span th:text="${#numbers.formatDecimal(batteryTest['result'], 1, 2)}"></span></td><td>Wh</td></tr>
-            <tr><td>Battery Health</td><td><span th:text="${#numbers.formatDecimal(batteryTest['deviation'], 1, 2)}"></span></td><td>%</td></tr>
+            <tr><td>Available Capacity</td><td><span th:text="${#numbers.formatDecimal(evaluationReport.batteryTest['result'], 1, 2)}"></span></td><td>Wh</td></tr>
+            <tr><td>Battery Health</td><td><span th:text="${#numbers.formatDecimal(evaluationReport.batteryTest['deviation'], 1, 2)}"></span></td><td>%</td></tr>
 <!--            <tr><td><strong>Score</strong></td><td>87</td><td>0–100</td></tr>-->
             </tbody>
           </table>
@@ -263,8 +263,8 @@
             </tr>
             </thead>
             <tbody>
-            <tr><td>Horizontal Axis</td><td><span th:text="${healthBearings['horizontal']}"></span></td><td></td></tr>
-            <tr><td>Vertical Axis</td><td><span th:text="${healthBearings['vertical']}"></span></td><td></td></tr>
+            <tr><td>Horizontal Axis</td><td><span th:text="${evaluationReport.healthBearings['horizontal']}"></span></td><td></td></tr>
+            <tr><td>Vertical Axis</td><td><span th:text="${evaluationReport.healthBearings['vertical']}"></span></td><td></td></tr>
             <!--            <tr><td>Motor</td><td><span th:text="${healthBearings['vertical']}"></span></td><td></td></tr>-->
 <!--            <tr><td><strong>Score</strong></td><td>92</td><td>0–100</td></tr>-->
             </tbody>

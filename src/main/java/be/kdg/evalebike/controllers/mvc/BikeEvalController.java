@@ -94,70 +94,74 @@ public class BikeEvalController {
 
     @GetMapping("/report")
     private String getReport(@AuthenticationPrincipal UserDetailsImpl user, @RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
-        if (user == null) {
-            return "redirect:/login";
-        }
+        if (user == null) return "redirect:/login";
+
         var eBike = ebikeService.getEbikebyIdWithEBikeModel(eBikeId);
         var testReport = testReportService.getTestReportWithTestAndComponents(testReportId);
-        List<BikeEvaluation> bikeEval = bikeEvalService.getBikeEvalByTestReport(testReport);
+        var bikeEval = bikeEvalService.getBikeEvalByTestReport(testReport);
         var test = testReport.getTest();
+
         var visualInspectionComponents = componentService.createMapOfVIComponents(test.getComponents());
         var functionalPerformanceComponents = componentService.createMapOfFPComponents(test.getComponents());
 
-        // The calculated values to be added to model
-        Map<String,Double> maxEnginePower = bikeEvalService.getMaxEnginePower(bikeEval, eBike.getEbikeModel().getEnginePowerMax());
-        Map<String,Double> maxTorque = bikeEvalService.getMotorTorque(bikeEval,eBike.getEbikeModel().getMotorTorque());
-        Map<String,Double> maxSupport = bikeEvalService.getMaxSupport(maxEnginePower.get("deviation"),eBike.getEbikeModel().getBatteryMaxSupport());
-        Map<String,Double> maxWheelPower = bikeEvalService.getWheelPower(bikeEval, eBike.getEbikeModel().getEnginePowerMax());
+        var evaluationReport = bikeEvalService.getEvaluationReport(bikeEval, eBike.getEbikeModel());
 
-        List<Double> deviations = List.of(maxEnginePower.get("deviation"),maxTorque.get("deviation"),maxSupport.get("deviation"),maxWheelPower.get("deviation"));
-        Double score = bikeEvalService.calculateScore(deviations);
-
-        Double continuousLoad = bikeEvalService.getContinuousLoad(bikeEval);
-        Double temperatureIncrease = bikeEvalService.getTemperatureIncrease(bikeEval);
-
-        Map<String,Double> batteryTest = bikeEvalService.getAvailableCapacity(bikeEval, eBike.getEbikeModel().getBatteryCapacity());
-
-        Map<String,String> healthBearings = bikeEvalService.getHealthBearings(bikeEval, eBike.getEbikeModel());
-
-        // calculated values for model
-        model.addAttribute("maxEnginePower", maxEnginePower);
-        model.addAttribute("maxTorque", maxTorque);
-        model.addAttribute("maxSupport", maxSupport);
-        model.addAttribute("maxWheelPower", maxWheelPower);
-        model.addAttribute("score", score);
-
-        model.addAttribute("continuousLoad", continuousLoad);
-        model.addAttribute("temperatureIncrease", temperatureIncrease);
-
-        model.addAttribute("batteryTest", batteryTest);
-
-        model.addAttribute("healthBearings", healthBearings);
-
-        // rest of values
-
+        model.addAttribute("evaluationReport", evaluationReport);
         model.addAttribute("eBike", eBike);
         model.addAttribute("testReport", testReport);
         model.addAttribute("test", test);
         model.addAttribute("vIComponents", visualInspectionComponents);
         model.addAttribute("fCComponents", functionalPerformanceComponents);
         model.addAttribute("role", user.getRole().toString());
+
         return "bikeEval/report";
     }
 
-    @GetMapping("/comparison")
-    public String getComparison(@AuthenticationPrincipal UserDetailsImpl user,@RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
+
+    @GetMapping("/comparison/select")
+    public String getComparisonSelection(@AuthenticationPrincipal UserDetailsImpl user,@RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
         var eBike = ebikeService.getEbikebyIdWithEBikeModel(eBikeId);
         var testReport = testReportService.getTestReportWithTestAndComponents(testReportId);
-        List<BikeEvaluation> bikeEval = bikeEvalService.getBikeEvalByTestReport(testReport);
-        var test = testReport.getTest();
-        var visualInspectionComponents = componentService.createMapOfVIComponents(test.getComponents());
-        var functionalPerformanceComponents = componentService.createMapOfFPComponents(test.getComponents());
 
-        model.addAttribute("eBikeModel",eBike.getEbikeModel());
+        model.addAttribute("eBike",eBike);
         model.addAttribute("testReport", testReport);
         model.addAttribute("role", user.getRole().toString());
 
-        return "bikeEval/compareReport";
+        return "bikeEval/comparisonSelection";
+    }
+
+    @GetMapping("/comparison")
+    public String getComparison(@AuthenticationPrincipal UserDetailsImpl user,
+                                @RequestParam Long eBikeId1,
+                                @RequestParam Long testReportId1,
+                                @RequestParam Long eBikeId2,
+                                @RequestParam Long testReportId2,
+                                Model model) {
+        var testReport1 = testReportService.getTestReportWithTestAndComponents(testReportId1);
+        var eBike1 = ebikeService.getEbikebyIdWithEBikeModel(eBikeId1);
+        var visualInspectionComponents1 = componentService.createMapOfVIComponents(testReport1.getTest().getComponents());
+        var functionalPerformanceComponents1 = componentService.createMapOfFPComponents(testReport1.getTest().getComponents());
+        var bikeEval1 = bikeEvalService.getBikeEvalByTestReport(testReport1);
+        var evaluationReport1 = bikeEvalService.getEvaluationReport(bikeEval1, eBike1.getEbikeModel());
+
+        var testReport2 = testReportService.getTestReportWithTestAndComponents(testReportId2);
+        var eBike2 = ebikeService.getEbikebyIdWithEBikeModel(eBikeId2);
+        var visualInspectionComponents2 = componentService.createMapOfVIComponents(testReport2.getTest().getComponents());
+        var functionalPerformanceComponents2 = componentService.createMapOfFPComponents(testReport2.getTest().getComponents());
+        var bikeEval2 = bikeEvalService.getBikeEvalByTestReport(testReport2);
+        var evaluationReport2 = bikeEvalService.getEvaluationReport(bikeEval2, eBike2.getEbikeModel());
+
+        model.addAttribute("report1", testReport1);
+        model.addAttribute("report2", testReport2);
+        model.addAttribute("eBike1", eBike1);
+        model.addAttribute("eBike2", eBike2);
+        model.addAttribute("visualInspectionComponents1", visualInspectionComponents1);
+        model.addAttribute("visualInspectionComponents2", visualInspectionComponents2);
+        model.addAttribute("functionalPerformanceComponents1", functionalPerformanceComponents1);
+        model.addAttribute("functionalPerformanceComponents2", functionalPerformanceComponents2);
+        model.addAttribute("evaluationReport1", evaluationReport1);
+        model.addAttribute("evaluationReport2", evaluationReport2);
+        model.addAttribute("role", user.getRole().toString());
+        return "bikeEval/compareView";
     }
 }
