@@ -43,10 +43,8 @@ public class TestController {
     public String getPreTestCheck(Model model, @AuthenticationPrincipal UserDetailsImpl userDetails) {
         Optional<Technician> technician = technicianService.findById(userDetails.getUserId());
         
-//        long bench = 1L;
 
         TestViewModel test = new TestViewModel();
-//        test.setTestBenchId(bench);
         test.setDate(LocalDate.now());
         test.setStatus(TestStatus.NOT_STARTED);
 
