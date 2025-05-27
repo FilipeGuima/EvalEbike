@@ -32,7 +32,6 @@ public class BikeEvalController {
     private final TestReportService testReportService;
     private final EBikeService ebikeService;
     private final ComponentService componentService;
-    private final BikeEvaluationService bikeEvaluationService;
 
     public BikeEvalController(BikeEvaluationService bikeEvalService, TestReportService testReportService, EBikeService ebikeService, ComponentService componentService) {
         this.bikeEvalService = bikeEvalService;
@@ -74,7 +73,7 @@ public class BikeEvalController {
         );
 
         List<String> readableLabels = measurementTypes.stream()
-                .map(bikeEvaluationService::camelCaseToReadable)
+                .map(bikeEvalService::camelCaseToReadable)
                 .toList();
 
         model.addAttribute("eBikeId", eBikeId);

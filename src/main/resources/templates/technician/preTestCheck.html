@@ -4,6 +4,7 @@
   <title>Start Test</title>
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
   <link href="/css/technician/preTestStyle.css" rel="stylesheet">
+  <link href="/css/technician/reportStyle.css" rel="stylesheet">
   <script defer src="/js/technician/preTestCheck.js" type="module"></script>
 </head>
 <body th:attr="data-workshop-id=${workshop.getWorkshopId()}">
@@ -50,23 +51,23 @@
         <tbody>
         <tr>
           <td>Roller Torque is Sufficient</td>
-          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item" style="transform: scale(1.5);"></td>
+          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item big-checkbox" ></td>
         </tr>
         <tr>
           <td>Belt Connection is Properly Connected</td>
-          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item" style="transform: scale(1.5);"></td>
+          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item big-checkbox" ></td>
         </tr>
         <tr>
           <td>Bike's Data Network Connection is Working</td>
-          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item" style="transform: scale(1.5);"></td>
+          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item big-checkbox" ></td>
         </tr>
         <tr>
           <td>Wheels are Secured</td>
-          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item" style="transform: scale(1.5);"></td>
+          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item big-checkbox" ></td>
         </tr>
         <tr>
           <td>Tire Pressure is Optimal</td>
-          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item" style="transform: scale(1.5);"></td>
+          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item big-checkbox" ></td>
         </tr>
         </tbody>
       </table>
