@@ -2,6 +2,7 @@ package be.kdg.evalebike.services;
 
 import be.kdg.evalebike.domain.BenchStatus;
 import be.kdg.evalebike.domain.TestBench;
+import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.repositories.TestBenchRepository;
 import org.springframework.stereotype.Service;
 import be.kdg.evalebike.domain.WorkShop;
@@ -50,4 +51,9 @@ public class TestBenchService {
         testBench.setBenchStatus(BenchStatus.INACTIVE);
         testBenchRepository.save(testBench);
     }
+
+    public Optional<TestBench> getBenchWithComponents(long benchId) {return testBenchRepository.findTestBenchWithWorkshopWithReportsWithOwner(benchId);}
+
+    public List<TestReport> getFailedTests(long testBenchId) {return testBenchRepository.findFailedTests(testBenchId);}
+
 }

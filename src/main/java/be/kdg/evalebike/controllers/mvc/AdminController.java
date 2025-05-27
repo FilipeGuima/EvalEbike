@@ -2,6 +2,7 @@ package be.kdg.evalebike.controllers.mvc;
 
 import be.kdg.evalebike.controllers.mvc.viewmodels.AdminViewModel;
 import be.kdg.evalebike.domain.BenchStatus;
+import be.kdg.evalebike.domain.TestBench;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -161,7 +162,7 @@ public class AdminController {
 
         model.addAttribute("benches", testBenchService.getAllBenches());
 
-        return "/admin/benches";
+        return "admin/benches";
     }
 
     @GetMapping("/active-benches")
@@ -178,7 +179,7 @@ public class AdminController {
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        return "/admin/activeBenches";
+        return "admin/activeBenches";
     }
 
     @GetMapping("/approvetechnician")
@@ -194,7 +195,7 @@ public class AdminController {
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        return "/admin/users/approveTechnician";
+        return "admin/users/approveTechnician";
     }
 
     @GetMapping("/approveworkshopowner")
@@ -211,7 +212,7 @@ public class AdminController {
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        return "/admin/users/approveWorkshopOwner";
+        return "admin/users/approveWorkshopOwner";
     }
 
     @GetMapping("/user/{type}")
@@ -266,14 +267,20 @@ public class AdminController {
 
     }
 
-    @GetMapping("/benches")
-    public String getBenchReport(@AuthenticationPrincipal UserDetailsImpl user, Model model, @RequestParam Long benchID) {
+    @GetMapping("/benches/{benchID}")
+    public String getBenchReport(@AuthenticationPrincipal UserDetailsImpl user, Model model, @PathVariable Long benchID) {
         if (user == null) {
             return "redirect:/login";
         }
 
         AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
                 adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+
+        TestBench testBench = testBenchService.getBenchWithComponents(benchID).orElseThrow(() -> new IllegalArgumentException("Bench not found"));
+        model.addAttribute("bench", testBench);
+
+        //Test that have failed
+        model.addAttribute("failedTests", testBenchService.getFailedTests(testBench.getSerialNumber()));
         model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "benches");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
@@ -281,7 +288,7 @@ public class AdminController {
 
         model.addAttribute("benches", testBenchService.getAllBenches());
 
-        return "/admin/bench-report";
+        return "admin/bench-report";
     }
 
 }

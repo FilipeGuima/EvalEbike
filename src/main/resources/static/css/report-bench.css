@@ -1,0 +1,21 @@
+.card {
+    margin-bottom: 1rem;
+}
+.section-title {
+    font-weight: bold;
+}
+.status-active {
+    color: green;
+    font-weight: bold;
+}
+.error-log span {
+    margin-right: 10px;
+}
+.graph-placeholder {
+    height: 200px;
+    background-color: #e9ecef;
+}
+
+tr {
+    cursor: pointer;
+}
