@@ -26,7 +26,6 @@ services:
       - '5059:5432'
     volumes:
       - db-data-test:/var/lib/postgresql/data-test
-  
 
   spring-app:
     image: annamestres/spring-app:main
@@ -41,7 +40,6 @@ services:
       SPRING_DATASOURCE_PASSWORD: admin
     networks: 
       - spring_network
-
 
   nginx:
     image: nginx:latest
