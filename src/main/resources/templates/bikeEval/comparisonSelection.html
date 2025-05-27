@@ -16,6 +16,10 @@
 <th:block th:if="${role == 'USER'}">
   <header th:replace="~{fragments/header :: headerCustomer(${pages}, ${customer})}"></header>
 </th:block>
+<th:block th:if="${role == 'ADMIN'}">
+  <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+</th:block>
+
 
 
 <div class="container mt-4">
