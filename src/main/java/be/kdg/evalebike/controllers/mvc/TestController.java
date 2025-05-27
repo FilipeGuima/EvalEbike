@@ -45,7 +45,6 @@ public class TestController {
         
 
         TestViewModel test = new TestViewModel();
-//        test.setTestBenchId(bench);
         test.setDate(LocalDate.now());
         test.setStatus(TestStatus.NOT_STARTED);
 
