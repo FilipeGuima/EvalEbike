@@ -25,7 +25,7 @@
       <div class="d-flex">
         <button class="btn btn-secondary me-2" onclick="window.print()">Download PDF</button>
         <a href="#" th:href="@{/evaluation/comparison/select(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-success text-light me-2">Compare Report</a>
-        <a href="#" th:href="@{/evaluation/graphs(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-primary">Next Page</a>
+        <a href="#" th:href="@{/evaluation/graph(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-primary">See Graph</a>
       </div>
     </div>
   </div>
@@ -82,17 +82,17 @@
             </thead>
             <tbody>
             <tr th:each="component : ${vIComponents}">
-              <td class="text-start" th:text="${component.name}"></td>
-              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).VERY_BAD ? '✓' : ''}"></td>
-              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).BAD ? '✓' : ''}"></td>
-              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).NEUTRAL ? '✓' : ''}"></td>
-              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).GOOD ? '✓' : ''}"></td>
-              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).VERY_GOOD ? '✓' : ''}"></td>
-              <td th:text="${component.value == T(be.kdg.evalebike.domain.Condition).NA ? '✓' : ''}"></td>
+              <td class="text-start" th:text="${component[name]}"></td>
+              <td th:text="${component['value'] == 'VERY_BAD' ? '✓' : ''}"></td>
+              <td th:text="${component['value'] == 'BAD' ? '✓' : ''}"></td>
+              <td th:text="${component['value'] == 'NEUTRAL' ? '✓' : ''}"></td>
+              <td th:text="${component['value'] == 'GOOD' ? '✓' : ''}"></td>
+              <td th:text="${component['value'] == 'VERY_GOOD' ? '✓' : ''}"></td>
+              <td th:text="${component['value'] == 'NA' ? '✓' : ''}"></td>
             </tr>
             </tbody>
           </table>
-
+          <!--test-->
           <!-- Legend Table -->
           <table class="table table-sm table-bordered mb-4 w-auto">
             <thead class="table-light">
@@ -287,12 +287,13 @@
             </thead>
             <tbody>
             <tr th:each="componentStatus : ${fCComponents}">
-              <td class="text-start" th:text="${componentStatus.name}"></td>
-              <td th:text="${componentStatus.value == T(be.kdg.evalebike.domain.Condition).BAD ? '✓' : ''}"></td>
-              <td th:text="${componentStatus.value == T(be.kdg.evalebike.domain.Condition).GOOD ? '✓' : ''}"></td>
-              <td th:text="${componentStatus.value == T(be.kdg.evalebike.domain.Condition).NA ? '✓' : ''}"></td>
+              <td class="text-start" th:text="${componentStatus['name']}"></td>
+              <td th:text="${componentStatus['value'] == 'BAD' ? '✓' : ''}"></td>
+              <td th:text="${componentStatus['value'] == 'GOOD' ? '✓' : ''}"></td>
+              <td th:text="${componentStatus['value'] == 'NA' ? '✓' : ''}"></td>
             </tr>
             </tbody>
+
           </table>
 
         </div>

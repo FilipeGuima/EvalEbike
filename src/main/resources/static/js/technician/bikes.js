@@ -52,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         const statusSpan = document.createElement("span");
                         statusSpan.className = badgeClass;
                         statusSpan.textContent = `${formatStatus(report.status)}`;
+                        statusSpan.style.marginRight = "5%";
 
                         item.appendChild(link);
                         item.appendChild(statusSpan);

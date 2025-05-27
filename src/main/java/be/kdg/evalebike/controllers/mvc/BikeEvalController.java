@@ -41,11 +41,12 @@ public class BikeEvalController {
     }
 
 
-    @GetMapping("/graphs")
+    @GetMapping("/graph")
     private String getGraphs(@AuthenticationPrincipal UserDetailsImpl user, @RequestParam Long eBikeId, @RequestParam Long testReportId, Model model) {
         if (user == null) {
             return "redirect:/login";
         }
+
         TestReport testReport = testReportService.getTestReport(testReportId);
         List<BikeEvaluation> evals = bikeEvalService.getBikeEvalByTestReport(testReport);
         List<ChartDataViewModel> chartData = bikeEvalService.generateChart(evals);
@@ -128,8 +129,8 @@ public class BikeEvalController {
         return "bikeEval/comparisonSelection";
     }
 
-    @GetMapping("/comparison")
-    public String getComparison(@AuthenticationPrincipal UserDetailsImpl user,
+    @GetMapping("/comparison/report")
+    public String getComparisonReport(@AuthenticationPrincipal UserDetailsImpl user,
                                 @RequestParam Long eBikeId1,
                                 @RequestParam Long testReportId1,
                                 @RequestParam Long eBikeId2,
@@ -161,5 +162,68 @@ public class BikeEvalController {
         model.addAttribute("evaluationReport2", evaluationReport2);
         model.addAttribute("role", user.getRole().toString());
         return "bikeEval/compareView";
+    }
+
+    @GetMapping("/comparison/graph")
+    public String getComparisonGraph(@AuthenticationPrincipal UserDetailsImpl user,
+                                @RequestParam Long eBikeId1,
+                                @RequestParam Long testReportId1,
+                                @RequestParam Long eBikeId2,
+                                @RequestParam Long testReportId2,
+                                Model model) {
+        TestReport testReport1 = testReportService.getTestReport(testReportId1);
+        List<BikeEvaluation> evals1 = bikeEvalService.getBikeEvalByTestReport(testReport1);
+        List<ChartDataViewModel> chartData1 = bikeEvalService.generateChart(evals1);
+
+        TestReport testReport2 = testReportService.getTestReport(testReportId2);
+        List<BikeEvaluation> evals2 = bikeEvalService.getBikeEvalByTestReport(testReport2);
+        List<ChartDataViewModel> chartData2 = bikeEvalService.generateChart(evals2);
+
+        List<String> measurementTypes = List.of(
+                "batteryVoltage",
+                "batteryCurrent",
+                "batteryCapacity",
+                "batteryTemperatureCelsius",
+                "enginePowerWatt",
+                "wheelPowerWatt",
+                "bikeWheelSpeedKmh",
+                "torqueCrankNm",
+                "bikeWheelSpeedKmh",
+                "cadenceRpm",
+                "engineRpm",
+                "enginePowerWatt",
+                "wheelPowerWatt",
+                "rollTorque",
+                "loadCellN",
+                "rolHz",
+                "horizontalInclination" ,
+                "verticalInclination",
+                "loadPower"
+        );
+
+        List<String> readableLabels = measurementTypes.stream()
+                .map(bikeEvalService::camelCaseToReadable)
+                .toList();
+
+        model.addAttribute("eBikeId1", eBikeId1);
+        model.addAttribute("testReportId1", testReportId1);
+        model.addAttribute("bikeEval1", Map.of(
+                "testResults", chartData1,
+                "measurementTypes", measurementTypes,
+                "readableLabels", readableLabels
+        ));
+
+        model.addAttribute("eBikeId2", eBikeId2);
+        model.addAttribute("testReportId2", testReportId2);
+        model.addAttribute("bikeEval2", Map.of(
+                "testResults", chartData2,
+                "measurementTypes", measurementTypes,
+                "readableLabels", readableLabels
+        ));
+        model.addAttribute("role", user.getRole().toString());
+        log.debug(user.getRole().toString());
+
+
+        return "bikeEval/compareGraph";
     }
 }

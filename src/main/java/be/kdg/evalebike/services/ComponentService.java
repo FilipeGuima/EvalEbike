@@ -17,47 +17,47 @@ public class ComponentService {
         this.componentRepository = componentRepository;
     }
 
-    public List<Map<String, Object>> createMapOfVIComponents(Components components) {
-        List<Map<String, Object>> componentStatusList = new ArrayList<>();
+    public List<Map<String, String>> createMapOfVIComponents(Components components) {
+        List<Map<String, String>> componentStatusList = new ArrayList<>();
 
-        componentStatusList.add(Map.of("name", "Tyres", "value", components.getTyres()));
-        componentStatusList.add(Map.of("name", "Bell", "value", components.getBell()));
-        componentStatusList.add(Map.of("name", "Crank", "value", components.getCrank()));
-        componentStatusList.add(Map.of("name", "Electric Cabling", "value", components.getElectricCabling()));
-        componentStatusList.add(Map.of("name", "Frame", "value", components.getFrame()));
-        componentStatusList.add(Map.of("name", "Handles", "value", components.getHandles()));
-        componentStatusList.add(Map.of("name", "Chain", "value", components.getChain()));
-        componentStatusList.add(Map.of("name", "Pedals", "value", components.getPedals()));
-        componentStatusList.add(Map.of("name", "Reflectors", "value", components.getReflectors()));
-        componentStatusList.add(Map.of("name", "Brake Pads", "value", components.getBrakePads()));
-        componentStatusList.add(Map.of("name", "Brake Handles", "value", components.getBrakeHandles()));
-        componentStatusList.add(Map.of("name", "Brake Cables", "value", components.getBrakeCables()));
-        componentStatusList.add(Map.of("name", "Brake Disks", "value", components.getBrakeDisks()));
-        componentStatusList.add(Map.of("name", "Shift Cables", "value", components.getShiftCables()));
-        componentStatusList.add(Map.of("name", "Mudguards", "value", components.getMudguards()));
-        componentStatusList.add(Map.of("name", "Handlebar", "value", components.getHandlebar()));
-        componentStatusList.add(Map.of("name", "Rear Gear", "value", components.getRearGear()));
-        componentStatusList.add(Map.of("name", "Front Gear", "value", components.getFrontGear()));
-        componentStatusList.add(Map.of("name", "Spokes", "value", components.getSpokes()));
-        componentStatusList.add(Map.of("name", "Rear Suspension", "value", components.getRearSuspension()));
-        componentStatusList.add(Map.of("name", "Front Suspension", "value", components.getFrontSuspension()));
-        componentStatusList.add(Map.of("name", "Saddle", "value", components.getSaddle()));
+        componentStatusList.add(Map.of("name", "Tyres", "value", components.getTyres().toString()));
+        componentStatusList.add(Map.of("name", "Bell", "value", components.getBell().toString()));
+        componentStatusList.add(Map.of("name", "Crank", "value", components.getCrank().toString()));
+        componentStatusList.add(Map.of("name", "Electric Cabling", "value", components.getElectricCabling().toString()));
+        componentStatusList.add(Map.of("name", "Frame", "value", components.getFrame().toString()));
+        componentStatusList.add(Map.of("name", "Handles", "value", components.getHandles().toString()));
+        componentStatusList.add(Map.of("name", "Chain", "value", components.getChain().toString()));
+        componentStatusList.add(Map.of("name", "Pedals", "value", components.getPedals().toString()));
+        componentStatusList.add(Map.of("name", "Reflectors", "value", components.getReflectors().toString()));
+        componentStatusList.add(Map.of("name", "Brake Pads", "value", components.getBrakePads().toString()));
+        componentStatusList.add(Map.of("name", "Brake Handles", "value", components.getBrakeHandles().toString()));
+        componentStatusList.add(Map.of("name", "Brake Cables", "value", components.getBrakeCables().toString()));
+        componentStatusList.add(Map.of("name", "Brake Disks", "value", components.getBrakeDisks().toString()));
+        componentStatusList.add(Map.of("name", "Shift Cables", "value", components.getShiftCables().toString()));
+        componentStatusList.add(Map.of("name", "Mudguards", "value", components.getMudguards().toString()));
+        componentStatusList.add(Map.of("name", "Handlebar", "value", components.getHandlebar().toString()));
+        componentStatusList.add(Map.of("name", "Rear Gear", "value", components.getRearGear().toString()));
+        componentStatusList.add(Map.of("name", "Front Gear", "value", components.getFrontGear().toString()));
+        componentStatusList.add(Map.of("name", "Spokes", "value", components.getSpokes().toString()));
+        componentStatusList.add(Map.of("name", "Rear Suspension", "value", components.getRearSuspension().toString()));
+        componentStatusList.add(Map.of("name", "Front Suspension", "value", components.getFrontSuspension().toString()));
+        componentStatusList.add(Map.of("name", "Saddle", "value", components.getSaddle().toString()));
 
         return componentStatusList;
     }
 
-    public List<Map<String, Object>>createMapOfFPComponents (Components components) {
-        List<Map<String, Object>> functionalComponentStatusList = new ArrayList<>();
+    public List<Map<String, String>>createMapOfFPComponents (Components components) {
+        List<Map<String, String>> functionalComponentStatusList = new ArrayList<>();
 
-        functionalComponentStatusList.add(Map.of("name", "Rear Light", "value", components.getRearLight()));
-        functionalComponentStatusList.add(Map.of("name", "Rear Brake", "value", components.getRearBrake()));
-        functionalComponentStatusList.add(Map.of("name", "Derailleur Gears", "value", components.getDerailleurGears()));
-        functionalComponentStatusList.add(Map.of("name", "Display", "value", components.getDisplay()));
-        functionalComponentStatusList.add(Map.of("name", "Phone Holder", "value", components.getPhoneHolder()));
-        functionalComponentStatusList.add(Map.of("name", "Hub Gear", "value", components.getHubGear()));
-        functionalComponentStatusList.add(Map.of("name", "Front light", "value", components.getFrontLight()));
-        functionalComponentStatusList.add(Map.of("name", "Front Brake", "value", components.getFrontBrake()));
-        functionalComponentStatusList.add(Map.of("name", "Saddle Suspension", "value", components.getSaddleSuspension()));
+        functionalComponentStatusList.add(Map.of("name", "Rear Light", "value", components.getRearLight().toString()));
+        functionalComponentStatusList.add(Map.of("name", "Rear Brake", "value", components.getRearBrake().toString()));
+        functionalComponentStatusList.add(Map.of("name", "Derailleur Gears", "value", components.getDerailleurGears().toString()));
+        functionalComponentStatusList.add(Map.of("name", "Display", "value", components.getDisplay().toString()));
+        functionalComponentStatusList.add(Map.of("name", "Phone Holder", "value", components.getPhoneHolder().toString()));
+        functionalComponentStatusList.add(Map.of("name", "Hub Gear", "value", components.getHubGear().toString()));
+        functionalComponentStatusList.add(Map.of("name", "Front light", "value", components.getFrontLight().toString()));
+        functionalComponentStatusList.add(Map.of("name", "Front Brake", "value", components.getFrontBrake().toString()));
+        functionalComponentStatusList.add(Map.of("name", "Saddle Suspension", "value", components.getSaddleSuspension().toString()));
 
         return functionalComponentStatusList;
     }
