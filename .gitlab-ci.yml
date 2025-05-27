@@ -76,7 +76,7 @@ deploy:
     - docker
   before_script:
     - |
-      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
+      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdinº
 
     # Decode the base64 private ssh key:
     - |
@@ -88,20 +88,14 @@ deploy:
       ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
 
   script:
-    # Build and push the Spring Boot app image
+    # Build and push the spring app image
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     - docker push $IMAGE_NAME:$IMAGE_TAG
 
-    # Ensure nginx directory exists on the server
-    - ssh student@$EVALEBIKESERVER "mkdir -p /home/student/nginx/templates"
-
-    # Copy nginx templates to the server
-    - scp -r ./nginx/templates student@$EVALEBIKESERVER:/home/student/nginx/templates
-
-    # Copy the docker-compose file to the remote server
+    # Send docker-compose.yml content to remote server using SSH and 'cat'
     - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
 
-    # Pull, stop, and redeploy containers
+    # SSH into server and run docker-compose using the uploaded file
     - ssh student@$EVALEBIKESERVER "
       docker compose -f /home/student/docker-compose.yml pull &&
       docker compose -f /home/student/docker-compose.yml down &&
