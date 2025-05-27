@@ -51,7 +51,7 @@ public class CustomerController {
         model.addAttribute("bikes", bikes);
         model.addAttribute("lastTestReports", lastTestReports);
 
-        return "/customer/bikes";
+        return "customer/bikes";
     }
 
     @GetMapping("/profile")
@@ -65,6 +65,6 @@ public class CustomerController {
         model.addAttribute("customer", customer);
         model.addAttribute("pages", "profile");
 
-        return "/customer/profile";
+        return "customer/profile";
     }
 }

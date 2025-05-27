@@ -76,5 +76,9 @@ public class TechnicianService {
         technician.setWorkshop(workshop);
         technicianRepository.save(technician);
     }
+    
+    public Optional<Technician> findById(Long id) {
+        return technicianRepository.findById(id);
+    }
 
 }

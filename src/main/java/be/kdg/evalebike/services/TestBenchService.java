@@ -50,4 +50,9 @@ public class TestBenchService {
         testBench.setBenchStatus(BenchStatus.INACTIVE);
         testBenchRepository.save(testBench);
     }
+    
+    public List<TestBench> findAllByWorkshopStatusInactive(long workshopId) {
+        return testBenchRepository.findAllByWorkshopWorkshopIdAndStatusInactive(workshopId);
+    }
+    
 }
