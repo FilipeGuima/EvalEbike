@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     searchInput.addEventListener("input", function () {
         const query = searchInput.value.trim();
+        console.log('Customer search input:', query);  // Log search input
         if (query.length > 0) {
             fetch(`/api/customer/${query}`)
                 .then(response => response.json())
@@ -164,6 +165,10 @@ document.addEventListener("DOMContentLoaded", function () {
         adjustDropdownWidth(benchSearchInput, benchDropdown);
     });
 
-    // Initial validation
+    checklistItems.forEach(checkbox => {
+        checkbox.addEventListener("change", validateForm);
+    });
+
+    // Initial validation to handle pre-filled values
     validateForm();
 });

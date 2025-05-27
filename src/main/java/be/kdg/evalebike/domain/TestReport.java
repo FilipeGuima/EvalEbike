@@ -17,16 +17,12 @@ public class TestReport {
     @OneToOne(fetch = FetchType.LAZY)
     private Test test;
 
-
     private String generatedId;
 
     @OneToMany(mappedBy = "testReport", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<BikeEvaluation> evaluations = new ArrayList<>();
 
     private Boolean preTest;
-
-    @Column
-    private int totalScore;
 
     @Column
     private String comments;
@@ -77,15 +73,6 @@ public class TestReport {
 
     public void setPreTest(Boolean preTest) {
         this.preTest = preTest;
-    }
-
-
-    public int getTotalScore() {
-        return totalScore;
-    }
-
-    public void setTotalScore(int totalScore) {
-        this.totalScore = totalScore;
     }
 
     public String getComments() {

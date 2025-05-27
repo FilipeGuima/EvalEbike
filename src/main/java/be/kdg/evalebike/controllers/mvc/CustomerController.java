@@ -43,7 +43,7 @@ public class CustomerController {
         Map<Long, TestVersionViewModel> lastTestReports = new HashMap<>();
         for (EBikeViewModel bike : bikes) {
             ebikeService.getLastTestFromEbike(bike.ebikeId())
-                    .ifPresent(test -> lastTestReports.put(bike.ebikeId(), new TestVersionViewModel(test.getTestID(), test.getTechnician(), test.getTestReport().getTotalScore(), test.getDate(), test.getTestBench().getWorkshop())));
+                    .ifPresent(test -> lastTestReports.put(bike.ebikeId(), new TestVersionViewModel(test.getTestID(), test.getTechnician(), test.getDate(), test.getTestBench().getWorkshop())));
         }
 
         model.addAttribute("customer", customer.firstName() + " " + customer.lastName());

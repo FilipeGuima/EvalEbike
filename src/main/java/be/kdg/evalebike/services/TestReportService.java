@@ -121,7 +121,7 @@ public class TestReportService {
                     testService.updateTestStatus( testReport.getTest().getTestID(), TestStatus.COMPLETED);
                 }
 
-                return ResponseEntity.ok("Report saved successfully as " + filename);
+                return ResponseEntity.ok("Report saved to database");
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -188,7 +188,15 @@ public class TestReportService {
         );
     }
 
+    public boolean updateComments(Long id, String comments) {
+        var testReport = reportRepository.findById(id);
+        if(testReport.isEmpty()) {
+            return false;
+        }
+        testReport.get().setComments(comments);
+        reportRepository.save(testReport.get());
+        return true;
 
-
+    }
 
 }
