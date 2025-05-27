@@ -19,7 +19,9 @@
 <th:block th:if="${role == 'ADMIN'}">
   <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
 </th:block>
-
+<th:block th:if="${role == 'WORKSHOP_OWNER'}">
+  <header th:replace="~{fragments/header :: headerWorkshopOwner(${pages}, ${workshopOwner}, ${numberBenches}, ${numberActiveBenches})}"></header>
+</th:block>
 
 
 <div class="container mt-4">
