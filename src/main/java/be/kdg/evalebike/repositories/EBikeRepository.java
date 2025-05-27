@@ -63,6 +63,7 @@ LEFT JOIN FETCH ebike.tests
 SELECT ebike FROM Ebike ebike
 LEFT JOIN FETCH ebike.tests t
 LEFT JOIN FETCH t.testReport
+WHERE ebike.ebikeId = :ebikeId
 """)
     Ebike findByIdWithTests(Long ebikeId);
 

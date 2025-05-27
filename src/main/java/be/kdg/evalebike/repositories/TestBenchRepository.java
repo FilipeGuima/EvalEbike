@@ -71,4 +71,10 @@ WHERE t.bench_status = :benchStatus AND w.owner_user_id = :workshopWorkshopId;
     List<TestBench> findByWorkshop_Owner_UserId_Active(@Param("userId") Long userId);
 
     List<TestBench> findTestBenchByWorkshop_Owner_UserId(Long userId);
+
+    @Query("SELECT tb FROM TestBench tb " +
+            "JOIN FETCH tb.workshop " +
+            "WHERE tb.workshop.workshopId = :workshopId " +
+            "AND tb.benchStatus = 1")
+    List<TestBench> findAllByWorkshopWorkshopIdAndStatusInactive(@Param("workshopId") long workshopId);
 }

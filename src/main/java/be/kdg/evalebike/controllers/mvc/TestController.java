@@ -14,6 +14,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -39,26 +40,15 @@ public class TestController {
     }
 
     @GetMapping("/pre-check")
-    public String getPreTestCheck(@AuthenticationPrincipal UserDetailsImpl user, Model model ) {
-        if (user == null) {
-            return "redirect:/login";
-        }
-        Optional<Technician> technician = technicianService.getTechnicianById(user.getUserId());
-        TestViewModel test = technician.map(tech -> {
-                    TestViewModel testViewModel = new TestViewModel();
-                    testViewModel.setWorkshopId(tech.getWorkshop().getWorkshopId());
-                    return testViewModel;
-                })
-                .orElse(new TestViewModel());
+    public String getPreTestCheck(Model model, @AuthenticationPrincipal UserDetailsImpl userDetails) {
+        Optional<Technician> technician = technicianService.findById(userDetails.getUserId());
 
-        Long workshopId = technician.get().getWorkshop().getWorkshopId();
-        List<TestBench> testBenches = testBenchService.getNotActiveTestBenchesByWorkshopIds(List.of(workshopId));
-        model.addAttribute("testBenches", testBenches);
 
+        TestViewModel test = new TestViewModel();
         test.setDate(LocalDate.now());
         test.setStatus(TestStatus.NOT_STARTED);
 
-
+        model.addAttribute("workshop", technician.get().getWorkshop());
         model.addAttribute("pages", "test");
         model.addAttribute("newTest", test);
         return "technician/preTestCheck";
@@ -78,7 +68,7 @@ public class TestController {
         }
 
         Optional<Ebike> ebike = eBikeService.getEbike(testvm.getEbikeId());
-        Optional<TestBench> testBench = testBenchService.getBenchById(testvm.getSerialId());
+        Optional<TestBench> testBench = testBenchService.getBenchById(testvm.getTestBenchId());
         var tech = technicianService.getTechnicianById(userDetails.getUserId());
 
         logger.info("Ebike Optional: {}", ebike);

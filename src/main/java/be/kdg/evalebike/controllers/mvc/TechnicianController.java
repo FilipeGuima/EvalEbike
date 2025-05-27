@@ -36,7 +36,7 @@ public class TechnicianController {
         Technician technician = technicianService.getTechnicianById(1L).orElse(new Technician());
         model.addAttribute("Technician", technician);
         model.addAttribute("pages", "customers");
-        return "/technician/addCustomer";
+        return "technician/addCustomer";
     }
 
     @PostMapping("/customer")
@@ -65,7 +65,7 @@ public class TechnicianController {
         model.addAttribute("customers", customers);
         model.addAttribute("pages", "customers");
         model.addAttribute("role", "technician");
-        return "/technician/yourCustomer";
+        return "technician/yourCustomer";
     }
 
     @GetMapping("/addBikes")
@@ -161,7 +161,7 @@ public class TechnicianController {
         model.addAttribute("technician", technician);
         model.addAttribute("pages", "profile");
 
-        return "/technician/profile";
+        return "technician/profile";
     }
 
     @GetMapping("/customerProfile")
@@ -186,6 +186,6 @@ public class TechnicianController {
         model.addAttribute("pages", "user-profile-customer");
         model.addAttribute("ebikes", ebikes);
 
-        return "/technician/technicianUserProfile";
+        return "technician/technicianUserProfile";
     }
 }

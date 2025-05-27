@@ -96,4 +96,8 @@ public class TechnicianService {
         technicianRepository.save(technician);
     }
 
+    public Optional<Technician> findById(Long id) {
+        return technicianRepository.findById(id);
+    }
+
 }

@@ -4,9 +4,10 @@
   <title>Start Test</title>
   <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
   <link href="/css/technician/preTestStyle.css" rel="stylesheet">
+  <link href="/css/technician/reportStyle.css" rel="stylesheet">
   <script defer src="/js/technician/preTestCheck.js" type="module"></script>
 </head>
-<body>
+<body th:attr="data-workshop-id=${workshop.getWorkshopId()}">
 <header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
 
 <div class="container mt-5">
@@ -29,6 +30,13 @@
         </div>
       </div>
 
+      <div class="mb-3">
+        <label>Bench Search</label>
+        <input type="text" class="form-control" id="benchSearchInput" placeholder="Search for a test bench..." required>
+        <div id="benchSearchDropdown" class="dropdown-menu" style="display:none;">
+        </div>
+      </div>
+
       <input type="hidden" th:field="*{technicianId}">
 
       <h4 class="fw-bold mt-4">Pre-Test Checklist</h4>
@@ -43,34 +51,29 @@
         <tbody>
         <tr>
           <td>Roller Torque is Sufficient</td>
-          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item"></td>
+          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item big-checkbox" ></td>
         </tr>
         <tr>
           <td>Belt Connection is Properly Connected</td>
-          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item"></td>
+          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item big-checkbox" ></td>
         </tr>
         <tr>
           <td>Bike's Data Network Connection is Working</td>
-          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item"></td>
+          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item big-checkbox" ></td>
         </tr>
         <tr>
           <td>Wheels are Secured</td>
-          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item"></td>
+          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item big-checkbox" ></td>
         </tr>
         <tr>
           <td>Tire Pressure is Optimal</td>
-          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item"></td>
+          <td class="text-end"><input type="checkbox" class="form-check-input checklist-item big-checkbox" ></td>
         </tr>
         </tbody>
       </table>
 
       <input type="hidden" id="ebikeId" name="ebikeId" th:field="*{ebikeId}">
       <input type="hidden" name="testBenchId" id="testBenchId" value="1" />
-
-      <label for="serialId">Test Bench:</label>
-      <select id="serialId" th:field="*{serialId}" required>
-        <option th:each="testBench : ${testBenches}" th:value="${testBench.serialNumber}" th:text="${testBench.serialNumber}"></option>
-      </select><br/>
 
       <div class="text-center">
         <button type="submit" id="confirmPreTestBtn" class="btn btn-secondary w-25 mt-4" disabled>

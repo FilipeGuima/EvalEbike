@@ -10,6 +10,6 @@ public class ErrorController {
     @RequestMapping("/access-denied")
     public String accessDenied(Model model) {
         model.addAttribute("message", "You do not have permission to access this page.");
-        return "/errors/access-denied"; 
+        return "errors/access-denied";
     }
 }

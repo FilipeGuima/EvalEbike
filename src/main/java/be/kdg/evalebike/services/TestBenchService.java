@@ -72,4 +72,9 @@ public class TestBenchService {
     public void deleteBench(long benchId) {
         testBenchRepository.deleteById(benchId);
     }
+
+    public List<TestBench> findAllByWorkshopStatusInactive(long workshopId) {
+        return testBenchRepository.findAllByWorkshopWorkshopIdAndStatusInactive(workshopId);
+    }
+
 }

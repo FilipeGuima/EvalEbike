@@ -289,7 +289,7 @@ public class WorkShopOwnerController {
         model.addAttribute("workshopOwner", workshopOwnerService
                 .getWorkShopOwnerWithWorkShops(user.getUserId())
                 .orElseThrow(() -> new IllegalArgumentException("Workshop Owner not found")));
-        return "/userProfile";
+        return "userProfile";
     }
 
 }
