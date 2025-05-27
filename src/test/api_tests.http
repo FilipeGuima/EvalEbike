@@ -22,7 +22,7 @@ X-Api-Key: 91346abd-bec8-4e08-ab15-99ddb05906d4
 
 ### MY API CALLING RAOUL'S API
 
-POST http://localhost:8080/api/test
+POST http://localhost:8080/api/tests
 Accept: application/json
 Content-Type: application/json
 
@@ -33,12 +33,12 @@ Content-Type: application/json
 
 ### Retrieving test status
 
-GET http://localhost:8080/api/test/1/status
+GET http://localhost:8080/api/tests/1/status
 Accept: application/json
 
 ### Retrieving CSV
 
-GET http://localhost:8080/api/test/1/report
+GET http://localhost:8080/api/tests/1/report
 Accept: application/octet-stream
 
 ###

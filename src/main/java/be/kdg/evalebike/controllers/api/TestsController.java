@@ -3,6 +3,7 @@ package be.kdg.evalebike.controllers.api;
 import be.kdg.evalebike.controllers.api.dtos.PreTestDto;
 import be.kdg.evalebike.controllers.api.dtos.TestStatusResponseDto;
 import be.kdg.evalebike.domain.TestReport;
+import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.services.TestReportService;
 import be.kdg.evalebike.services.TestService;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -13,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 
 @RestController
-@RequestMapping("api/test")
+@RequestMapping("api/tests")
 public class TestsController {
     private final TestService testService;
     private final TestReportService testReportService;
@@ -45,6 +46,7 @@ public class TestsController {
 
             test.setTestReport(testReport);
             testService.addTest(test);
+            testService.updateTestStatus(preTestDto.testId(), TestStatus.STARTED);
 
             return response;
         } catch (Exception e) {
@@ -75,7 +77,21 @@ public class TestsController {
             return ResponseEntity.internalServerError().body("Error retrieving test status: " + e.getMessage());
 
         }
+    }
 
+    @PatchMapping("{id}/comments")
+    public ResponseEntity<String> updateComments(@PathVariable Long id, @RequestBody String commentsJson) {
+        String comments = commentsJson.replaceAll("^\"|\"$", "");
+
+        TestReport testReport = testService.getTestWithReport(id).get().getTestReport();
+        if (comments.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("Comment must not be empty");
+        }
+        if(testReportService.updateComments(testReport.getReportId(),comments)){
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
 }

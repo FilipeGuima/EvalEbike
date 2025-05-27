@@ -21,6 +21,8 @@ public class EbikeModel {
     private int enginePowerMax;
     private int enginePowerNominal;
     private int motorTorque;
+    private double horizontalInclinationRange;
+    private double verticalInclinationRange;
 
     @OneToMany(mappedBy = "ebikeModel", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Ebike> ebikes;
@@ -148,4 +150,19 @@ public class EbikeModel {
         this.motorTorque = motorTorque;
     }
 
+    public double getHorizontalInclinationRange() {
+        return horizontalInclinationRange;
+    }
+
+    public void setHorizontalInclinationRange(double horizontalInclinationRange) {
+        this.horizontalInclinationRange = horizontalInclinationRange;
+    }
+
+    public double getVerticalInclinationRange() {
+        return verticalInclinationRange;
+    }
+
+    public void setVerticalInclinationRange(double verticalInclinationRange) {
+        this.verticalInclinationRange = verticalInclinationRange;
+    }
 }

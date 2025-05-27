@@ -21,7 +21,7 @@
     <div class="container mt-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="mb-4 text-center">Test Bench Results</h1>
-            <a href="#" th:href="@{/evaluation/1(eBikeId=${eBikeId}, testReportId=${testReportId})}" class="btn btn-primary">Previous Page</a>
+            <a href="#" th:href="@{/evaluation/report(eBikeId=${eBikeId}, testReportId=${testReportId})}" class="btn btn-primary">Previous Page</a>
 
         </div>
     </div>
@@ -33,7 +33,9 @@
                 <div class="col-lg-6">
                     <label for="measurements" class="form-label fw-semibold">Measurements</label>
                     <select id="measurements" class="form-select" multiple>
-                        <option th:each="m : ${bikeEval.measurementTypes}" th:text="${m}" th:value="${m}"></option>
+                        <option th:each="m, iterStat : ${bikeEval.measurementTypes}"
+                                th:value="${m}"
+                                th:text="${bikeEval.readableLabels[iterStat.index]}"></option>
                     </select>
                     <small class="text-muted">Hold Ctrl (or Cmd) to select multiple.</small>
                 </div>
