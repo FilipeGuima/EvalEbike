@@ -36,4 +36,8 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Long> {
             "WHERE w.workshopId IN :workshopIds")
     List<TestBench> findDetailedByWorkshopIds(@Param("workshopIds") List<Long> workshopIds);
 
-}
+    @Query("SELECT tb FROM TestBench tb " +
+            "JOIN FETCH tb.workshop " +
+            "WHERE tb.workshop.workshopId = :workshopId " +
+            "AND tb.benchStatus = 1")
+    List<TestBench> findAllByWorkshopWorkshopIdAndStatusInactive(@Param("workshopId") long workshopId);}

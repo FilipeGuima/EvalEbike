@@ -6,7 +6,7 @@
   <link href="/css/technician/preTestStyle.css" rel="stylesheet">
   <script defer src="/js/technician/preTestCheck.js" type="module"></script>
 </head>
-<body>
+<body th:attr="data-workshop-id=${workshop.getWorkshopId()}">
 <header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
 
 <div class="container mt-5">
@@ -26,6 +26,13 @@
         <label>Bike Search</label>
         <input type="text" class="form-control" id="bikeSearchInput" placeholder="Search for a bike..." required>
         <div id="bikeSearchDropdown" class="dropdown-menu" style="display:none;">
+        </div>
+      </div>
+      
+      <div class="mb-3">
+        <label>Bench Search</label>
+        <input type="text" class="form-control" id="benchSearchInput" placeholder="Search for a test bench..." required>
+        <div id="benchSearchDropdown" class="dropdown-menu" style="display:none;">
         </div>
       </div>
 
