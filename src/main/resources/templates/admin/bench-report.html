@@ -92,12 +92,31 @@
                 </thead>
                 <tbody>
                 <tr th:each="report : ${bench.getTestReports()}" class="clickable-row">
-                    <a href="#" th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}">
-                    <td th:text="${report.geteBike().getEbikeModel().getBrand()}">Carrera F12<br><small class="text-muted" th:text="'#' + ${report.geteBike().getChassisNumber()}">#123456</small></td>
-                    <td th:text="${report.getDate()}">17/02/2025</td>
-                    <td th:text="${report.getTechnician().getFirstName()} + ' ' + ${report.getTechnician().getLastName()}">Michael Lukyanov</td>
-                    <td th:text="${report.getTestReport().getType()}">96</td>
-                    </a>
+                <tr th:each="report : ${bench.getTestReports()}">
+                    <td>
+                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                           class="text-decoration-none text-dark d-block">
+                            <span th:text="${report.geteBike().getEbikeModel().getBrand()}">Carrera F12</span><br>
+                            <small class="text-muted" th:text="'#' + ${report.geteBike().getChassisNumber()}">#123456</small>
+                        </a>
+                    </td>
+                    <td>
+                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                           class="text-decoration-none text-dark d-block"
+                           th:text="${report.getDate()}">17/02/2025</a>
+                    </td>
+                    <td>
+                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                           class="text-decoration-none text-dark d-block"
+                           th:text="${report.getTechnician().getFirstName()} + ' ' + ${report.getTechnician().getLastName()}">Michael Lukyanov</a>
+                    </td>
+                    <td>
+                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                           class="text-decoration-none text-dark d-block"
+                           th:text="${report.getTestReport().getType()}">Type A</a>
+                    </td>
+                </tr>
+
                 </tr>
                 </tbody>
             </table>
