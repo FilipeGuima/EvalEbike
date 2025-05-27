@@ -1,5 +1,9 @@
 package be.kdg.evalebike.controllers.mvc;
 
+import be.kdg.evalebike.controllers.api.dtos.CustomerBikeDTO;
+import be.kdg.evalebike.controllers.api.dtos.CustomerDisplayDto;
+import be.kdg.evalebike.controllers.api.dtos.EbikeCustomerIdDto;
+import be.kdg.evalebike.controllers.api.dtos.EbikeIdDto;
 import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
@@ -32,7 +36,7 @@ public class TechnicianController {
         Technician technician = technicianService.getTechnicianById(1L).orElse(new Technician());
         model.addAttribute("Technician", technician);
         model.addAttribute("pages", "customers");
-        return "/technician/addCustomer";
+        return "technician/addCustomer";
     }
 
     @PostMapping("/customer")
@@ -48,6 +52,7 @@ public class TechnicianController {
         customer.setEmail(email);
         customer.setPhone(phone);
         customer.setAddress(address);
+        customer.setAuthorized(true);
 
         customerService.createCustomer(customer);
 
@@ -55,12 +60,12 @@ public class TechnicianController {
     }
 
     @GetMapping("/viewCustomer")
-    public String viewCustomers(Model model) {
-        List<Customer> customers = customerService.getAllCustomers();
+    public String viewCustomers(Model model, @AuthenticationPrincipal UserDetailsImpl user) {
+        List<CustomerDisplayDto> customers = customerService.findAllCustomersById(user.getUserId());
         model.addAttribute("customers", customers);
         model.addAttribute("pages", "customers");
         model.addAttribute("role", "technician");
-        return "/technician/yourCustomer";
+        return "technician/yourCustomer";
     }
 
     @GetMapping("/addBikes")
@@ -156,34 +161,31 @@ public class TechnicianController {
         model.addAttribute("technician", technician);
         model.addAttribute("pages", "profile");
 
-        return "/technician/profile";
+        return "technician/profile";
     }
 
-    @GetMapping("/user/{type}")
-    public String getCustomerProfile(@PathVariable String type,
-                                     @RequestParam Long userId,
+    @GetMapping("/customerProfile")
+    public String getCustomerProfile(@RequestParam Long userId,
                                      @AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
             return "redirect:/login";
         }
 
-
-
-        if (!type.equalsIgnoreCase("customer")) {
-            throw new IllegalArgumentException("Only customer type supported for technician access");
-        }
-
         model.addAttribute("headerRole", "technician");
 
-        var customer = customerService
-                .getCustomerWithEbikesById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Customer not found"));
-        model.addAttribute("customer", customer);
+        List<EbikeCustomerIdDto> ebikes = eBikeService.getEbikeByCustomerId(userId);
+        List <CustomerBikeDTO> customer = customerService .getCustomerWithEbikesByIdByCustomer(userId);
+
+        if (customer != null && !customer.isEmpty()) {
+            model.addAttribute("customer", customer.getFirst());
+            // model.addAttribute("allCustomerBikeData", customerBikeList);
+        } else {
+            model.addAttribute("customer", null); // Or an empty CustomerBikeDTO
+        }
+
         model.addAttribute("pages", "user-profile-customer");
-        model.addAttribute("ebikes", customer.getEbikes());
+        model.addAttribute("ebikes", ebikes);
 
-
-        return "/userProfile";
+        return "technician/technicianUserProfile";
     }
-
 }

@@ -39,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (response.ok) {
+            // Optionally update UI, reload page, or mark status
             modal.hide();
             location.reload();
         } else {

@@ -1,5 +1,6 @@
 package be.kdg.evalebike.repositories;
 
+import be.kdg.evalebike.domain.BenchStatus;
 import be.kdg.evalebike.domain.Test;
 import be.kdg.evalebike.domain.TestReport;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -24,4 +25,7 @@ public interface TestReportRepository extends JpaRepository<TestReport, Long> {
 
     long countByDateBetween(LocalDate start, LocalDate end);
 
+    long countByTest_TestBench_Workshop_Owner_UserId(Long workshopOwnerId);
+
+    List<TestReport> findAllByTest_TestBench_Workshop_Owner_UserId(Long workshopOwnerId);
 }

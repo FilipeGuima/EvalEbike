@@ -43,7 +43,7 @@ public class CustomerController {
         Map<Long, TestVersionViewModel> lastTestReports = new HashMap<>();
         for (EBikeViewModel bike : bikes) {
             ebikeService.getLastTestFromEbike(bike.ebikeId())
-                    .ifPresent(test -> lastTestReports.put(bike.ebikeId(), new TestVersionViewModel(test.getTestID(), test.getTechnician(), test.getTestReport().getTotalScore(), test.getDate(), test.getTestBench().getWorkshop())));
+                    .ifPresent(test -> lastTestReports.put(bike.ebikeId(), new TestVersionViewModel(test.getTestID(), test.getTechnician(), test.getDate(), test.getTestBench().getWorkshop())));
         }
 
         model.addAttribute("customer", customer.firstName() + " " + customer.lastName());
@@ -51,7 +51,7 @@ public class CustomerController {
         model.addAttribute("bikes", bikes);
         model.addAttribute("lastTestReports", lastTestReports);
 
-        return "/customer/bikes";
+        return "customer/bikes";
     }
 
     @GetMapping("/profile")
@@ -65,6 +65,6 @@ public class CustomerController {
         model.addAttribute("customer", customer);
         model.addAttribute("pages", "profile");
 
-        return "/customer/profile";
+        return "customer/profile";
     }
 }

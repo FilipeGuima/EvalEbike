@@ -1,8 +1,6 @@
 package be.kdg.evalebike.controllers.api;
 
-import be.kdg.evalebike.controllers.api.dtos.NewTestBenchDto;
-import be.kdg.evalebike.controllers.api.dtos.TestBenchMapper;
-import be.kdg.evalebike.controllers.api.dtos.TestBenchResponseDto;
+import be.kdg.evalebike.controllers.api.dtos.*;
 import be.kdg.evalebike.domain.BenchStatus;
 import be.kdg.evalebike.domain.TestBench;
 import be.kdg.evalebike.domain.WorkShop;
@@ -14,8 +12,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("api/testbenches")
+@RequestMapping("/api/testbenches")
 public class TestBenchesController {
     private final TestBenchService testBenchService;
     private final WorkshopService workshopService;
@@ -26,6 +26,21 @@ public class TestBenchesController {
         this.testBenchService = testBenchService;
         this.workshopService = workshopService;
         this.testBenchMapper = testBenchMapper;
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<TestBenchDto>> getAllTestBenchesForWorkshop(@RequestParam long workshopId) {
+        List<TestBench> testBenches = testBenchService.findAllByWorkshopStatusInactive(workshopId);
+        if (testBenches.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        List<TestBenchDto> dtoList = testBenches.stream()
+                .map(tb -> new TestBenchDto(
+                        tb.getSerialNumber(),
+                        tb.getWorkshop().getName()
+                ))
+                .toList();
+        return new ResponseEntity<>(dtoList, HttpStatus.OK);
     }
 
     @PostMapping()

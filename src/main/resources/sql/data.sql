@@ -6,7 +6,8 @@ VALUES
     (3, 'admin@example.com', 'Admin', 'User', '$2a$12$Ni1.DuO64EvbkDfJAVpyKe.Y4QbmDkadSQJp3AVXe1MvbhyxIRcfq', true),
     (4, 'customer1@example.com', 'Alice', 'Johnson', '$2a$12$3RmK/1nhJuL8M/F.4AKxfexXmOaMo4YGP2paorN9/2xlox2lptbmi', true),
     (5, 'workshop.owner@example.com', 'Bob', 'Brown', '$2a$12$K8D0WrwLq1WlJETb9XMiget7w/GTgas8aI3gvHGBlrXDAa/rkaxc.', true),
-    (6, 'technician1@example.com', 'Charlie', 'Davis', '$2a$12$hZbOqzk9wowrOWjqknKlb.ePragbvkRtbAj17cAjUxDNCmtc.BmCW', true);
+    (6, 'technician1@example.com', 'Charlie', 'Davis', '$2a$12$hZbOqzk9wowrOWjqknKlb.ePragbvkRtbAj17cAjUxDNCmtc.BmCW', true),
+    (7, 'technician2@example.com', 'Harry', 'Potter', '$2a$12$hZbOqzk9wowrOWjqknKlb.ePragbvkRtbAj17cAjUxDNCmtc.BmCW', true);
 
 -- Insert into admins
 INSERT INTO public.admins (user_id)
@@ -27,16 +28,29 @@ VALUES
 -- Insert into workshop
 INSERT INTO public.workshop (owner_user_id, location, name)
 VALUES
-    (5, '456 Elm St, Springfield', 'Bob''s Bike Workshop');
+    (5, '456 Elm St, Springfield', 'Bob''s Bike Workshop'),
+    (5, 'Harry Potter lane 123', 'Not Bob''s Bike Workshop');
 
 -- Insert into technician
 INSERT INTO public.technician (user_id, training_date, workshop_workshop_id)
 VALUES
-    (6, '2023-01-15', 1);
+    (6, '2023-01-15', 1),
+    (7, '2023-01-15', 2);
 
 -- Insert into e_bike_model
-INSERT INTO public.e_bike_model (battery_capacity, battery_max_support, engine_power_max, engine_power_nominal, mileage, motor_torque, bike_size, brand, gear_type, model, motor_type, power_train)
-VALUES ( 5000, 100, 750, 500, 1000, 50, 'Large','Carrera', '10-speed', 'R 1000','Brushless', 'Mid-drive');
+INSERT INTO public.e_bike_model (battery_capacity, battery_max_support, engine_power_max, engine_power_nominal, mileage, motor_torque, bike_size, brand, gear_type, model, motor_type, power_train, horizontal_inclination_range, vertical_inclination_range)
+VALUES ( 5000, 100, 500, 500, 1000, 105, 'Large','Carrera', '10-speed', 'R 1000','Brushless', 'Mid-drive',2.5,5);
+
+INSERT INTO public.e_bike_model (
+    battery_capacity, battery_max_support, engine_power_max, engine_power_nominal,
+    mileage, motor_torque, bike_size, brand, gear_type, model, motor_type, power_train,
+    horizontal_inclination_range, vertical_inclination_range
+)
+VALUES (
+           6000, 120, 750, 700,
+           1200, 110, 'Medium', 'Specialized', '12-speed', 'Turbo Vado SL', 'Brushless', 'Rear-hub',
+           3.0, 6.0
+       );
 
 
 -- Insert into e_bike
@@ -44,10 +58,20 @@ INSERT INTO public.e_bike (chassis_number, registration_date, customer_user_id, 
 VALUES
     (5000,  '2022-05-01', 4, 1);
 
+-- Insert new e_bike for John Doe
+INSERT INTO public.e_bike (
+    chassis_number, registration_date, customer_user_id, ebike_model_ebike_model_id
+)
+VALUES (
+           5001, '2025-05-25', 1, 2
+       );
+
 -- Insert into test_bench
 INSERT INTO public.test_bench (bench_status, creation_date, workshop_workshop_id)
 VALUES
-    (0, '2023-10-01', 1);
+    (0, '2023-10-01', 1),
+    (1, '2023-12-12', 1),
+    (1, '2024-12-12', 2);
 
 INSERT INTO public.components (
     tyres, bell, crank, electric_cabling, frame, handles, chain, pedals, reflectors,
@@ -67,8 +91,8 @@ INSERT INTO public.test (date, pre_test, e_bike_ebike_id, technician_user_id, te
 VALUES ('2025-03-31', true, 1, 6, 1, 1, 'COMPLETED',1);
 
 
-INSERT INTO public.test_report (date, pre_test, total_score, report_id, test_test_id, comments, generated_id, type)
-VALUES ('2025-03-31', true, 90, 1, 1, null, '2ba31bce-7fc1-45e0-a822-ad7c95f6fb4a', 'FAST');
+INSERT INTO public.test_report (date, pre_test, report_id, test_test_id, comments, generated_id, type)
+VALUES ('2025-03-31', true, 1, 1, null, '2ba31bce-7fc1-45e0-a822-ad7c95f6fb4a', 'FAST');
 
 
 INSERT INTO public.bike_evaluation (assistance_level, battery_capacity, battery_current, battery_temperature_celsius, battery_voltage, bike_wheel_speed_kmh, cadence_rpm, charge_status, engine_power_watt, engine_rpm, horizontal_inclination, load_celln, load_power, rol_hz, roll_torque, status_plug, torque_crank_nm, vertical_inclination, wheel_power_watt, bike_evaluationid, test_report_report_id, time_stamp) VALUES (4, 86.304214, 19, 53, 41, 22.27482, 81, 0, 400, 1478, 50.31403, 125, 37, 2707.531, 100, false, 1.6181464, -8.70411, 200, 1, 1, '2025-03-31T14:36:44.197');

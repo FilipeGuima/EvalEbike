@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Profile</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+
+<div class="container mt-4">
+    <h2>Customer Profile</h2> <div class="card mt-3 p-4">
+    <div th:if="${customer != null}">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>First Name:</strong></p>
+                <p><strong>Last Name:</strong></p>
+                <p><strong>Email:</strong></p>
+                <p><strong>Address:</strong></p>
+                <p><strong>Phone:</strong></p>
+                <p><strong>Ebikes:</strong></p>
+            </div>
+            <div class="col-md-6">
+                <p th:text="${customer.firstName}"></p>
+                <p th:text="${customer.lastName}"></p>
+                <p th:text="${customer.email}"></p>
+                <p th:text="${customer.address}"></p>
+                <p th:text="${customer.phone}"></p>
+                <div th:if="${not #lists.isEmpty(ebikes)}">
+                    <ul>
+                        <li th:each="bike : ${ebikes}">
+                            <span th:text="${'Chassis: ' + bike.chassisNumber + ', Produced: ' + (bike.registrationDate != null ? #temporals.format(bike.registrationDate, 'yyyy-MM-dd') : 'N/A')}"></span>
+                        </li>
+                    </ul>
+                </div>
+                <div th:unless="${not #lists.isEmpty(ebikes)}">
+                    <p>No ebikes assigned to this customer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:unless="${customer != null}">
+        <p>Customer details not found.</p>
+        <p>No ebikes found for this customer.</p>
+    </div>
+</div>
+</div>
+
+</body>
+</html>
