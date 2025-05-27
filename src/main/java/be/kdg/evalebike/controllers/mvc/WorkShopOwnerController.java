@@ -2,6 +2,7 @@ package be.kdg.evalebike.controllers.mvc;
 
 import be.kdg.evalebike.controllers.api.dtos.EbikeDto;
 import be.kdg.evalebike.controllers.api.dtos.EbikeIdDto;
+import be.kdg.evalebike.controllers.mvc.viewmodels.AdminViewModel;
 import be.kdg.evalebike.controllers.mvc.viewmodels.WorkshopOwnerViewModel;
 import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
@@ -291,5 +292,31 @@ public class WorkShopOwnerController {
                 .orElseThrow(() -> new IllegalArgumentException("Workshop Owner not found")));
         return "userProfile";
     }
+
+
+    @GetMapping("/benches/{benchID}")
+    public String getBenchReport(@AuthenticationPrincipal UserDetailsImpl user, Model model, @PathVariable Long benchID) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+        WorkshopOwnerViewModel workshopOwner = workshopOwnerService.getWorkshopOwnerByUserId(user.getUserId())
+                .map(owner -> new WorkshopOwnerViewModel(owner.getUserId(), owner.getFirstName(), owner.getLastName()))
+                .orElseThrow();
+
+        TestBench testBench = testBenchService.getBenchWithComponents(benchID).orElseThrow(() -> new IllegalArgumentException("Bench not found"));
+        model.addAttribute("bench", testBench);
+
+        //Test that have failed
+        model.addAttribute("failedTests", testBenchService.getFailedTests(testBench.getSerialNumber()));
+        model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
+        model.addAttribute("pages", "benches");
+        model.addAttribute("numberBenches", testBenchService.getTestBenchesByWorkshopOwnerId(workshopOwner.id()).size());
+        model.addAttribute("numberActiveBenches", testBenchService.getTestBenchesByWorkshopOwnerIdActive(workshopOwner.id()).size());
+
+        model.addAttribute("benches", testBenchService.getTestBenchesByWorkshopOwnerId(workshopOwner.id()));
+
+        return "workShopOwner/workShopOwnerReportBench";
+    }
+
 
 }
