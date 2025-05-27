@@ -57,4 +57,9 @@ public class WorkshopOwnerService {
     public long countEbikeByCustomerId(Long userId) {
         return workshopOwnerRepository.countCustomersByWorkshopOwnerId(userId);
     }
+
+    @Transactional
+    public void deleteWorkshopOwner(Long workshopOwnerId) {
+        workshopOwnerRepository.deleteById(workshopOwnerId);
+    }
 }

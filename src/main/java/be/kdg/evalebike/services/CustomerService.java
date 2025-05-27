@@ -58,6 +58,7 @@ public class CustomerService {
 //        }).orElseThrow(() -> new RuntimeException("Customer not found"));
 //    }
 
+    @Transactional
     public void deleteCustomer(Long id) {
         customerRepository.deleteById(id);
     }

@@ -64,4 +64,12 @@ public class TestBenchService {
         testBench.setBenchStatus(BenchStatus.INACTIVE);
         testBenchRepository.save(testBench);
     }
+
+//    public void rejectBench(long benchId) {
+//
+//    }
+
+    public void deleteBench(long benchId) {
+        testBenchRepository.deleteById(benchId);
+    }
 }

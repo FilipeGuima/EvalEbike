@@ -79,4 +79,7 @@ public class TestBench {
     public void setTestReports(List<Test> testReports) {
         this.testReports = testReports;
     }
+
+    public void setTechnician(Object o) {
+    }
 }

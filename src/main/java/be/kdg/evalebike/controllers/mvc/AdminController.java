@@ -10,10 +10,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -265,4 +262,35 @@ public class AdminController {
         }
 
     }
+
+    @PostMapping("/deleteWorkshopOwner")
+    public String deleteWorkshopOwner(@RequestParam Long workshopOwnerId) {
+        workshopOwnerService.deleteWorkshopOwner(workshopOwnerId);
+        return "redirect:/admin/users";
+    }
+
+    @PostMapping("/deleteTechnician")
+    public String deleteTechnician(@RequestParam Long technicianId) {
+        technicianService.deleteTechnician(technicianId);
+        return "redirect:/admin/users";
+    }
+
+    @PostMapping("/deleteCustomer")
+    public String deleteCustomer(@RequestParam Long customerId) {
+        customerService.deleteCustomer(customerId);
+        return "redirect:/admin/users";
+    }
+
+    @PostMapping("/deleteWorkshop")
+    public String deleteWorkshop(@RequestParam Long workshopId) {
+        workshopService.deleteWorkshop(workshopId);
+        return "redirect:/admin/workshops";
+    }
+
+    @PostMapping("/deleteActiveBench")
+    public String deleteBench(@RequestParam Long activeBenchId) {
+        testBenchService.deleteBench(activeBenchId);
+        return "redirect:/admin/benches";
+    }
+
 }
