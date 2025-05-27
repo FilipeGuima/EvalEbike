@@ -96,7 +96,7 @@ deploy:
     - ssh student@$EVALEBIKESERVER "mkdir -p /home/student/nginx/templates"
 
     # Copy nginx templates to the server
-    - scp -r ./nginx/templates student@$EVALEBIKESERVER:/home/student/nginx/
+    - scp -r ./nginx/templates student@$EVALEBIKESERVER:/home/student/nginx/templates
 
     # Copy the docker-compose file to the remote server
     - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
