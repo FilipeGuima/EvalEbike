@@ -2,6 +2,7 @@ package be.kdg.evalebike.controllers.mvc;
 
 import be.kdg.evalebike.controllers.mvc.viewmodels.AdminViewModel;
 import be.kdg.evalebike.domain.BenchStatus;
+import be.kdg.evalebike.domain.TestBench;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -10,10 +11,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -194,7 +192,7 @@ public class AdminController {
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        return "admin/users/approveTechnician";
+        return "/admin/users/approveTechnician";
     }
 
     @GetMapping("/approveworkshopowner")
@@ -265,4 +263,60 @@ public class AdminController {
         }
 
     }
+
+    @PostMapping("/deleteWorkshopOwner")
+    public String deleteWorkshopOwner(@RequestParam Long workshopOwnerId) {
+        workshopOwnerService.deleteWorkshopOwner(workshopOwnerId);
+        return "redirect:/admin/users";
+    }
+
+    @PostMapping("/deleteTechnician")
+    public String deleteTechnician(@RequestParam Long technicianId) {
+        technicianService.deleteTechnician(technicianId);
+        return "redirect:/admin/users";
+    }
+
+    @PostMapping("/deleteCustomer")
+    public String deleteCustomer(@RequestParam Long customerId) {
+        customerService.deleteCustomer(customerId);
+        return "redirect:/admin/users";
+    }
+
+    @PostMapping("/deleteWorkshop")
+    public String deleteWorkshop(@RequestParam Long workshopId) {
+        workshopService.deleteWorkshop(workshopId);
+        return "redirect:/admin/workshops";
+    }
+
+    @PostMapping("/deleteActiveBench")
+    public String deleteBench(@RequestParam Long activeBenchId) {
+        testBenchService.deleteBench(activeBenchId);
+        return "redirect:/admin/benches";
+    }
+
+
+    @GetMapping("/benches/{benchID}")
+    public String getBenchReport(@AuthenticationPrincipal UserDetailsImpl user, Model model, @PathVariable Long benchID) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
+                adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+
+        TestBench testBench = testBenchService.getBenchWithComponents(benchID).orElseThrow(() -> new IllegalArgumentException("Bench not found"));
+        model.addAttribute("bench", testBench);
+
+        //Test that have failed
+        model.addAttribute("failedTests", testBenchService.getFailedTests(testBench.getSerialNumber()));
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
+        model.addAttribute("pages", "benches");
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
+
+        model.addAttribute("benches", testBenchService.getAllBenches());
+
+        return "admin/bench-report";
+    }
+
 }

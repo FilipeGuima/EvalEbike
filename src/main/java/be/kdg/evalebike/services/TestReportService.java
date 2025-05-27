@@ -5,6 +5,7 @@ import be.kdg.evalebike.domain.TestBench;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.repositories.BikeEvaluationRepository;
+import be.kdg.evalebike.repositories.TestBenchRepository;
 import be.kdg.evalebike.repositories.TestReportRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,12 +38,16 @@ public class TestReportService {
     private final TestService testService;
     private final TestReportRepository reportRepository;
     private final BikeEvaluationRepository bikeEvaluationRepository;
+    private final TestBenchService testBenchService;
+    private final TestBenchRepository testBenchRepository;
 
-    public TestReportService(RestTemplate restTemplate, TestService testService, TestReportRepository reportRepository, BikeEvaluationRepository bikeEvaluationRepository) {
+    public TestReportService(RestTemplate restTemplate, TestService testService, TestReportRepository reportRepository, BikeEvaluationRepository bikeEvaluationRepository, TestBenchService testBenchService, TestBenchRepository testBenchRepository) {
         this.restTemplate = restTemplate;
         this.testService = testService;
         this.reportRepository = reportRepository;
         this.bikeEvaluationRepository = bikeEvaluationRepository;
+        this.testBenchService = testBenchService;
+        this.testBenchRepository = testBenchRepository;
     }
 
     @Transactional
@@ -144,10 +149,33 @@ public class TestReportService {
                 ));
     }
 
+    public Map<String, Long> getTestsPerBenchAndId(long workshopOwnerId) {
+        List<TestReport> reports = reportRepository.findAllByTest_TestBench_Workshop_Owner_UserId(workshopOwnerId);
+        return reports.stream()
+                .collect(Collectors.groupingBy(
+                        r -> {
+                            TestBench bench = r.getTest().getTestBench();
+                            return bench.getWorkshop().getName() + " " + bench.getSerialNumber();
+                        },
+                        Collectors.counting()
+                ));
+    }
+
     @Transactional
     public String getTestsPerBenchJson() {
         try {
             Map<String, Long> testsPerBench = getTestsPerBench(); // your existing method
+            return new ObjectMapper().writeValueAsString(testsPerBench);
+        } catch (JsonProcessingException e) {
+            logger.error("Failed to serialize tests per bench", e);
+            return "{}";
+        }
+    }
+
+    @Transactional
+    public String getTestsPerBenchAndIdJson(long workshopOwnerId) {
+        try {
+            Map<String, Long> testsPerBench = getTestsPerBenchAndId(workshopOwnerId); // your existing method
             return new ObjectMapper().writeValueAsString(testsPerBench);
         } catch (JsonProcessingException e) {
             logger.error("Failed to serialize tests per bench", e);
@@ -178,6 +206,10 @@ public class TestReportService {
 
     public long countAllReports() {
         return reportRepository.count();
+    }
+
+    public long countAllReportsForWorkshopOwner(Long workshopOwnerId) {
+        return reportRepository.countByTest_TestBench_Workshop_Owner_UserId(workshopOwnerId);
     }
 
     public long countReportsLastMonth() {

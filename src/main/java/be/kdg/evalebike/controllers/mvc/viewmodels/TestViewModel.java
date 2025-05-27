@@ -18,6 +18,10 @@ public class TestViewModel {
 
     private TestStatus status;
 
+    private Long serialId;
+
+    private Long workshopId;
+
     public TestViewModel() {}
 
 
@@ -45,6 +49,22 @@ public class TestViewModel {
         this.testBenchId = testBenchId;
     }
 
+    public Long  getSerialId() {
+        return serialId;
+    }
+
+    public void setSerialId(Long serialId) {
+        this.serialId = serialId;
+    }
+
+
+    public Long getWorkshopId() {
+        return workshopId;
+    }
+
+    public void setWorkshopId(Long workshopId) {
+        this.workshopId = workshopId;
+    }
 
     public Long getTechnicianId() {
         return technicianId;

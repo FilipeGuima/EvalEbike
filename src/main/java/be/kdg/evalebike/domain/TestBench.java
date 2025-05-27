@@ -6,10 +6,11 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Table(name = "TestBench")
+@Table(name = "test_bench")
 public class TestBench {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "serial_number")
     private long serialNumber;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -77,5 +78,8 @@ public class TestBench {
 
     public void setTestReports(List<Test> testReports) {
         this.testReports = testReports;
+    }
+
+    public void setTechnician(Object o) {
     }
 }

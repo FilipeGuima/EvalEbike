@@ -18,4 +18,32 @@ public interface WorkshopOwnerRepository extends JpaRepository<WorkShopOwner, Lo
     where ws.userId = :id
 """)
     Optional<WorkShopOwner> findByIdWithWorkshops(@Param("id") long id);
+
+    @Query(value = """
+WITH OwnerWorkshops AS (
+    SELECT 
+        ws.workshop_id
+    FROM 
+        workshop ws
+    WHERE
+        ws.owner_user_id = :userId
+),
+    CustomerServiceByOwner AS (
+        SELECT DISTINCT 
+            eb.customer_user_id
+        FROM
+            test t 
+        JOIN 
+            e_bike eb ON t.e_bike_ebike_id = eb.ebike_id
+        JOIN 
+            technician tech ON t.technician_user_id = tech.user_id
+        JOIN
+        OwnerWorkshops ow ON tech.workshop_workshop_id = ow.workshop_id
+    )
+SELECT
+    count(DISTINCT cso.customer_user_id)
+FROM
+    CustomerServiceByOwner cso;
+""", nativeQuery = true)
+    long countCustomersByWorkshopOwnerId(@Param("userId") Long userId);
 }

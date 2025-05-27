@@ -24,7 +24,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="bench : ${benches}">
+            <tr th:each="bench : ${benches}" class="clickable-row" th:data-url="'/admin/benches/' + ${bench.serialNumber} + '#'">
 
                 <td>
                     <div class="d-flex align-items-center">
@@ -55,8 +55,6 @@
                     <span th:case="*" class="bg-danger badge rounded-pill" th:text="${bench.benchStatus.name()}"></span>
                 </span>
                 </td>
-
-
             </tr>
             </tbody>
         </table>

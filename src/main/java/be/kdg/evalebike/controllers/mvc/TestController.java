@@ -42,7 +42,7 @@ public class TestController {
     @GetMapping("/pre-check")
     public String getPreTestCheck(Model model, @AuthenticationPrincipal UserDetailsImpl userDetails) {
         Optional<Technician> technician = technicianService.findById(userDetails.getUserId());
-        
+
 
         TestViewModel test = new TestViewModel();
         test.setDate(LocalDate.now());

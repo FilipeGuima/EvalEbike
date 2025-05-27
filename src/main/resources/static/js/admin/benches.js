@@ -1,4 +1,4 @@
-import {token, header} from '../util/csrf.js'
+import { token, header } from '../util/csrf.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     const modal = new bootstrap.Modal(document.getElementById('benchModal'));
@@ -12,7 +12,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentSerialNumber = null;
 
     document.querySelectorAll('.open-bench-modal').forEach(button => {
-        button.addEventListener('click', () => {
+        button.addEventListener('click', (event) => {
+            event.stopPropagation(); // Prevent row redirection
+
             currentSerialNumber = button.getAttribute('data-serial');
             serialSpan.textContent = currentSerialNumber;
             workshopSpan.textContent = button.getAttribute('data-workshop');
@@ -39,9 +41,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (response.ok) {
             // Optionally update UI, reload page, or mark status
             modal.hide();
-            location.reload(); // Reload to see updated status
+            location.reload();
         } else {
             alert("Failed to accept bench.");
         }
+    });
+
+    document.querySelectorAll('.clickable-row').forEach(row => {
+        row.addEventListener('click', (event) => {
+            if (event.target.closest('button')) return;
+            const url = row.getAttribute('data-url');
+            if (url) window.location.href = url;
+        });
     });
 });

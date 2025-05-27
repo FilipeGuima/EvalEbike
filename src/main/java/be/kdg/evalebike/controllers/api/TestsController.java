@@ -62,7 +62,12 @@ public class TestsController {
 
             String testState = testService.testStatus(testReport.getGeneratedId());
 
-            return ResponseEntity.ok(new TestStatusResponseDto(testState, testReport.getReportId()));
+            return ResponseEntity.ok(new TestStatusResponseDto(
+                    testState,
+                    testReport.getReportId(),
+                    test.getTestBenchSerialNumber()
+            ));
+
         } catch (Exception e) {
             return ResponseEntity.internalServerError().build();
         }
