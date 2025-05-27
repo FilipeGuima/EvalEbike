@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const testReportId2 = selectedTestReportId2;
 
         if (testReportId1 && testReportId2) {
-            const url = `/evaluation/comparison?eBikeId1=${eBikeId1}&testReportId1=${testReportId1}&eBikeId2=${selectedBikeId}&testReportId2=${testReportId2}`;
+            const url = `/evaluation/comparison/report?eBikeId1=${eBikeId1}&testReportId1=${testReportId1}&eBikeId2=${selectedBikeId}&testReportId2=${testReportId2}`;
             window.location.href = url;
         }
     });

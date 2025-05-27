@@ -36,3 +36,8 @@
 .big-checkbox {
     transform: scale(1.5);
 }
+
+.content-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+}
