@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Bike Evaluation Report</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/technician/reportStyle.css">
+    <script type="module" src="/js/bikeEval/report.js" defer></script>
+</head>
+<body>
+
+<div class="container mt-4">
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="mb-0">Bike Evaluation Report</h1>
+            <div class="d-flex">
+                <button class="btn btn-secondary me-2" onclick="window.print()">Download PDF</button>
+                <a th:href="@{/bikes/{eBikeId}/reports(eBikeId=${eBike.ebikeId})}" class="btn btn-primary me-2">Go Back to Reports List</a>
+                <!-- <a href="#" th:href="@{/public/comparison/select(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-success text-light me-2">Compare Report</a>
+                <a href="#" th:href="@{/public/comparison/graph(eBikeId=${eBike.ebikeId}, testReportId=${testReport.reportId})}" class="btn btn-primary">See Graph</a> -->
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h5 class="mb-1">Total Score</h5>
+            <p class="fs-4 fw-bold text-primary"><span th:text="${#numbers.formatDecimal(evaluationReport.score, 1, 2)}"></span> / 100</p>
+        </div>
+        <div class="text-end">
+            <h5 class="mb-1">Date</h5>
+            <p class="fs-5 text-muted"><span th:text="${test.date}"></span></p>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6">
+
+            <div class="card">
+                <div class="card-header bg-primary text-white">Identification</div>
+                <div class="card-body">
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                        <tr><td><strong> Brand </strong></td><td th:text="${eBike.ebikeModel.brand}"></td></tr>
+                        <tr><td><strong> Model</strong></td><td th:text="${eBike.ebikeModel.model}"></td></tr>
+                        <tr><td><strong> Frame Number</strong></td><td th:text="${eBike.chassisNumber}"></td></tr>
+                        <tr><td><strong> Date of Registration</strong></td><td th:text="${eBike.registrationDate}"></td></tr>
+                        <tr><td><strong> Size</strong></td><td th:text="${eBike.ebikeModel.bikeSize}"></td></tr>
+                        <tr><td><strong> Mileage</strong></td><td th:text="${eBike.ebikeModel.mileage}"></td></tr>
+                        <tr><td><strong> Gear Type</strong></td><td th:text="${eBike.ebikeModel.gearType}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card mt-4 mb-5">
+                <div class="card-header bg-primary text-white">Visual Inspection</div>
+                <div class="card-body">
+
+                    <table class="table table-sm table-bordered text-center align-middle">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Component</th>
+                            <th class="status-col">--</th>
+                            <th class="status-col">-</th>
+                            <th class="status-col">&nbsp;</th>
+                            <th class="status-col">+</th>
+                            <th class="status-col">++</th>
+                            <th class="status-col">n/a</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="component : ${vIComponents}">
+                            <td class="text-start" th:text="${component[name]}"></td>
+                            <td th:text="${component['value'] == 'VERY_BAD' ? '✓' : ''}"></td>
+                            <td th:text="${component['value'] == 'BAD' ? '✓' : ''}"></td>
+                            <td th:text="${component['value'] == 'NEUTRAL' ? '✓' : ''}"></td>
+                            <td th:text="${component['value'] == 'GOOD' ? '✓' : ''}"></td>
+                            <td th:text="${component['value'] == 'VERY_GOOD' ? '✓' : ''}"></td>
+                            <td th:text="${component['value'] == 'NA' ? '✓' : ''}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered mb-4 w-auto">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Meaning</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr><td><strong>--</strong></td><td>Very bad, must be replaced</td></tr>
+                        <tr><td><strong>-</strong></td><td>Bad, replace in the near future</td></tr>
+                        <tr><td></td><td>Neutral</td></tr>
+                        <tr><td><strong>+</strong></td><td>Good condition with signs of use</td></tr>
+                        <tr><td><strong>++</strong></td><td>As good as new</td></tr>
+                        <tr><td><strong>n/a</strong></td><td>Not applicable</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <span>Technician Comments</span>
+                    <button id="editBtn" class="btn btn-sm btn-light">Edit</button>
+                </div>
+                <div class="card-body">
+                    <textarea id="commentText" class="form-control" rows="4" disabled th:text="${testReport.comments}"></textarea>
+                    <input type="hidden" id="testId" th:value="${test.testID}" />
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">Motor & Drive System Details</div>
+                <div class="card-body">
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                        <tr>
+                            <td><strong>Motor Type</strong></td>
+                            <td colspan="2"><span th:text="${eBike.ebikeModel.motorType}"></span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Drive Type</strong></td>
+                            <td colspan="2"><span th:text="${eBike.ebikeModel.powerTrain}"></span></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Battery Capacity</strong></td>
+                            <td><span th:text="${eBike.ebikeModel.batteryCapacity}"></span></td>
+                            <td>Wh</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max Support</strong></td>
+                            <td><span th:text="${eBike.ebikeModel.batteryMaxSupport}"></span></td>
+                            <td>%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max Motor Power</strong></td>
+                            <td><span th:text="${eBike.ebikeModel.enginePowerMax}"></span></td>
+                            <td>W</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nominal Motor Power</strong></td>
+                            <td><span th:text="${eBike.ebikeModel.enginePowerNominal}"></span></td>
+                            <td>W</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Motor Torque</strong></td>
+                            <td><span th:text="${eBike.ebikeModel.motorTorque}"></span></td>
+                            <td>Nm</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">'Max' Test Results</div>
+                <div class="card-body">
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                        <tr>
+                            <th></th>
+                            <th>Result</th>
+                            <th>Deviation</th>
+                            <th>Unit</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr><td>Max Motor Power</td><td><span th:text="${evaluationReport.maxEnginePower['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(evaluationReport.maxEnginePower['deviation'], 1, 2)}"></span>%</td><td>W</td></tr>
+                        <tr><td>Max Motor Torque</td><td><span th:text="${evaluationReport.maxTorque['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(evaluationReport.maxTorque['deviation'], 1, 2)}"></span>%</td><td>Nm</td></tr>
+                        <tr><td>Max Support</td><td><span th:text="${#numbers.formatDecimal(evaluationReport.maxSupport['result'], 1, 2)}"></span></td><td><span th:text="${#numbers.formatDecimal(evaluationReport.maxSupport['deviation'], 1, 2)}"></span>%</td><td>%</td></tr>
+                        <tr><td>Max Wheel Power</td><td><span th:text="${evaluationReport.maxWheelPower['result']}"></span></td><td><span th:text="${#numbers.formatDecimal(evaluationReport.maxWheelPower['deviation'], 1, 2)}"></span>%</td><td>W</td></tr>
+                        <tr><td ><strong>Score</strong></td><td colspan="2" class="text-center"><span th:text="${#numbers.formatDecimal(evaluationReport.score, 1, 2)}"></span></td><td>0–100</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">Nominal Load Test</div>
+                <div class="card-body">
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                        <tr>
+                            <th></th>
+                            <th>Result</th>
+                            <th>Unit</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr><td>Continuous Load</td><td><span th:text="${evaluationReport.continuousLoad}"></span></td><td>W</td></tr>
+                        <tr><td>Temperature Increase</td><td><span th:text="${evaluationReport.temperatureIncrease}"></span></td><td>°C</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">Battery Test (Max Power)</div>
+                <div class="card-body">
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                        <tr>
+                            <th></th>
+                            <th>Result</th>
+                            <th>Unit</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr><td>Available Capacity</td><td><span th:text="${#numbers.formatDecimal(evaluationReport.batteryTest['result'], 1, 2)}"></span></td><td>Wh</td></tr>
+                        <tr><td>Battery Health</td><td><span th:text="${#numbers.formatDecimal(evaluationReport.batteryTest['deviation'], 1, 2)}"></span></td><td>%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">Health Bearings</div>
+                <div class="card-body">
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                        <tr>
+                            <th></th>
+                            <th>Result</th>
+                            <th>Unit</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr><td>Horizontal Axis</td><td><span th:text="${evaluationReport.healthBearings['horizontal']}"></span></td><td></td></tr>
+                        <tr><td>Vertical Axis</td><td><span th:text="${evaluationReport.healthBearings['vertical']}"></span></td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card mt-4 mb-4 ">
+                <div class="card-header bg-primary text-white">Functional Performance</div>
+                <div class="card-body">
+                    <table class="table table-sm text-center table-bordered">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Component</th>
+                            <th class="status-col">-</th>
+                            <th class="status-col">+</th>
+                            <th class="status-col">n/a</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="componentStatus : ${fCComponents}">
+                            <td class="text-start" th:text="${componentStatus['name']}"></td>
+                            <td th:text="${componentStatus['value'] == 'BAD' ? '✓' : ''}"></td>
+                            <td th:text="${componentStatus['value'] == 'GOOD' ? '✓' : ''}"></td>
+                            <td th:text="${componentStatus['value'] == 'NA' ? '✓' : ''}"></td>
+                        </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

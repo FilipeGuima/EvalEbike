@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Bike Dashboard</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
     <link rel="stylesheet" href="/css/technician/dashStyle.css">
     <script src="/js/technician/bikes.js" defer></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="../../static/css/technician/dashStyle.css">
@@ -14,9 +16,8 @@
 <header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
 
 <div class="container mt-4">
-     <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
         <h1>Available bikes</h1>
-        <!-- Add Customer Button -->
         <a th:href="@{/technician/addBikes}" class="btn btn-primary">Add Bike</a>
     </div>
     <div class="table-responsive mt-3">
@@ -30,7 +31,7 @@
                 <th>Mileage</th>
                 <th></th>
                 <th>Status</th>
-            </tr>
+                <th>QR Code</th> </tr>
             </thead>
             <tbody>
             <tr th:each="bike, iterStat : ${bikes}"
@@ -47,27 +48,34 @@
                 <td th:text="${bike.ebikeModel.mileage} + 'km'">75rpm</td>
                 <td></td>
                 <td><span class="badge bg-success">Ready</span></td>
+
+                <td>
+                    <a th:href="@{/qr/bike/{bikeId}(bikeId=${bike.ebikeId})}"
+                       class="btn btn-outline-secondary btn-sm"
+                       target="_blank"
+                       onclick="event.stopPropagation();"
+                       title="Print QR Code for this bike's reports page">
+                        <i class="bi bi-qr-code"></i> Print QR
+                    </a>
+                </td>
             </tr>
             </tbody>
         </table>
 
-</div>
+    </div>
 
     <nav>
         <ul class="pagination justify-content-center">
-            <!-- Previous button -->
             <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
                 <a class="page-link" th:href="@{/technician/bikes(page=${currentPage - 1})}">Previous</a>
             </li>
 
-            <!--Page number buttons -->
             <li th:each="i : ${#numbers.sequence(1, totalPages)}"
                 th:classappend="${i == currentPage} ? 'active'"
                 class="page-item">
                 <a class="page-link" th:href="@{/technician/bikes(page=${i})}" th:text="${i}"></a>
             </li>
 
-            <!-- Next button -->
             <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
                 <a class="page-link" th:href="@{/technician/bikes(page=${currentPage + 1})}">Next</a>
             </li>

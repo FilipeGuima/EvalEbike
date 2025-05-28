@@ -3,6 +3,7 @@ package be.kdg.evalebike.services;
 import be.kdg.evalebike.controllers.mvc.TestController;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Test;
+import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.repositories.EBikeRepository;
 import be.kdg.evalebike.repositories.TestRepository;
@@ -22,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -106,4 +108,13 @@ public class TestService {
         return testRepository.findById(testId)
                 .orElseThrow(() -> new RuntimeException("Test not found with id: " + testId));
     }
+
+    public List<TestReport> getTestsByBikeId(Long bikeId) {
+        return testRepository.getTestsByEBikeId(bikeId);
+    }
+
+    public Optional<TestReport> getOptionalTestsByBikeId(Long bikeId) {
+        return testRepository.getOptionalTestsByEBikeId(bikeId);
+    }
+
 }

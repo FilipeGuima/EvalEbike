@@ -243,4 +243,8 @@ FROM
         eb.customer_user_id, eb.ebike_id;
 """, nativeQuery = true)
     List<EbikeCustomerIdDto> findEbikeByCustomerId(@Param("userId") Long userId);
+
+    @Query("SELECT e FROM Ebike e LEFT JOIN FETCH e.ebikeModel WHERE e.ebikeId = :ebikeId")
+    Optional<Ebike> findByIdWithEbikeModel(@Param("ebikeId") Long ebikeId);
+
 }

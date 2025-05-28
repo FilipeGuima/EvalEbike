@@ -80,4 +80,8 @@ public class EBikeService {
     public void deleteBike(Long ebikeId) {
         ebikeRepository.deleteById(ebikeId);
     }
+
+    public Optional<Ebike> getEbikeById(Long ebikeId) {
+        return ebikeRepository.findByIdWithEbikeModel(ebikeId);
+    }
 }
