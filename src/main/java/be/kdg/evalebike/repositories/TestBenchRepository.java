@@ -5,6 +5,7 @@ import be.kdg.evalebike.domain.TestBench;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.domain.WorkShop;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -99,4 +100,7 @@ WHERE t.bench_status = :benchStatus AND w.owner_user_id = :workshopWorkshopId;
 """)
     List<TestReport> findFailedTests(long benchId);
 
+    @Modifying
+    @Query("UPDATE Test t SET t.technician = NULL WHERE t.technician.userId = :technicianId")
+    void setTechnicianNullForTechnician(@Param("technicianId") Long technicianId);
 }

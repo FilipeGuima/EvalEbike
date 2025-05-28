@@ -6,6 +6,7 @@ import be.kdg.evalebike.controllers.api.dtos.EbikeIdDto;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Test;
 import be.kdg.evalebike.domain.TestReport;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import be.kdg.evalebike.repositories.EBikeRepository;
 
@@ -73,5 +74,10 @@ public class EBikeService {
 
     public List<EbikeCustomerIdDto> getEbikeByCustomerId(Long userId) {
         return ebikeRepository.findEbikeByCustomerId(userId);
+    }
+
+    @Transactional
+    public void deleteBike(Long ebikeId) {
+        ebikeRepository.deleteById(ebikeId);
     }
 }

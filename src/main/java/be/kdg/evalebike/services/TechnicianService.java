@@ -40,20 +40,19 @@ public class TechnicianService {
         return technicianRepository.findById(id);
     }
 
+
     @Transactional
     public void deleteTechnician(Long id) {
         Optional<Technician> technicianOptional = technicianRepository.findById(id);
 
         if (technicianOptional.isPresent()) {
             Technician technician = technicianOptional.get();
-            Set<TestBench> associatedTests = technician.getTests();
 
-            for (TestBench test : associatedTests) {
-                test.setTechnician(null);
-                testBenchRepository.save(test);
-            }
+            testBenchRepository.setTechnicianNullForTechnician(technician.getUserId());
 
-            technicianRepository.deleteById(id);
+            technicianRepository.delete(technician);
+        } else {
+            throw new IllegalArgumentException("Technician with ID " + id + " not found.");
         }
     }
 

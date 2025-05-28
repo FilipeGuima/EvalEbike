@@ -4,6 +4,7 @@ import be.kdg.evalebike.domain.BenchStatus;
 import be.kdg.evalebike.domain.TestBench;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.repositories.TestBenchRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import be.kdg.evalebike.domain.WorkShop;
 
@@ -75,6 +76,7 @@ public class TestBenchService {
 //
 //    }
 
+    @Transactional
     public void deleteBench(long benchId) {
         testBenchRepository.deleteById(benchId);
     }

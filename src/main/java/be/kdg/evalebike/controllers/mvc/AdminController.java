@@ -106,6 +106,7 @@ public class AdminController {
         model.addAttribute("workshops", workshopService.findAll());
 
         return "admin/workshop";
+
     }
 
     @GetMapping("/users")
@@ -285,13 +286,18 @@ public class AdminController {
     @PostMapping("/deleteWorkshop")
     public String deleteWorkshop(@RequestParam Long workshopId) {
         workshopService.deleteWorkshop(workshopId);
-        return "redirect:/admin/workshops";
+        return "redirect:/admin/workshop";
     }
 
     @PostMapping("/deleteActiveBench")
     public String deleteBench(@RequestParam Long activeBenchId) {
         testBenchService.deleteBench(activeBenchId);
-        return "redirect:/admin/benches";
+        return "redirect:/admin/active-benches";
+    }
+    @PostMapping("/deleteBike")
+    public String deleteBike(@RequestParam Long bikeId) {
+        ebikeService.deleteBike(bikeId);
+        return "redirect:/admin/bikes";
     }
 
 
