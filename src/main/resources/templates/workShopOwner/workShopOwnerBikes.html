@@ -1,40 +1,51 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Bikes</title>
+    <title>E-Bikes - Workshop Owner</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <link rel="stylesheet" href="/css/technician/dashStyle.css">
+    <script src="/js/technician/bikes.js" defer></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerWorkshopOwner(${pages}, ${workshopOwner}, ${numberBenches}, ${numberActiveBenches})}"></header>
 
-<div class="container-fluid px-4">
-    <div class="card mb-4">
-        <div class="card-header">
-            <i class="fas fa-bicycle me-1"></i>
-            E-Bikes
-        </div>
-        <div class="card-body">
-                <table class="table table-striped table-hover table-bordered">
-                    <thead>
-                    <tr>
-                        <th>Bike ID</th>
-                        <th>Brand</th>
-                        <th>Model</th>
-                        <th>Chassis Number</th>
-                        <th>Customer User ID</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="EbikeIdDto : ${ebike}">
-                        <td th:text="${EbikeIdDto.ebikeId}"></td>
-                        <td th:text="${EbikeIdDto.brand}"></td>
-                        <td th:text="${EbikeIdDto.model}"></td>
-                        <td th:text="${EbikeIdDto.chassisNumber}"></td>
-                        <td th:text="${EbikeIdDto.customerUserId}"></td>
-                    </tr>
-                    </tbody>
-                </table>
-        </div>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>E-Bikes</h1>
+    </div>
+
+    <div class="table-responsive mt-3">
+        <table class="table table-hover">
+            <thead class="table-light">
+            <tr>
+                <th>Bike</th>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Chassis Number</th>
+                <th>Customer User ID</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="ebikeDto, iterStat : ${ebike}"
+                class="bike-row"
+                th:data-bike-id="${ebikeDto.ebikeId}"
+                style="cursor: pointer;">
+                <td>
+                    <span class="bi bi-bicycle" style="margin-right: 5px;"></span>
+                    <span th:text="'Bike ' + ${iterStat.count}"></span>
+                    <br>
+                    <small th:text="'#' + ${ebikeDto.ebikeId}"></small>
+                </td>
+                <td th:text="${ebikeDto.brand}"></td>
+                <td th:text="${ebikeDto.model}"></td>
+                <td th:text="${ebikeDto.chassisNumber}"></td>
+                <td th:text="${ebikeDto.customerUserId}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(ebike)}">
+                <td colspan="5" class="text-center">No bikes found.</td>
+            </tr>
+            </tbody>
+        </table>
     </div>
 </div>
 </body>

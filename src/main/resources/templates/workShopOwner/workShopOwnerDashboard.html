@@ -20,7 +20,7 @@
         <!-- Metrics -->
         <div class="col-md-3">
             <div class="card p-3">
-                <h5>Monthly Use</h5>
+                <h5>Total amount of Tests</h5>
                 <p class="fs-3">
                     <span th:text="${thisMonthUse}">0</span>
 <!--                    <span th:class="'text-' + (${thisMonthUse} >= ${lastMonthUse} ? 'success' : 'danger')"-->
@@ -34,7 +34,7 @@
         <div class="col-md-3">
             <div class="card p-3">
                 <!--                dummy data for now-->
-                <h5>New Customers</h5>
+                <h5>Total amount of Customers</h5>
                 <p class="fs-3"><span th:text="${new_customers}"></span>
 <!--                    <span class="text-danger">-1.2%</span>-->
                 </p>
@@ -49,7 +49,7 @@
 <!--        </div>-->
         <div class="col-md-3">
             <div class="card p-3">
-                <h5>Total Processed Bicycles</h5>
+                <h5>Total amount of Bikes</h5>
                 <p class="fs-3" th:text="${totalProcessedBikes}">0</p>
 
 <!--                <p th:class="'text-' + (${monthlyBikeDiff} >= 0 ? 'success' : 'danger')"-->
