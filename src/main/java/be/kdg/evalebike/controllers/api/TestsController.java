@@ -35,7 +35,14 @@ public class TestsController {
             testReport.setDate(LocalDate.now());
             testReport.setType(preTestDto.type());
 
+
             String responseBody = response.getBody();
+
+            if (responseBody == null || responseBody.isBlank()) {
+                testService.logTestError(preTestDto.testId(), "Test started but no response body was returned.");
+                testService.updateTestStatus(preTestDto.testId(), TestStatus.FAILED);
+                return ResponseEntity.internalServerError().body("Test failed: no report data returned.");
+            }
             ObjectMapper objectMapper = new ObjectMapper();
             JsonNode jsonNode = objectMapper.readTree(responseBody);
             String newTestId = jsonNode.get("id").asText();
@@ -50,6 +57,8 @@ public class TestsController {
 
             return response;
         } catch (Exception e) {
+            testService.logTestError(preTestDto.testId(), e.getMessage());
+            testService.updateTestStatus(preTestDto.testId(), TestStatus.FAILED);
             return ResponseEntity.internalServerError().body("Error starting test: " + e.getMessage());
         }
     }

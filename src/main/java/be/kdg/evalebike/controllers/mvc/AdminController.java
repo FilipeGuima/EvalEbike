@@ -27,10 +27,12 @@ public class AdminController {
     private final TechnicianService technicianService;
     private final CustomerService customerService;
     private final TestReportService testReportService;
+    private final TestService testService;
     private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(AdminController.class);
 
 
-    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, EBikeService ebikeService, TestBenchService testBenchService, TechnicianService technicianService, CustomerService customerService, TestReportService testReportService) {
+
+    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, EBikeService ebikeService, TestBenchService testBenchService, TechnicianService technicianService, CustomerService customerService, TestReportService testReportService, TestService testService) {
         this.adminService = adminService;
         this.workshopService = workshopService;
         this.workshopOwnerService = workshopOwnerService;
@@ -39,6 +41,8 @@ public class AdminController {
         this.technicianService = technicianService;
         this.customerService = customerService;
         this.testReportService = testReportService;
+        this.testService = testService;
+
     }
 
     @GetMapping
@@ -57,6 +61,8 @@ public class AdminController {
         model.addAttribute("newBenches", testBenchService.getBenchesByStatus(BenchStatus.WAITING_APPROVAL));
 
         model.addAttribute("testsPerBenchJson", testReportService.getTestsPerBenchJson());
+        model.addAttribute("testErrors", testService.getAllTestErrors());
+
 
         Map<String, Long> uptimeStats = new HashMap<>();
         for (BenchStatus status : BenchStatus.values()) {

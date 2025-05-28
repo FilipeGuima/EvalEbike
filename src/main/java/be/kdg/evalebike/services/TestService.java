@@ -21,15 +21,21 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class TestService {
     private final TestRepository testRepository;
     private final RestTemplate restTemplate;
     private final Logger logger = LoggerFactory.getLogger(TestService.class);
+    private final Map<Long, ErrorDetails> testErrors = new HashMap<>();
+    public record ErrorDetails(String message, LocalDateTime date) {}
+
+
 
     public TestService(TestRepository testRepository,  RestTemplate restTemplate) {
         this.testRepository = testRepository;
@@ -105,5 +111,13 @@ public class TestService {
     public Test getTestById(Long testId) {
         return testRepository.findById(testId)
                 .orElseThrow(() -> new RuntimeException("Test not found with id: " + testId));
+    }
+
+    public void logTestError(Long testId, String message) {
+        testErrors.put(testId, new ErrorDetails(message, LocalDateTime.now()));
+    }
+
+    public Map<Long, ErrorDetails> getAllTestErrors() {
+        return testErrors;
     }
 }

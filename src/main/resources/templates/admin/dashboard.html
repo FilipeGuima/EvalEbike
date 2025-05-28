@@ -79,26 +79,20 @@
         <!-- Error Log -->
         <div class="col-md-6">
             <div class="card p-3">
-                <!--                dummy data for now as error is for sprint 4-->
                 <h5>Error Log</h5>
                 <table class="table">
-                    <thead>
-                    <tr>
-                        <th>Error Code</th>
-                        <th>Work Bench</th>
-                        <th>Error Message</th>
-                    </tr>
-                    </thead>
                     <tbody>
-                    <tr>
-                        <td class="text-warning">⚠ Error 204</td>
-                        <td>E-bis 1</td>
-                        <td>Tire Pressure is low</td>
+                    <tr th:each="errorEntry : ${testErrors}" th:if="${!testErrors.isEmpty()}">
+                        <td th:class="${#strings.contains(errorEntry.value, 'no response') ? 'text-danger' : 'text-warning'}">
+                            <span th:text="${#strings.contains(errorEntry.value, 'no response') ? '⛔ Error' : '⚠ Error'} + ' #' + ${errorEntry.key}"></span>
+                        </td>
+                        <td th:text="'Workbench ' + ${errorEntry.key}"></td>
+                        <td th:text="${errorEntry.value}"></td>
+                        <td th:text="${errorEntry.value.message}"></td>
+                        <td th:text="${#temporals.format(errorEntry.value.date, 'yyyy-MM-dd HH:mm')}"></td>
                     </tr>
-                    <tr>
-                        <td class="text-danger">⛔ Error 107</td>
-                        <td>E-bis 2</td>
-                        <td>Battery temp. exceeds limit</td>
+                    <tr th:if="${testErrors.isEmpty()}">
+                        <td colspan="3" class="text-center text-success">✔ No errors</td>
                     </tr>
                     </tbody>
                 </table>
