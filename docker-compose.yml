@@ -49,7 +49,7 @@ services:
       - "443:443"
     volumes:
       - ./nginx/templates:/etc/nginx/templates
-      - /home/student/certs:/etc/letsencrypt/live/evalebikeproject.duckdns.org:ro
+      - /home/student/certs:/etc/letsencrypt
     environment:
       - SERV_ADDR=evalebikeproject.duckdns.org
     depends_on:
