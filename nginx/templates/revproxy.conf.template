@@ -1,6 +1,7 @@
+phchevico@PhilipePC:~/deploymentScripts/deployment/reverseProxy$ cat revproxy.conf.template
 server {
     listen 80;
-    server_name $SERV_ADDR;
+    server_name evalebikeproject.duckdns.org;
 
     location / {
         return 301 https://$host$request_uri;
@@ -9,10 +10,10 @@ server {
 
 server {
     listen 443 ssl;
-    server_name $SERV_ADDR;
+    server_name evalebikeproject.duckdns.org;
 
-    ssl_certificate /etc/letsencrypt/live/$SERV_ADDR/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/$SERV_ADDR/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/evalebikeproject.duckdns.org/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/evalebikeproject.duckdns.org/privkey.pem;
 
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers on;
@@ -40,4 +41,5 @@ server {
         # sub_filter_types *;
 
     }
+
 }
