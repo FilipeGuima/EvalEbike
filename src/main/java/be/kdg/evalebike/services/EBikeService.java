@@ -10,8 +10,11 @@ import org.springframework.stereotype.Service;
 import be.kdg.evalebike.repositories.EBikeRepository;
 
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class EBikeService {
@@ -32,6 +35,23 @@ public class EBikeService {
     public List<Ebike> getAllEBikesWithEBikeModelAndTests() {
         return ebikeRepository.findAllByEbikeModelAndTests();
     }
+
+    public List<Ebike> getAllEBikesWithEBikeModel() {
+        List<Ebike> bikes = ebikeRepository.findAllByEbikeModel();
+
+        for (Ebike bike : bikes) {
+            if (bike.getTests() != null) {
+                bike.setTests(
+                        bike.getTests().stream()
+                                .sorted(Comparator.comparing(Test::getDate).reversed())
+                                .toList()
+                );
+            }
+        }
+
+        return bikes;
+    }
+
 
     public List<Ebike> getAllEbikes() {
         return ebikeRepository.findAll();}

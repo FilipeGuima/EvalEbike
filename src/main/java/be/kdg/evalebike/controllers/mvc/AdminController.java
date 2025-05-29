@@ -3,6 +3,8 @@ package be.kdg.evalebike.controllers.mvc;
 import be.kdg.evalebike.controllers.mvc.viewmodels.AdminViewModel;
 import be.kdg.evalebike.domain.BenchStatus;
 import be.kdg.evalebike.domain.TestBench;
+import be.kdg.evalebike.domain.Ebike;
+import be.kdg.evalebike.domain.Test;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -15,6 +17,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Comparator;
 
 @Controller
 @RequestMapping("/admin")
@@ -156,12 +161,35 @@ public class AdminController {
     }
 
     @GetMapping("/bikes")
-    public String getBikes(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+    public String getBikes(@RequestParam(defaultValue = "1") int page, @AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
             return "redirect:/login";
         }
         AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
                 adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+
+        List<Ebike> bikes = ebikeService.getAllEBikesWithEBikeModel();
+        Map<Long, Test> latestTests = new HashMap<>();
+
+        for (Ebike bike : bikes) {
+            if (bike.getTests() != null && !bike.getTests().isEmpty()) {
+                List<Test> sortedTests = new ArrayList<>(bike.getTests());
+                sortedTests.sort(Comparator.comparing(Test::getDate).reversed());
+                latestTests.put(bike.getEbikeId(), sortedTests.get(0));
+            }
+        }
+
+        int pageSize = 10;
+        long totalBikes = bikes.size();
+        int totalPages = (int) Math.ceil((double) totalBikes / pageSize);
+
+        if (page < 1) page = 1;
+        if (page > totalPages) page = totalPages;
+
+        int fromIndex = (page - 1) * pageSize;
+        int toIndex = Math.min(fromIndex + pageSize, bikes.size());
+
+        List<Ebike> paginatedBikes = bikes.subList(fromIndex, toIndex);
         model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "bikes");
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());

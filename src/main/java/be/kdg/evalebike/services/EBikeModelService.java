@@ -48,4 +48,9 @@ public class EBikeModelService {
         return ebikeModelRepository.findByEbikeModelId(brandId);
     }
 
+    public EbikeModel createEbikeModel(EbikeModel ebikeModel) {
+        return ebikeModelRepository.save(ebikeModel);
+    }
+
+
 }
