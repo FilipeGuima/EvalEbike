@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -51,6 +52,7 @@ public class TestService {
 
     @Transactional
     public ResponseEntity<String> startTest(long testId, String testName) {
+
         String apiUrl = "https://testbench.raoul.dev/api/test";
 
         HttpHeaders headers = new HttpHeaders();
@@ -78,6 +80,7 @@ public class TestService {
 
         HttpEntity<String> requestEntity = new HttpEntity<String>(jsonRequestBody, headers);
         return restTemplate.exchange(apiUrl, HttpMethod.POST, requestEntity, String.class);
+//        return ResponseEntity.ok(""); // returning an empty body to test Exception
     }
 
     public String testStatus(String testId) {
@@ -120,4 +123,22 @@ public class TestService {
     public Map<Long, ErrorDetails> getAllTestErrors() {
         return testErrors;
     }
+
+    public long countErrorsThisMonth() {
+        return testErrors.values().stream()
+                .filter(error -> error.date().getMonth() == LocalDate.now().getMonth()
+                        && error.date().getYear() == LocalDate.now().getYear())
+                .count();
+    }
+
+    public long countErrorsLastMonth() {
+        LocalDate now = LocalDate.now();
+        LocalDate lastMonth = now.minusMonths(1);
+
+        return testErrors.values().stream()
+                .filter(error -> error.date().getMonth() == lastMonth.getMonth()
+                        && error.date().getYear() == lastMonth.getYear())
+                .count();
+    }
+
 }

@@ -51,6 +51,10 @@ public interface CustomerRepository extends JpaRepository <Customer, Long> {
     List<CustomerBikeDTO> findByIdWithEbikesByCustomer(@Param("userId") Long userId);
 
 
+    @Query("SELECT COUNT(c.userId) FROM Customer c")
+    long countAllCustomersById();
+
+
     @Query(value = """
     SELECT DISTINCT
         u.user_id,
@@ -70,6 +74,7 @@ public interface CustomerRepository extends JpaRepository <Customer, Long> {
         t.technician_user_id = :userId;
 """, nativeQuery = true)
     List<CustomerDisplayDto> findAllByTechnicianId(Long userId);
+
 
 
 }

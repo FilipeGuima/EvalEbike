@@ -85,6 +85,27 @@ public class AdminController {
         } else {
             percentage = 100.0;
         }
+        double usagePercentage;
+        if (lastMonthUse == 0 && thisMonthUse == 0) {
+            usagePercentage = 0.0;
+        } else if (lastMonthUse == 0) {
+            usagePercentage = 100.0;
+        } else {
+            usagePercentage = ((thisMonthUse - lastMonthUse) * 100.0) / lastMonthUse;
+        }
+
+        long errorsThisMonth = testService.countErrorsThisMonth();
+        long errorsLastMonth = testService.countErrorsLastMonth();
+        double errorGrowth = (errorsLastMonth > 0)
+                ? ((errorsThisMonth - errorsLastMonth) * 100.0 / errorsLastMonth)
+                : (errorsThisMonth > 0 ? 100.0 : 0.0);
+
+        model.addAttribute("errorsThisMonth", errorsThisMonth);
+        model.addAttribute("errorGrowth", errorGrowth);
+        model.addAttribute("thisMonthUse", thisMonthUse);
+        model.addAttribute("lastMonthUse", lastMonthUse);
+        model.addAttribute("usagePercentage", usagePercentage);
+        model.addAttribute("totalCustomers", customerService.countAllCustomers());
 
         model.addAttribute("totalProcessedBikes", testReportService.countAllReports());
 

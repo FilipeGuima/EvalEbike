@@ -23,8 +23,28 @@
                 <h5>Monthly Use</h5>
                 <p class="fs-3">
                     <span th:text="${thisMonthUse}">0</span>
-                    <span th:class="'text-' + (${thisMonthUse} >= ${lastMonthUse} ? 'success' : 'danger')"
-                          th:text="${lastMonthUse > 0} ? ${#numbers.formatDecimal(((thisMonthUse - lastMonthUse) * 100.0) / lastMonthUse, 1, 1)} + '%' : '100.0%'">
+                    <span th:class="'text-' + (${usagePercentage} >= 0 ? 'success' : 'danger')"
+                          th:text="(${usagePercentage} > 0 ? '+' : '') + ${#numbers.formatDecimal(usagePercentage, 1, 1)} + '%'">
+                +0%
+            </span>
+                </p>
+            </div>
+        </div>
+
+
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Total Customers</h5>
+                <p class="fs-3" th:text="${totalCustomers}">0</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Monthly Error Reports</h5>
+                <p class="fs-3">
+                    <span th:text="${errorsThisMonth}">0</span>
+                    <span th:class="${errorGrowth >= 0 ? 'text-success' : 'text-danger'}"
+                          th:text="${(errorGrowth >= 0 ? '+' : '') + #numbers.formatDecimal(errorGrowth, 1, 1) + '%'}">
                 +0%
             </span>
                 </p>
@@ -32,20 +52,6 @@
         </div>
 
         <div class="col-md-3">
-            <div class="card p-3">
-<!--                dummy data for now-->
-                <h5>New Customers</h5>
-                <p class="fs-3">159 <span class="text-danger">-1.2%</span></p>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card p-3">
-<!--                dummy data for now as error is for sprint 4-->
-                <h5>Monthly Error Reports</h5>
-                <p class="fs-3">89 <span class="text-success">+11%</span></p>
-            </div>
-        </div>
-    <div class="col-md-3">
         <div class="card p-3">
             <h5>Total Processed Bicycles</h5>
             <p class="fs-3" th:text="${totalProcessedBikes}">0</p>
@@ -87,7 +93,6 @@
                             <span th:text="${#strings.contains(errorEntry.value, 'no response') ? '⛔ Error' : '⚠ Error'} + ' #' + ${errorEntry.key}"></span>
                         </td>
                         <td th:text="'Workbench ' + ${errorEntry.key}"></td>
-                        <td th:text="${errorEntry.value}"></td>
                         <td th:text="${errorEntry.value.message}"></td>
                         <td th:text="${#temporals.format(errorEntry.value.date, 'yyyy-MM-dd HH:mm')}"></td>
                     </tr>

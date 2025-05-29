@@ -195,14 +195,6 @@ public class TestReportService {
         return reportRepository.countDistinctBikesBetween(start, end);
     }
 
-    public long countReportsThisMonth() {
-        LocalDate now = LocalDate.now();
-        return reportRepository.countByDateBetween(
-                now.withDayOfMonth(1),
-                now.withDayOfMonth(now.lengthOfMonth())
-        );
-
-    }
 
     public long countAllReports() {
         return reportRepository.count();
@@ -212,12 +204,17 @@ public class TestReportService {
         return reportRepository.countByTest_TestBench_Workshop_Owner_UserId(workshopOwnerId);
     }
 
+    public long countReportsThisMonth() {
+        LocalDate start = LocalDate.now().withDayOfMonth(1);
+        LocalDate end = start.plusMonths(1).minusDays(1);
+        return reportRepository.countByDateBetween(start, end);
+    }
+
     public long countReportsLastMonth() {
-        LocalDate now = LocalDate.now().minusMonths(1);
-        return reportRepository.countByDateBetween(
-                now.withDayOfMonth(1),
-                now.withDayOfMonth(now.lengthOfMonth())
-        );
+        LocalDate start = LocalDate.now().minusMonths(1).withDayOfMonth(1);
+        LocalDate end = start.withDayOfMonth(1).minusDays(1); // End of last month
+        return reportRepository.countByDateBetween(start, end);
+
     }
 
     public boolean updateComments(Long id, String comments) {
