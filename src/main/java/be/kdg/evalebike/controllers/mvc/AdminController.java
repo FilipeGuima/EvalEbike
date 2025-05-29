@@ -190,15 +190,21 @@ public class AdminController {
         int toIndex = Math.min(fromIndex + pageSize, bikes.size());
 
         List<Ebike> paginatedBikes = bikes.subList(fromIndex, toIndex);
+
         model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", totalPages);
+        model.addAttribute("bikes", paginatedBikes);
+        model.addAttribute("latestTests", latestTests);
         model.addAttribute("pages", "bikes");
+        model.addAttribute("role", "admin");
+
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        model.addAttribute("bikes", ebikeService.getAllEBikesWithEBikeModelAndTests());
-
         return "admin/bikes";
     }
+
 
     @GetMapping("/benches")
     public String getBenches(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
