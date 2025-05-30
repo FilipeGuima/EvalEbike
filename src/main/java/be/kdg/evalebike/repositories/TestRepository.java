@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -24,4 +25,12 @@ public interface TestRepository extends JpaRepository<Test, Long> {
 
     @Query("SELECT t FROM Test t JOIN FETCH t.components WHERE t.testId = :testId")
     Optional<Test>  findByIdWithComponents(@Param("testId") Long testId);
+
+    @Query("""
+    SELECT t FROM Test t
+    JOIN FETCH t.testBench tb
+    JOIN FETCH tb.workshop
+    WHERE t.testId IN :ids
+""")
+    List<Test> findAllWithTestBenchAndWorkshop(@Param("ids") List<Long> ids);
 }

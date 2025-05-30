@@ -15,11 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.*;
 
 @Controller
 @RequestMapping("/admin")
@@ -68,6 +64,17 @@ public class AdminController {
         model.addAttribute("testsPerBenchJson", testReportService.getTestsPerBenchJson());
         model.addAttribute("testErrors", testService.getAllTestErrors());
 
+        Set<Long> errorTestIds = testService.getErrorTestMap().keySet();
+        Map<Long, Test> errorTests = testService.getErrorTestsWithBenchAndWorkshop(errorTestIds);
+
+        Map<Long, String> testBenchLabels = new HashMap<>();
+        for (Map.Entry<Long, Test> entry : errorTests.entrySet()) {
+            Test test = entry.getValue();
+            if (test.getTestBench() != null && test.getTestBench().getWorkshop() != null) {
+                String label = test.getTestBench().getWorkshop().getName() + " " + test.getTestBench().getSerialNumber();
+                testBenchLabels.put(entry.getKey(), label);
+            }
+        }
 
         Map<String, Long> uptimeStats = new HashMap<>();
         for (BenchStatus status : BenchStatus.values()) {
@@ -105,19 +112,21 @@ public class AdminController {
                 ? ((errorsThisMonth - errorsLastMonth) * 100.0 / errorsLastMonth)
                 : (errorsThisMonth > 0 ? 100.0 : 0.0);
 
+
         model.addAttribute("errorsThisMonth", errorsThisMonth);
         model.addAttribute("errorGrowth", errorGrowth);
         model.addAttribute("thisMonthUse", thisMonthUse);
         model.addAttribute("lastMonthUse", lastMonthUse);
         model.addAttribute("usagePercentage", usagePercentage);
         model.addAttribute("totalCustomers", customerService.countAllCustomers());
-
         model.addAttribute("totalProcessedBikes", testReportService.countAllReports());
-
         model.addAttribute("monthlyBikeDiff", percentage);
-
+        model.addAttribute("testErrorTests", testService.getErrorTestMap());
         model.addAttribute("thisMonthUse", thisMonthUse);
         model.addAttribute("lastMonthUse", lastMonthUse);
+        model.addAttribute("testErrorTests", testService.getAllTestErrorTests());
+        model.addAttribute("testBenchLabels", testBenchLabels);
+
 
         return "admin/dashboard";
     }

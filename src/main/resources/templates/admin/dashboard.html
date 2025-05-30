@@ -88,14 +88,16 @@
                 <h5>Error Log</h5>
                 <table class="table">
                     <tbody>
-                    <tr th:each="errorEntry : ${testErrors}" th:if="${!testErrors.isEmpty()}">
-                        <td th:class="${#strings.contains(errorEntry.value, 'no response') ? 'text-danger' : 'text-warning'}">
-                            <span th:text="${#strings.contains(errorEntry.value, 'no response') ? '⛔ Error' : '⚠ Error'} + ' #' + ${errorEntry.key}"></span>
+                    <tr th:each="entry : ${testErrors}" th:if="${!testErrors.isEmpty()}">
+                        <td>
+                            <span th:if="${#strings.contains(entry.value.message, 'No response body was returned')}" class="text-warning"> ⚠ Error</span>
+                            <span th:if="${#strings.contains(entry.value.message, 'Test bench API error')}" class="text-danger"> ⛔ Error</span>
                         </td>
-                        <td th:text="'Workbench ' + ${errorEntry.key}"></td>
-                        <td th:text="${errorEntry.value.message}"></td>
-                        <td th:text="${#temporals.format(errorEntry.value.date, 'yyyy-MM-dd HH:mm')}"></td>
+                        <td th:text="${testBenchLabels[entry.key]}">Workbench Label</td>
+                        <td th:text="${entry.value.message}">Error message</td>
+                        <td th:text="${#temporals.format(entry.value.date, 'yyyy-MM-dd HH:mm')}">2025-05-30 12:00</td>
                     </tr>
+
                     <tr th:if="${testErrors.isEmpty()}">
                         <td colspan="3" class="text-center text-success">✔ No errors</td>
                     </tr>
