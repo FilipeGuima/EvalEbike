@@ -40,13 +40,14 @@ public class WorkShopOwnerController {
     private final EBikeModelService eBikeModelService;
     private final TechnicianService technicianService;
     private final TestReportService testReportService;
+    private final TestService testService;
 
 
     @Autowired
     public WorkShopOwnerController(WorkshopOwnerService workshopOwnerService, EBikeService ebikeService,
                                    CustomerService customerService, UserService userService,
                                    TestBenchService testBenchService, WorkshopService workshopService,
-                                   EBikeModelService eBikeModelService, TechnicianService technicianService, TestReportService testReportService) {
+                                   EBikeModelService eBikeModelService, TechnicianService technicianService, TestReportService testReportService, TestService testService) {
         this.workshopOwnerService = workshopOwnerService;
         this.ebikeService = ebikeService;
         this.customerService = customerService;
@@ -57,6 +58,7 @@ public class WorkShopOwnerController {
         this.technicianService = technicianService;
         this.testReportService = testReportService;
 
+        this.testService = testService;
     }
 
     @GetMapping
@@ -305,8 +307,9 @@ public class WorkShopOwnerController {
 
         TestBench testBench = testBenchService.getBenchWithComponents(benchID).orElseThrow(() -> new IllegalArgumentException("Bench not found"));
         model.addAttribute("bench", testBench);
+        TestService.ErrorDetails error = testService.getAllTestErrors().get(benchID);
 
-        //Test that have failed
+        model.addAttribute("error", error);
         model.addAttribute("failedTests", testBenchService.getFailedTests(testBench.getSerialNumber()));
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("pages", "benches");
