@@ -46,5 +46,9 @@ public class TestErrorService {
         }
     }
 
+    public List<TestError> getErrorsByBench(Long benchId) {
+        return testErrorRepository.findTestErrorsByTestBench(benchId);
+    }
+
 
 }

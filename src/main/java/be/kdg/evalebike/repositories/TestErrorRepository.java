@@ -23,5 +23,13 @@ public interface TestErrorRepository extends JpaRepository<TestError, Long> {
     """)
     List<TestError> findRecentErrors();
 
+    @Query("""
+    SELECT e FROM TestError e
+    LEFT JOIN FETCH e.test t
+    LEFT JOIN FETCH t.testBench tb
+    WHERE tb.serialNumber = :testBenchId
+""")
+    List<TestError> findTestErrorsByTestBench(long testBenchId);
+
 
 }

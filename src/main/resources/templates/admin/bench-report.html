@@ -58,16 +58,17 @@
                 <h5>Error Log</h5>
                 <table class="table">
                     <tbody>
-                    <tr th:if="${error != null}">
-                        <td>
-                            <span th:if="${#strings.contains(error.message, 'No response body was returned')}" class="text-warning"> <i class="bi bi-exclamation-triangle-fill"></i> Error</span>
-                            <span th:if="${#strings.contains(error.message, 'Test bench API error')}" class="text-danger"> <i class="bi bi-dash-circle-fill"></i> Error</span>
+                    <tr th:each="error : ${errors}">
+                    <td>
+                            <span th:if="${error.exceptionType == 'TestBenchCommunicationException'}" class="text-danger"><i class="bi bi-exclamation-triangle-fill"></i> Error</span>
+                            <span th:if="${error.exceptionType == 'EmptyTestResponseException'}" class="text-warning"><i class="bi bi-dash-circle-fill"></i> Error</span>
+                            <span th:if="${error.exceptionType != 'EmptyTestResponseException' and error.exceptionType != 'TestBenchCommunicationException'}" class="text-secondary">❔ Unknown Error</span>
                         </td>
                         <td th:text="${error.message}">Error message</td>
                         <td th:text="${#temporals.format(error.date, 'yyyy-MM-dd HH:mm')}">2025-05-30 12:00</td>
                     </tr>
 
-                    <tr th:if="${error == null}">
+                    <tr th:if="${errors.isEmpty()}">
                         <td colspan="4" class="text-center text-success"><i class="bi bi-check"></i> No errors</td>
                     </tr>
                     </tbody>
@@ -95,26 +96,54 @@
                 <tr th:each="report : ${bench.getTestReports()}" class="clickable-row">
                 <tr th:each="report : ${bench.getTestReports()}">
                     <td>
-                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
-                           class="text-decoration-none text-dark d-block">
-                            <span th:text="${report.geteBike().getEbikeModel().getBrand()}">Carrera F12</span><br>
+                        <div th:if="${report.getTestReport() != null}">
+                            <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                               class="text-decoration-none text-dark d-block">
+                                <span th:text="${report.geteBike().getEbikeModel().getBrand()}">Carrera F12</span><br>
+                                <small class="text-muted" th:text="'#' + ${report.geteBike().getChassisNumber()}">#123456</small>
+                            </a>
+                        </div>
+                        <div th:unless="${report.getTestReport() != null}">
+                            <p class="mb-0" th:text="${report.geteBike().getEbikeModel().getBrand()}">Carrera F12</p>
                             <small class="text-muted" th:text="'#' + ${report.geteBike().getChassisNumber()}">#123456</small>
-                        </a>
+                        </div>
                     </td>
+
                     <td>
-                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
-                           class="text-decoration-none text-dark d-block"
-                           th:text="${report.getDate()}">17/02/2025</a>
+                        <div th:if="${report.getTestReport() != null}">
+                            <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                               class="text-decoration-none text-dark d-block"
+                               th:text="${report.getDate()}">17/02/2025</a>
+                        </div>
+                        <div th:unless="${report.getTestReport() != null}">
+                            <p class="mb-0" th:text="${report.getDate()}">17/02/2025</p>
+                        </div>
                     </td>
+
                     <td>
-                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
-                           class="text-decoration-none text-dark d-block"
-                           th:text="${report.getTechnician().getFirstName()} + ' ' + ${report.getTechnician().getLastName()}">Michael Lukyanov</a>
+                        <div th:if="${report.getTestReport() != null}">
+                            <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                               class="text-decoration-none text-dark d-block"
+                               th:text="${report.getTechnician().getFirstName()} + ' ' + ${report.getTechnician().getLastName()}">
+                                Michael Lukyanov
+                            </a>
+                        </div>
+                        <div th:unless="${report.getTestReport() != null}">
+                            <p class="mb-0" th:text="${report.getTechnician().getFirstName()} + ' ' + ${report.getTechnician().getLastName()}">
+                                Michael Lukyanov
+                            </p>
+                        </div>
                     </td>
+
                     <td>
-                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
-                           class="text-decoration-none text-dark d-block"
-                           th:text="${report.getTestReport().getType()}">Type A</a>
+                        <div th:if="${report.getTestReport() != null}">
+                            <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                               class="text-decoration-none text-dark d-block"
+                               th:text="${report.getTestReport().getType()}">Type A</a>
+                        </div>
+                        <div th:unless="${report.getTestReport() != null}">
+                            <p class="mb-0" th:text="${report.getStatus()}">Status</p>
+                        </div>
                     </td>
                 </tr>
 

@@ -365,9 +365,9 @@ public class AdminController {
         TestBench testBench = testBenchService.getBenchWithComponents(benchID).orElseThrow(() -> new IllegalArgumentException("Bench not found"));
         model.addAttribute("bench", testBench);
 
-//        TestService.ErrorDetails error = testService.getAllTestErrors().get(benchID);
+        List<TestError> testErrors = testErrorService.getErrorsByBench(benchID);
 
-//        model.addAttribute("error", error);
+        model.addAttribute("errors", testErrors);
         model.addAttribute("failedTests", testBenchService.getFailedTests(testBench.getSerialNumber()));
         model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "benches");

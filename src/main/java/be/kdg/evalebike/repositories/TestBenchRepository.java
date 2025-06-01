@@ -1,9 +1,6 @@
 package be.kdg.evalebike.repositories;
 
-import be.kdg.evalebike.domain.BenchStatus;
-import be.kdg.evalebike.domain.TestBench;
-import be.kdg.evalebike.domain.TestReport;
-import be.kdg.evalebike.domain.WorkShop;
+import be.kdg.evalebike.domain.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -94,11 +91,11 @@ WHERE t.bench_status = :benchStatus AND w.owner_user_id = :workshopWorkshopId;
     Optional<TestBench> findTestBenchWithWorkshopWithReportsWithOwner(Long benchSerial);
 
     @Query("""
-    SELECT tb FROM TestBench  tb 
+    SELECT test FROM TestBench  tb 
     LEFT JOIN tb.testReports test
     WHERE test.status = 'FAILED' AND tb.serialNumber IN :benchId
 """)
-    List<TestReport> findFailedTests(long benchId);
+    List<Test> findFailedTests(long benchId);
 
     @Modifying
     @Query("UPDATE Test t SET t.technician = NULL WHERE t.technician.userId = :technicianId")
