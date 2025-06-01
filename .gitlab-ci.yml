@@ -76,10 +76,6 @@ deploy:
     - docker
   before_script:
     - |
-      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
-
-    # Decode the base64 private ssh key:
-    - |
       mkdir -p ~/.ssh
       echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
       chmod 600 ~/.ssh/gitlabrunner
@@ -88,16 +84,11 @@ deploy:
       ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
 
   script:
-    # Build and push the spring app image
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     - docker push $IMAGE_NAME:$IMAGE_TAG
-    
-    # Send docker-compose.yml content to remote server using SSH and 'cat'
-    - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
-    
-    # SSH into server and run docker-compose using the uploaded file
-    - ssh student@$EVALEBIKESERVER << 'EOF'
-      set -e
+    - ssh -o StrictHostKeyChecking=no student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
+    - ssh -o StrictHostKeyChecking=no student@$EVALEBIKESERVER /bin/bash << 'EOF'
+      set -ex
       docker compose -f /home/student/docker-compose.yml pull
       docker compose -f /home/student/docker-compose.yml down
       docker compose -f /home/student/docker-compose.yml up -d
