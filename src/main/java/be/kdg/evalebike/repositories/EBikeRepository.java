@@ -257,4 +257,16 @@ FROM
     @Query("SELECT e FROM Ebike e LEFT JOIN FETCH e.ebikeModel WHERE e.ebikeId = :ebikeId")
     Optional<Ebike> findByIdWithEbikeModel(@Param("ebikeId") Long ebikeId);
 
+    @Query("""
+    SELECT e
+    FROM Ebike as e
+    LEFT JOIN FETCH e.ebikeModel
+    LEFT JOIN FETCH e.customer
+    LEFT JOIN FETCH e.tests t
+    LEFT JOIN FETCH t.testBench
+    LEFT JOIN FETCH t.technician tec
+    WHERE tec.userId = :technicianId
+""")
+    List<Ebike> findAllByEbikeModelByTechnician(Long technicianId);
+
 }

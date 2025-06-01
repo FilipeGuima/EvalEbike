@@ -34,8 +34,8 @@ public class TechnicianController {
     }
 
     @GetMapping("/customer")
-    public String customerDetails(Model model) {
-        Technician technician = technicianService.getTechnicianById(1L).orElse(new Technician());
+    public String customerDetails(Model model, @AuthenticationPrincipal UserDetailsImpl user) {
+        Technician technician = technicianService.getTechnicianById(user.getUserId()).orElse(new Technician());
         model.addAttribute("Technician", technician);
         model.addAttribute("pages", "customers");
         return "technician/addCustomer";
@@ -135,34 +135,40 @@ public class TechnicianController {
     }
 
     @GetMapping("/bikes")
-    public String getAllEBike(@RequestParam(defaultValue = "1") int page,@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+    public String getAllEBikes(@RequestParam(defaultValue = "1") int page, @AuthenticationPrincipal UserDetailsImpl user, Model model) {
+
         if (user == null) {
             return "redirect:/login";
         }
 
-        List<Ebike> bikes = eBikeService.getAllEBikesWithEBikeModel();
+        List<Ebike> allBikes = Optional.ofNullable(
+                eBikeService.getAllEBikesWithEBikeModelForTechnician(user.getUserId())
+        ).orElse(Collections.emptyList());
+
         Map<Long, Test> latestTests = new HashMap<>();
 
-        for (Ebike bike : bikes) {
-            if (bike.getTests() != null && !bike.getTests().isEmpty()) {
-                List<Test> sortedTests = new ArrayList<>(bike.getTests());
-                sortedTests.sort(Comparator.comparing(Test::getDate).reversed());
-                latestTests.put(bike.getEbikeId(), sortedTests.get(0));
+        for (Ebike bike : allBikes) {
+            List<Test> tests = Optional.ofNullable(bike.getTests()).orElse(Collections.emptyList());
+            if (!tests.isEmpty()) {
+                tests.sort(Comparator.comparing(Test::getDate).reversed());
+                latestTests.put(bike.getEbikeId(), tests.get(0));
             }
         }
 
-
         int pageSize = 10;
-        long totalBikes = bikes.size();
+        int totalBikes = allBikes.size();
         int totalPages = (int) Math.ceil((double) totalBikes / pageSize);
 
-        if (page < 1) page = 1;
-        if (page > totalPages) page = totalPages;
+        if (totalPages == 0) {
+            totalPages = 1;
+        }
+
+        page = Math.max(1, Math.min(page, totalPages));
 
         int fromIndex = (page - 1) * pageSize;
-        int toIndex = Math.min(fromIndex + pageSize, bikes.size());
+        int toIndex = Math.min(fromIndex + pageSize, totalBikes);
 
-        List<Ebike> paginatedBikes = bikes.subList(fromIndex, toIndex);
+        List<Ebike> paginatedBikes = allBikes.subList(fromIndex, toIndex);
 
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", totalPages);
@@ -172,7 +178,6 @@ public class TechnicianController {
 
         return "technician/bikes";
     }
-
 
 
     @GetMapping("/profile")

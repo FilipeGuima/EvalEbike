@@ -53,6 +53,21 @@ public class EBikeService {
         return bikes;
     }
 
+    public List<Ebike> getAllEBikesWithEBikeModelForTechnician(Long technicianId) {
+        List<Ebike> bikes = ebikeRepository.findAllByEbikeModelByTechnician(technicianId);
+
+        for (Ebike bike : bikes) {
+            if (bike.getTests() != null) {
+                bike.setTests(
+                        bike.getTests().stream()
+                                .sorted(Comparator.comparing(Test::getDate).reversed())
+                                .toList()
+                );
+            }
+        }
+
+        return bikes;
+    }
 
     public List<Ebike> getAllEbikes() {
         return ebikeRepository.findAll();}
