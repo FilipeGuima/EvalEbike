@@ -1,15 +1,21 @@
 package be.kdg.evalebike.controllers.mvc;
 
+import be.kdg.evalebike.controllers.api.dtos.CustomerBikeDTO;
+import be.kdg.evalebike.controllers.api.dtos.CustomerDisplayDto;
+import be.kdg.evalebike.controllers.api.dtos.EbikeCustomerIdDto;
+import be.kdg.evalebike.controllers.api.dtos.EbikeIdDto;
 import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
-import be.kdg.evalebike.services.*;
+import be.kdg.evalebike.services.CustomerService;
+import be.kdg.evalebike.services.EBikeService;
+import be.kdg.evalebike.services.EBikeModelService;
+import be.kdg.evalebike.services.TechnicianService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Controller
 @RequestMapping("/technician")
@@ -20,7 +26,7 @@ public class TechnicianController {
     private final EBikeModelService ebikeModelService;
 
     public TechnicianController(TechnicianService technicianService, EBikeService eBikeService,
-                                CustomerService customerService, EBikeModelService ebikeModelService, TestService testService) {
+                                CustomerService customerService, EBikeModelService ebikeModelService) {
         this.technicianService = technicianService;
         this.eBikeService = eBikeService;
         this.customerService = customerService;
@@ -28,8 +34,8 @@ public class TechnicianController {
     }
 
     @GetMapping("/customer")
-    public String customerDetails(Model model) {
-        Technician technician = technicianService.getTechnicianById(1L).orElse(new Technician());
+    public String customerDetails(Model model, @AuthenticationPrincipal UserDetailsImpl user) {
+        Technician technician = technicianService.getTechnicianById(user.getUserId()).orElse(new Technician());
         model.addAttribute("Technician", technician);
         model.addAttribute("pages", "customers");
         return "technician/addCustomer";
@@ -48,6 +54,7 @@ public class TechnicianController {
         customer.setEmail(email);
         customer.setPhone(phone);
         customer.setAddress(address);
+        customer.setAuthorized(true);
 
         customerService.createCustomer(customer);
 
@@ -55,8 +62,8 @@ public class TechnicianController {
     }
 
     @GetMapping("/viewCustomer")
-    public String viewCustomers(Model model) {
-        List<Customer> customers = customerService.getAllCustomers();
+    public String viewCustomers(Model model, @AuthenticationPrincipal UserDetailsImpl user) {
+        List<CustomerDisplayDto> customers = customerService.findAllCustomersById(user.getUserId());
         model.addAttribute("customers", customers);
         model.addAttribute("pages", "customers");
         model.addAttribute("role", "technician");
@@ -74,6 +81,18 @@ public class TechnicianController {
         model.addAttribute("bikeBrands", bikeBrands);
         model.addAttribute("bike", new Ebike());
         return "technician/addBikes";
+    }
+
+    @GetMapping("/addBikeModel")
+    public String showAddBikeModel(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute("pages", "addBikeModel");
+
+
+        return "technician/addBikeModel";
     }
 
     @GetMapping("/types/{brandId}")
@@ -116,32 +135,47 @@ public class TechnicianController {
     }
 
     @GetMapping("/bikes")
-    public String getAllEBike(@RequestParam(defaultValue = "1") int page, Model model) {
-        List<Ebike> bikes = eBikeService.getAllEBikesWithEBikeModelAndTests();
-        int pageSize = 10; // bikes per page
+    public String getAllEBikes(@RequestParam(defaultValue = "1") int page, @AuthenticationPrincipal UserDetailsImpl user, Model model) {
 
-        if (bikes.isEmpty()) {
-            model.addAttribute("currentPage", 1);
-            model.addAttribute("totalPages", 1);
-            model.addAttribute("bikes", bikes);
-            return "technician/bikes";
+        if (user == null) {
+            return "redirect:/login";
         }
 
-        long totalBikes = bikes.size();
+        List<Ebike> allBikes = Optional.ofNullable(
+                eBikeService.getAllEBikesWithEBikeModelForTechnician(user.getUserId())
+        ).orElse(Collections.emptyList());
+
+        Map<Long, Test> latestTests = new HashMap<>();
+
+        for (Ebike bike : allBikes) {
+            List<Test> tests = Optional.ofNullable(bike.getTests()).orElse(Collections.emptyList());
+            if (!tests.isEmpty()) {
+                tests.sort(Comparator.comparing(Test::getDate).reversed());
+                latestTests.put(bike.getEbikeId(), tests.get(0));
+            }
+        }
+
+        int pageSize = 10;
+        int totalBikes = allBikes.size();
         int totalPages = (int) Math.ceil((double) totalBikes / pageSize);
 
-        if (page < 1) page = 1;
-        if (page > totalPages) page = totalPages;
+        if (totalPages == 0) {
+            totalPages = 1;
+        }
+
+        page = Math.max(1, Math.min(page, totalPages));
 
         int fromIndex = (page - 1) * pageSize;
-        int toIndex = Math.min(fromIndex + pageSize, bikes.size());
+        int toIndex = Math.min(fromIndex + pageSize, totalBikes);
 
-        List<Ebike> paginatedBikes = bikes.subList(fromIndex, toIndex);
+        List<Ebike> paginatedBikes = allBikes.subList(fromIndex, toIndex);
 
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", totalPages);
         model.addAttribute("bikes", paginatedBikes);
+        model.addAttribute("latestTests", latestTests);
         model.addAttribute("pages", "bikes");
+
         return "technician/bikes";
     }
 
@@ -159,31 +193,63 @@ public class TechnicianController {
         return "technician/profile";
     }
 
-    @GetMapping("/user/{type}")
-    public String getCustomerProfile(@PathVariable String type,
-                                     @RequestParam Long userId,
+    @GetMapping("/customerProfile")
+    public String getCustomerProfile(@RequestParam Long userId,
                                      @AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
             return "redirect:/login";
         }
 
-
-
-        if (!type.equalsIgnoreCase("customer")) {
-            throw new IllegalArgumentException("Only customer type supported for technician access");
-        }
-
         model.addAttribute("headerRole", "technician");
 
-        var customer = customerService
-                .getCustomerWithEbikesById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Customer not found"));
-        model.addAttribute("customer", customer);
+        List<EbikeCustomerIdDto> ebikes = eBikeService.getEbikeByCustomerId(userId);
+        List <CustomerBikeDTO> customer = customerService .getCustomerWithEbikesByIdByCustomer(userId);
+
+        if (customer != null && !customer.isEmpty()) {
+            model.addAttribute("customer", customer.getFirst());
+            // model.addAttribute("allCustomerBikeData", customerBikeList);
+        } else {
+            model.addAttribute("customer", null); // Or an empty CustomerBikeDTO
+        }
+
         model.addAttribute("pages", "user-profile-customer");
-        model.addAttribute("ebikes", customer.getEbikes());
+        model.addAttribute("ebikes", ebikes);
 
-
-        return "userProfile";
+        return "technician/technicianUserProfile";
     }
+
+    @PostMapping("/addBikeModel")
+    public String addBikeModel(@RequestParam String model,
+                               @RequestParam String brand,
+                               @RequestParam String motorType,
+                               @RequestParam String bikeSize,
+                               @RequestParam String gearType,
+                               @RequestParam int mileage,
+                               @RequestParam String powerTrain,
+                               @RequestParam int batteryCapacity,
+                               @RequestParam int batteryMaxSupport,
+                               @RequestParam int enginePowerMax,
+                               @RequestParam int enginePowerNominal,
+                               @RequestParam int motorTorque) {
+
+        EbikeModel ebikeModel = new EbikeModel();
+        ebikeModel.setModel(model);
+        ebikeModel.setBrand(brand);
+        ebikeModel.setMotorType(motorType);
+        ebikeModel.setBikeSize(bikeSize);
+        ebikeModel.setGearType(gearType);
+        ebikeModel.setMileage(mileage);
+        ebikeModel.setPowerTrain(powerTrain);
+        ebikeModel.setBatteryCapacity(batteryCapacity);
+        ebikeModel.setBatteryMaxSupport(batteryMaxSupport);
+        ebikeModel.setEnginePowerMax(enginePowerMax);
+        ebikeModel.setEnginePowerNominal(enginePowerNominal);
+        ebikeModel.setMotorTorque(motorTorque);
+
+        ebikeModelService.createEbikeModel(ebikeModel);
+
+        return "redirect:/technician/bikes";
+    }
+
 
 }

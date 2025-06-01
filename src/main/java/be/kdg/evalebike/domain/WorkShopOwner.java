@@ -38,8 +38,11 @@ public class WorkShopOwner extends User {
     void downloadReport() {
     }
 
-
-
    public Object getWorkshop() {
         return workShops;}
+
+    @Override
+    public String toString() {
+        return getFirstName() + " " + getLastName();
+    }
 }

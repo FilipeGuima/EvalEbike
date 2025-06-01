@@ -30,6 +30,7 @@ async function addWorkshop(event){
     if (response.status == 201) {
         const createdWorkshop = await response.json();
         addWorkshopTable(createdWorkshop);
+        window.location.href = "/admin/workshop"; // bandaid fix to properly update the row
     }
 
 }

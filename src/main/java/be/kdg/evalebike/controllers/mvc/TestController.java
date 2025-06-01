@@ -14,6 +14,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -39,14 +40,15 @@ public class TestController {
     }
 
     @GetMapping("/pre-check")
-    public String getPreTestCheck(Model model) {
-        long bench = 1L;
+    public String getPreTestCheck(Model model, @AuthenticationPrincipal UserDetailsImpl userDetails) {
+        Optional<Technician> technician = technicianService.findById(userDetails.getUserId());
+
 
         TestViewModel test = new TestViewModel();
-        test.setTestBenchId(bench);
         test.setDate(LocalDate.now());
         test.setStatus(TestStatus.NOT_STARTED);
 
+        model.addAttribute("workshop", technician.get().getWorkshop());
         model.addAttribute("pages", "test");
         model.addAttribute("newTest", test);
         return "technician/preTestCheck";

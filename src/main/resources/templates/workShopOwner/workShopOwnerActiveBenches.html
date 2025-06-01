@@ -5,6 +5,7 @@
 <head>
     <title>Benches</title>
     <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <script src="/js/admin/active-benches.js" type="module"></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerWorkshopOwner(${pages}, ${workshopOwner}, ${numberBenches}, ${numberActiveBenches})}"></header>
@@ -25,7 +26,7 @@
             </tr>
             </thead>
             <tbody>
-            <tr th:each="bench : ${benches}">
+            <tr th:each="bench : ${benches}" class="clickable-row" th:data-url="'/workshopowner/benches/' + ${bench.serialNumber} + '#'">
                 <td>
                     <div class="d-flex align-items-center">
                         <i class="bi bi-tools me-2"></i>

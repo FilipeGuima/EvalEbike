@@ -30,8 +30,13 @@ public class SecurityConfig {
                         .requestMatchers("/customer/**").hasRole("USER")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN")
                         .requestMatchers("/workshopowner/**").hasRole("WORKSHOP_OWNER")
+                        .requestMatchers("/bikes/*/reports").permitAll()
+                        .requestMatchers("/qr/bike/*").permitAll()
+                        .requestMatchers("/public_report/**").permitAll()
+                        .requestMatchers("/public/**").permitAll()
                         .requestMatchers("/css/**", "/webjars/**", "/js/**").permitAll()
                         .anyRequest().authenticated()) // Other requests need authentication
+
 //                .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(login -> login.loginPage("/login")
                         .successHandler((req, resp, auth) -> {

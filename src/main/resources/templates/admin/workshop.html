@@ -12,26 +12,42 @@
 
 
 <div class="container mt-5">
-  <h1 class="mb-4">All Workshop</h1>
+  <h1 class="mb-4">All Workshops</h1>
 
   <div class="table-responsive mt-3">
-    <table class="table table-hover">
+    <table class="table table-hover align-middle">
       <thead class="table-light">
       <tr>
         <th>Workshop</th>
         <th>Location</th>
         <th>Owner</th>
-        <th></th>
+        <th>Actions</th>
       </tr>
       </thead>
       <tbody id="workshopTable">
       <tr th:each="workshop: ${workshops}">
         <td th:text="${workshop.getName()}"></td>
         <td th:text="${workshop.getLocation()}"></td>
-        <td th:text="${workshop.getOwner().getFirstName()} + ' ' + ${workshop.getOwner().getLastName()}"></td>
-        <td>⋮</td>
+        <td th:text="${workshop.getOwner() != null ? workshop.getOwner().getFirstName() + ' ' + workshop.getOwner().getLastName() : 'N/A'}"></td>
+        <td>
+          <div class="dropdown" onclick="event.stopPropagation();">
+            <button class="btn btn-sm btn-link text-dark" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-three-dots-vertical"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <form th:action="@{/admin/deleteWorkshop}" method="post" onsubmit="return confirm('Are you sure you want to delete this Workshop? This action cannot be undone.');" onclick="event.stopPropagation();">
+                  <input type="hidden" name="workshopId" th:value="${workshop.getWorkshopId()}" />
+                  <button type="submit" class="dropdown-item text-danger">Delete</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        </td>
       </tr>
-
+      <tr th:if="${#lists.isEmpty(workshops)}">
+        <td colspan="4" class="text-center">No workshops found.</td>
+      </tr>
       </tbody>
     </table>
   </div>

@@ -3,6 +3,7 @@ package be.kdg.evalebike.controllers.mvc;
 import be.kdg.evalebike.services.QRCodeService;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model; // Import Model
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -15,14 +16,16 @@ public class QRCodeController {
         this.qrCodeService = qrCodeService;
     }
 
-    @GetMapping(value = "/qr/{testId}", produces = MediaType.IMAGE_PNG_VALUE)
+    @GetMapping(value = "/qr/bike/{bikeId}/image", produces = MediaType.IMAGE_PNG_VALUE)
     @ResponseBody
-    public byte[] generateQRCode(@PathVariable Long testId) {
-        return qrCodeService.generateQRCode(testId);
+    public byte[] generateQRCodeForBikeImage(@PathVariable Long bikeId) {
+        return qrCodeService.generateQRCodeForBikeReportsList(bikeId);
     }
 
-    @GetMapping("/qr/test")
-    public String testPage() {
-        return "qr-test";
+    @GetMapping("/qr/bike/{bikeId}")
+    public String showPrintableQRCodePage(@PathVariable Long bikeId, Model model) {
+        model.addAttribute("bikeId", bikeId);
+        model.addAttribute("qrCodeImageUrl", "/qr/bike/" + bikeId + "/image");
+        return "qrcode/printQRCode";
     }
 }

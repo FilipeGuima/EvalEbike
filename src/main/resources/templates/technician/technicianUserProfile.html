@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Customer Profile</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <link rel="stylesheet" href="/css/technician/dashStyle.css">
+    <script src="/js/technician/bikes.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerTechnician(${pages})}"></header>
+
+<div class="container mt-4 mb-5">
+    <h2>Customer Profile</h2>
+    <div class="card mt-3 p-4 mb-4">
+        <div th:if="${customer != null}">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>First Name:</strong></p>
+                    <p><strong>Last Name:</strong></p>
+                    <p><strong>Email:</strong></p>
+                    <p><strong>Address:</strong></p>
+                    <p><strong>Phone:</strong></p>
+                </div>
+                <div class="col-md-6">
+                    <p th:text="${customer.firstName}"></p>
+                    <p th:text="${customer.lastName}"></p>
+                    <p th:text="${customer.email}"></p>
+                    <p th:text="${customer.address}"></p>
+                    <p th:text="${customer.phone}"></p>
+                </div>
+            </div>
+        </div>
+        <div th:unless="${customer != null}">
+            <p>Customer details not found.</p>
+        </div>
+    </div>
+
+    <h2>Customer's Bikes</h2>
+    <div class="table-responsive mt-3">
+        <table class="table table-hover">
+            <thead class="table-light">
+            <tr>
+                <th>Bike ID</th>
+                <th>Chassis Number</th>
+                <th>Registration Date</th>
+                <th>Status</th> <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(ebikes)}">
+                <td colspan="5" class="text-center">No ebikes assigned to this customer.</td>
+            </tr>
+            <tr th:each="bike, iterStat : ${ebikes}"
+                class="bike-row"
+                th:data-bike-id="${bike.ebikeId}"
+                style="cursor: pointer;">
+                <td>
+                    <span class="bi bi-bicycle" th:text="' Bike ' + ${iterStat.index + 1}"></span><br>
+                    <small th:text="'#' + ${bike.ebikeId}"></small>
+                </td>
+                <td th:text="${bike.chassisNumber}">Chassis Number</td>
+                <td th:text="${bike.registrationDate != null ? #temporals.format(bike.registrationDate, 'yyyy-MM-dd') : 'N/A'}">Registration Date</td>
+                <td><span class="badge bg-success">Ready</span></td> </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

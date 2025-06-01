@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bench Report</title>
+    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <link rel="stylesheet" href="/css/report-bench.css" th:href="@{/css/report-bench.css}" />
+</head>
+<body>
+<header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 th:text="${bench.workshop.getName()} + ' ' + ${bench.serialNumber}">E-bis 1</h3>
+        <a href="/admin/benches" class="btn-close" aria-label="Close"></a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="section-title">Status</h5>
+                    <p><strong>Location:</strong> <span th:text="${bench.workshop.location}">E-bis, Mechelen</span></p>
+                    <p><strong>Status:</strong>
+                        <span th:switch="${bench.benchStatus.name()}">
+                        <span th:case="'ACTIVE'" class="text-success" th:text="'● ' + ${bench.getBenchStatus()}">● Active</span>
+                        <span th:case="'INACTIVE'" class="text-warning" th:text="'● ' + ${bench.getBenchStatus()}">● Active</span>
+                            <span th:case="'OUT_OF_ORDER'" class="text-danger" th:text="'● ' + ${bench.getBenchStatus()}">● Active</span>
+                            <span th:case="'WAITING_APPROVAL'" class="text-info" th:text="'● ' + ${bench.getBenchStatus()}">● Active</span>
+
+                            </span>
+                    </p>
+                    <div th:if="${bench.getTestReports().isEmpty()}">
+                        <p><strong>Last Test Date:</strong> <span>No tests yet</span></p>
+                        <p><strong>Lead Technician:</strong> <span>No technician data</span></p>
+                    </div>
+                    <div th:unless="${bench.getTestReports().isEmpty()}">
+                        <p><strong>Last Test Date:</strong> <span th:text="${bench.getTestReports().last.getDate()}">30/08/2024 14:35:21</span></p>
+                        <p><strong>Lead Technician:</strong> <span th:text="${bench.getTestReports().last.getTechnician().getFirstName()} + ' ' + ${bench.getTestReports().last.getTechnician().getFirstName()}">Michael Lukyanov</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="section-title">Stats</h5>
+                    <p><strong>Total No. of Tests:</strong> <span th:text="${bench.getTestReports().size()}"> 1242 </span></p>
+                    <p><strong>Total Failed Tests:</strong> <span th:text="${failedTests.size()}"> 1242 </span></p>
+                    <p><strong>Workshop Owner:</strong> <span th:text="${bench.workshop.owner.getFirstName()} + ' ' + ${bench.workshop.owner.getLastName()}">Michael Lukyanov</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>Error Log</h5>
+                <table class="table">
+                    <tbody>
+                    <tr th:if="${error != null}">
+                        <td>
+                            <span th:if="${#strings.contains(error.message, 'No response body was returned')}" class="text-warning"> <i class="bi bi-exclamation-triangle-fill"></i> Error</span>
+                            <span th:if="${#strings.contains(error.message, 'Test bench API error')}" class="text-danger"> <i class="bi bi-dash-circle-fill"></i> Error</span>
+                        </td>
+                        <td th:text="${error.message}">Error message</td>
+                        <td th:text="${#temporals.format(error.date, 'yyyy-MM-dd HH:mm')}">2025-05-30 12:00</td>
+                    </tr>
+
+                    <tr th:if="${error == null}">
+                        <td colspan="4" class="text-center text-success"><i class="bi bi-check"></i> No errors</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="section-title">Test History</h5>
+            </div>
+            <table class="table mt-3">
+                <thead>
+                <tr>
+                    <th>Bikes Brand</th>
+                    <th>Date</th>
+                    <th>Technician</th>
+                    <th>Type of Test</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="report : ${bench.getTestReports()}" class="clickable-row">
+                <tr th:each="report : ${bench.getTestReports()}">
+                    <td>
+                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                           class="text-decoration-none text-dark d-block">
+                            <span th:text="${report.geteBike().getEbikeModel().getBrand()}">Carrera F12</span><br>
+                            <small class="text-muted" th:text="'#' + ${report.geteBike().getChassisNumber()}">#123456</small>
+                        </a>
+                    </td>
+                    <td>
+                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                           class="text-decoration-none text-dark d-block"
+                           th:text="${report.getDate()}">17/02/2025</a>
+                    </td>
+                    <td>
+                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                           class="text-decoration-none text-dark d-block"
+                           th:text="${report.getTechnician().getFirstName()} + ' ' + ${report.getTechnician().getLastName()}">Michael Lukyanov</a>
+                    </td>
+                    <td>
+                        <a th:href="@{/evaluation/report(eBikeId=${report.geteBike().getEbikeId()}, testReportId=${report.getTestID()})}"
+                           class="text-decoration-none text-dark d-block"
+                           th:text="${report.getTestReport().getType()}">Type A</a>
+                    </td>
+                </tr>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</div>
+</body>
+</html>
