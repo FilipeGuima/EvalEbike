@@ -71,7 +71,11 @@ public class TechnicianController {
     }
 
     @GetMapping("/addBikes")
-    public String showAddEbikeForm(Model model) {
+    public String showAddEbikeForm(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+        if (user == null) {
+            return "redirect:/login";
+        }
+
         List<Customer> customers = customerService.getAllCustomers();
         List<String> bikeTypes = ebikeModelService.getAllBikeTypes();
         List<EbikeModel> bikeBrands = ebikeModelService.getAllEbikeModels();
@@ -104,8 +108,8 @@ public class TechnicianController {
     @PostMapping("/addBikes")
     public String addBike(@RequestParam Long brandId,
                           @RequestParam Long customerId,
-                          @RequestParam(required = false) String chassisNumber,
-                          @RequestParam(required = false) String registrationDate) {
+                          @RequestParam String chassisNumber,
+                          @RequestParam String registrationDate) {
 
         EbikeModel model = ebikeModelService.getEbikeModelById(brandId);
 
@@ -141,39 +145,13 @@ public class TechnicianController {
             return "redirect:/login";
         }
 
-        List<Ebike> allBikes = Optional.ofNullable(
-                eBikeService.getAllEBikesWithEBikeModelForTechnician(user.getUserId())
-        ).orElse(Collections.emptyList());
-
-        Map<Long, Test> latestTests = new HashMap<>();
-
-        for (Ebike bike : allBikes) {
-            List<Test> tests = new ArrayList<>(Optional.ofNullable(bike.getTests()).orElse(Collections.emptyList()));
-            if (!tests.isEmpty()) {
-                tests.sort(Comparator.comparing(Test::getDate).reversed());
-                latestTests.put(bike.getEbikeId(), tests.get(0));
-            }
-        }
-
         int pageSize = 10;
-        int totalBikes = allBikes.size();
-        int totalPages = (int) Math.ceil((double) totalBikes / pageSize);
+        Map<String, Object> bikeData = eBikeService.getPaginatedBikesWithLatestTests(user.getUserId(), page, pageSize);
 
-        if (totalPages == 0) {
-            totalPages = 1;
-        }
-
-        page = Math.max(1, Math.min(page, totalPages));
-
-        int fromIndex = (page - 1) * pageSize;
-        int toIndex = Math.min(fromIndex + pageSize, totalBikes);
-
-        List<Ebike> paginatedBikes = allBikes.subList(fromIndex, toIndex);
-
-        model.addAttribute("currentPage", page);
-        model.addAttribute("totalPages", totalPages);
-        model.addAttribute("bikes", paginatedBikes);
-        model.addAttribute("latestTests", latestTests);
+        model.addAttribute("bikes", bikeData.get("bikes"));
+        model.addAttribute("latestTests", bikeData.get("latestTests"));
+        model.addAttribute("currentPage", bikeData.get("currentPage"));
+        model.addAttribute("totalPages", bikeData.get("totalPages"));
         model.addAttribute("pages", "bikes");
 
         return "technician/bikes";
