@@ -1,10 +1,7 @@
 package be.kdg.evalebike.controllers.mvc;
 
 import be.kdg.evalebike.controllers.mvc.viewmodels.AdminViewModel;
-import be.kdg.evalebike.domain.BenchStatus;
-import be.kdg.evalebike.domain.TestBench;
-import be.kdg.evalebike.domain.Ebike;
-import be.kdg.evalebike.domain.Test;
+import be.kdg.evalebike.domain.*;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -29,11 +26,12 @@ public class AdminController {
     private final CustomerService customerService;
     private final TestReportService testReportService;
     private final TestService testService;
+    private final TestErrorService testErrorService;
     private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(AdminController.class);
 
 
 
-    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, EBikeService ebikeService, TestBenchService testBenchService, TechnicianService technicianService, CustomerService customerService, TestReportService testReportService, TestService testService) {
+    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, EBikeService ebikeService, TestBenchService testBenchService, TechnicianService technicianService, CustomerService customerService, TestReportService testReportService, TestService testService, TestErrorService testErrorService) {
         this.adminService = adminService;
         this.workshopService = workshopService;
         this.workshopOwnerService = workshopOwnerService;
@@ -43,7 +41,7 @@ public class AdminController {
         this.customerService = customerService;
         this.testReportService = testReportService;
         this.testService = testService;
-
+        this.testErrorService = testErrorService;
     }
 
     @GetMapping
@@ -53,26 +51,17 @@ public class AdminController {
         }
         AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
                 adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
-        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
-        model.addAttribute("pages", "dashboard");
-        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
-        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        model.addAttribute("maintenanceBenches", testBenchService.getBenchesByStatus(BenchStatus.OUT_OF_ORDER));
-        model.addAttribute("newBenches", testBenchService.getBenchesByStatus(BenchStatus.WAITING_APPROVAL));
 
-        model.addAttribute("testsPerBenchJson", testReportService.getTestsPerBenchJson());
-        model.addAttribute("testErrors", testService.getAllTestErrors());
-
-        Set<Long> errorTestIds = testService.getErrorTestMap().keySet();
-        Map<Long, Test> errorTests = testService.getErrorTestsWithBenchAndWorkshop(errorTestIds);
-
+        List<TestError> testErrors = testErrorService.getRecentErrors();
         Map<Long, String> testBenchLabels = new HashMap<>();
-        for (Map.Entry<Long, Test> entry : errorTests.entrySet()) {
-            Test test = entry.getValue();
-            if (test.getTestBench() != null && test.getTestBench().getWorkshop() != null) {
-                String label = test.getTestBench().getWorkshop().getName() + " " + test.getTestBench().getSerialNumber();
-                testBenchLabels.put(entry.getKey(), label);
+
+        for (TestError error : testErrors) {
+            Test test = error.getTest();
+            TestBench bench = test.getTestBench();
+            if (bench != null && bench.getWorkshop() != null) {
+                String label = bench.getWorkshop().getName() + " " + bench.getSerialNumber();
+                testBenchLabels.put(test.getTestID(), label);
             }
         }
 
@@ -91,42 +80,35 @@ public class AdminController {
         long lastMonthBikes = testReportService.countProcessedBikesLastMonth();
         long thisMonthUse = testReportService.countReportsThisMonth();
         long lastMonthUse = testReportService.countReportsLastMonth();
-        double percentage;
-        if (lastMonthBikes > 0) {
-            percentage = ((currentMonthBikes - lastMonthBikes) * 100.0) / lastMonthBikes;
-        } else {
-            percentage = 100.0;
-        }
-        double usagePercentage;
-        if (lastMonthUse == 0 && thisMonthUse == 0) {
-            usagePercentage = 0.0;
-        } else if (lastMonthUse == 0) {
-            usagePercentage = 100.0;
-        } else {
-            usagePercentage = ((thisMonthUse - lastMonthUse) * 100.0) / lastMonthUse;
-        }
 
-        long errorsThisMonth = testService.countErrorsThisMonth();
-        long errorsLastMonth = testService.countErrorsLastMonth();
-        double errorGrowth = (errorsLastMonth > 0)
-                ? ((errorsThisMonth - errorsLastMonth) * 100.0 / errorsLastMonth)
-                : (errorsThisMonth > 0 ? 100.0 : 0.0);
+        double percentage = testReportService.calculateBikeGrowthPercentage(currentMonthBikes, lastMonthBikes);
+        double usagePercentage = testReportService.calculateUsageGrowthPercentage(thisMonthUse, lastMonthUse);
 
 
-        model.addAttribute("errorsThisMonth", errorsThisMonth);
-        model.addAttribute("errorGrowth", errorGrowth);
+        long errorsThisMonth = testErrorService.countErrorsThisMonth();
+        long errorsLastMonth = testErrorService.countErrorsLastMonth();
+        double errorGrowth = testErrorService.calculateErrorGrowth(errorsThisMonth, errorsLastMonth);
+
         model.addAttribute("thisMonthUse", thisMonthUse);
         model.addAttribute("lastMonthUse", lastMonthUse);
         model.addAttribute("usagePercentage", usagePercentage);
         model.addAttribute("totalCustomers", customerService.countAllCustomers());
         model.addAttribute("totalProcessedBikes", testReportService.countAllReports());
         model.addAttribute("monthlyBikeDiff", percentage);
-        model.addAttribute("testErrorTests", testService.getErrorTestMap());
         model.addAttribute("thisMonthUse", thisMonthUse);
         model.addAttribute("lastMonthUse", lastMonthUse);
-        model.addAttribute("testErrorTests", testService.getAllTestErrorTests());
         model.addAttribute("testBenchLabels", testBenchLabels);
-
+        model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
+        model.addAttribute("pages", "dashboard");
+        model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
+        model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
+        model.addAttribute("maintenanceBenches", testBenchService.getBenchesByStatus(BenchStatus.OUT_OF_ORDER));
+        model.addAttribute("newBenches", testBenchService.getBenchesByStatus(BenchStatus.WAITING_APPROVAL));
+        model.addAttribute("testsPerBenchJson", testReportService.getTestsPerBenchJson());
+        model.addAttribute("errorsThisMonth", errorsThisMonth);
+        model.addAttribute("errorsLastMonth", errorsLastMonth);
+        model.addAttribute("errorGrowth", errorGrowth);
+        model.addAttribute("testErrors", testErrors);
 
         return "admin/dashboard";
     }
@@ -383,9 +365,9 @@ public class AdminController {
         TestBench testBench = testBenchService.getBenchWithComponents(benchID).orElseThrow(() -> new IllegalArgumentException("Bench not found"));
         model.addAttribute("bench", testBench);
 
-        TestService.ErrorDetails error = testService.getAllTestErrors().get(benchID);
+//        TestService.ErrorDetails error = testService.getAllTestErrors().get(benchID);
 
-        model.addAttribute("error", error);
+//        model.addAttribute("error", error);
         model.addAttribute("failedTests", testBenchService.getFailedTests(testBench.getSerialNumber()));
         model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "benches");

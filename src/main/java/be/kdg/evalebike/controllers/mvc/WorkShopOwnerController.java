@@ -307,9 +307,9 @@ public class WorkShopOwnerController {
 
         TestBench testBench = testBenchService.getBenchWithComponents(benchID).orElseThrow(() -> new IllegalArgumentException("Bench not found"));
         model.addAttribute("bench", testBench);
-        TestService.ErrorDetails error = testService.getAllTestErrors().get(benchID);
+//        TestService.ErrorDetails error = testService.getAllTestErrors().get(benchID);
 
-        model.addAttribute("error", error);
+//        model.addAttribute("error", error);
         model.addAttribute("failedTests", testBenchService.getFailedTests(testBench.getSerialNumber()));
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("pages", "benches");

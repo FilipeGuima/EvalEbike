@@ -6,6 +6,7 @@ import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.exceptions.EmptyTestResponseException;
 import be.kdg.evalebike.exceptions.TestBenchCommunicationException;
+import be.kdg.evalebike.services.TestErrorService;
 import be.kdg.evalebike.services.TestReportService;
 import be.kdg.evalebike.services.TestService;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -20,10 +21,12 @@ import java.time.LocalDate;
 public class TestsController {
     private final TestService testService;
     private final TestReportService testReportService;
+    private final TestErrorService testErrorService;
 
-    public TestsController(TestService testService, TestReportService testReportService) {
+    public TestsController(TestService testService, TestReportService testReportService, TestErrorService testErrorService) {
         this.testService = testService;
         this.testReportService = testReportService;
+        this.testErrorService = testErrorService;
     }
 
     @PostMapping
@@ -36,7 +39,6 @@ public class TestsController {
             testReport.setPreTest(test.isPreTest());
             testReport.setDate(LocalDate.now());
             testReport.setType(preTestDto.type());
-
 
             String responseBody = response.getBody();
 
@@ -57,14 +59,16 @@ public class TestsController {
 
             return response;
         } catch (EmptyTestResponseException | TestBenchCommunicationException e) {
-            testService.logTestError(preTestDto.testId(), e.getMessage());
+            testErrorService.logError(test, e.getMessage(), e.getClass().getSimpleName());
             testService.updateTestStatus(preTestDto.testId(), TestStatus.FAILED);
             return ResponseEntity.internalServerError().body("Test failed: " + e.getMessage());
+
         } catch (Exception e) {
-            testService.logTestError(preTestDto.testId(), "Unexpected error: " + e.getMessage());
+            testErrorService.logError(test, "Unexpected error: " + e.getMessage(), "UnknownException");
             testService.updateTestStatus(preTestDto.testId(), TestStatus.FAILED);
             return ResponseEntity.internalServerError().body("Unexpected error starting test: " + e.getMessage());
         }
+
     }
 
     @GetMapping("{id}/status")

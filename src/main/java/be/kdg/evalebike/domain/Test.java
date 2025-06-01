@@ -1,6 +1,9 @@
 package be.kdg.evalebike.domain;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -37,6 +40,8 @@ public class Test {
     @Column(nullable = false)
     private TestStatus status;
 
+    @OneToMany(mappedBy = "test", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<TestError> testErrors = new ArrayList<>();
 
     // Constructors
     public Test() {}

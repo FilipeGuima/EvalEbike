@@ -195,6 +195,23 @@ public class TestReportService {
         return reportRepository.countDistinctBikesBetween(start, end);
     }
 
+    public double calculateBikeGrowthPercentage(long currentMonth, long lastMonth) {
+        if (lastMonth > 0) {
+            return ((currentMonth - lastMonth) * 100.0) / lastMonth;
+        } else {
+            return 100.0;
+        }
+    }
+
+    public double calculateUsageGrowthPercentage(long currentMonthUsage, long lastMonthUsage) {
+        if (lastMonthUsage == 0 && currentMonthUsage == 0) {
+            return 0.0;
+        } else if (lastMonthUsage == 0) {
+            return 100.0;
+        } else {
+            return ((currentMonthUsage - lastMonthUsage) * 100.0) / lastMonthUsage;
+        }
+    }
 
     public long countAllReports() {
         return reportRepository.count();
