@@ -148,7 +148,7 @@ public class TechnicianController {
         Map<Long, Test> latestTests = new HashMap<>();
 
         for (Ebike bike : allBikes) {
-            List<Test> tests = Optional.ofNullable(bike.getTests()).orElse(Collections.emptyList());
+            List<Test> tests = new ArrayList<>(Optional.ofNullable(bike.getTests()).orElse(Collections.emptyList()));
             if (!tests.isEmpty()) {
                 tests.sort(Comparator.comparing(Test::getDate).reversed());
                 latestTests.put(bike.getEbikeId(), tests.get(0));
