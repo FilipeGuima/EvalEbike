@@ -36,6 +36,10 @@ public class CustomerService {
         return customerRepository.findByIdWithEbikes(id);
     }
 
+    public Optional<Customer> getCustomerWithEbikesAndModelById(Long id) {
+        return customerRepository.findByIdWithEbikesAndEbikeModel(id);
+    }
+
     public List<CustomerBikeDTO> getCustomerWithEbikesByIdByCustomer(Long userId) {
         return customerRepository.findByIdWithEbikesByCustomer(userId);
     }

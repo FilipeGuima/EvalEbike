@@ -323,7 +323,7 @@ public class AdminController {
             }
             case "customer" -> {
                 var customer = customerService
-                        .getCustomerWithEbikesById(userId)
+                        .getCustomerWithEbikesAndModelById(userId)
                         .orElseThrow(() -> new IllegalArgumentException("Customer not found"));
                 model.addAttribute("customer", customer);
                 model.addAttribute("pages", "user-profile-customer");
