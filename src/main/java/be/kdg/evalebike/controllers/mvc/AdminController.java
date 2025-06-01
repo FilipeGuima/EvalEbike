@@ -53,7 +53,7 @@ public class AdminController {
                 adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
 
 
-        List<TestError> testErrors = testErrorService.getRecentErrors();
+        List<TestError> testErrors = testErrorService.getRecentErrors(5);
         Map<Long, String> testBenchLabels = new HashMap<>();
 
         for (TestError error : testErrors) {

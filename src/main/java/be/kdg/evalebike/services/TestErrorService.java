@@ -4,6 +4,7 @@ import be.kdg.evalebike.domain.Test;
 import be.kdg.evalebike.domain.TestError;
 import be.kdg.evalebike.repositories.TestErrorRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDateTime;
 import java.time.YearMonth;
@@ -32,8 +33,8 @@ public class TestErrorService {
         return testErrorRepository.countByMonth(lastMonth.getYear(), lastMonth.getMonthValue());
     }
 
-    public List<TestError> getRecentErrors() {
-        return testErrorRepository.findRecentErrors();
+    public List<TestError> getRecentErrors(int limit) {
+        return testErrorRepository.findRecentErrors(PageRequest.of(0, limit));
     }
 
     public double calculateErrorGrowth(long thisMonth, long lastMonth) {

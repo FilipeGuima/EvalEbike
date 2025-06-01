@@ -1,6 +1,7 @@
 package be.kdg.evalebike.repositories;
 
 import be.kdg.evalebike.domain.TestError;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -15,13 +16,13 @@ public interface TestErrorRepository extends JpaRepository<TestError, Long> {
     long countByMonth(@Param("year") int year, @Param("month") int month);
 
     @Query("""
-    SELECT e FROM TestError e 
-    JOIN FETCH e.test t 
-    JOIN FETCH t.testBench b 
-    JOIN FETCH b.workshop 
+    SELECT e FROM TestError e
+    JOIN FETCH e.test t
+    JOIN FETCH t.testBench b
+    JOIN FETCH b.workshop
     ORDER BY e.date DESC
     """)
-    List<TestError> findRecentErrors();
+    List<TestError> findRecentErrors(Pageable pageable);
 
     @Query("""
     SELECT e FROM TestError e

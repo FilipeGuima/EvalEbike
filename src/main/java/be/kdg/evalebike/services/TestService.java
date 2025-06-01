@@ -48,8 +48,8 @@ public class TestService {
     @Transactional
     public ResponseEntity<String> startTest(long testId, String testName) {
 
-//        String apiUrl = "https://testbench.raoul.dev/api/test";
-        String apiUrl = "https://testbench.raoul.dev/api/INVALID"; // force 404 or connection error for exception
+        String apiUrl = "https://testbench.raoul.dev/api/test";
+//        String apiUrl = "https://testbench.raoul.dev/api/INVALID"; // force 404 or connection error for exception
 
 
         HttpHeaders headers = new HttpHeaders();
