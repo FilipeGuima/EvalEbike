@@ -34,32 +34,32 @@ build:
       - build/libs/*.jar
     #expire_in: 1 week
 
-#test:
-#  stage: test
-#  image: eclipse-temurin:21-alpine
-#  tags:
-#    - docker
-#    - java
-#  services:
-#    - postgres:17.2-alpine
-#  variables:
-#    POSTGRES_DB: 'evalebike-test'
-#    POSTGRES_USER: 'spring'
-#    POSTGRES_PASSWORD: 'spring'
-#    CI_DB_HOST_PORT: 'postgres:5432'
-#  script:
-#      - chmod +x ./gradlew
-#      - ./gradlew check
-#  artifacts:
-#    when: always
-#    reports:
-#      junit: build/test-results/test/**/TEST-*.xml
-#  cache:
-#    key: "$CI_COMMIT_REF_NAME"
-#    policy: pull
-#    paths:
-#      - build
-#      - .gradle
+test:
+  stage: test
+  image: eclipse-temurin:21-alpine
+  tags:
+    - docker
+    - java
+  services:
+    - postgres:17.2-alpine
+  variables:
+    POSTGRES_DB: 'evalebike-test'
+    POSTGRES_USER: 'spring'
+    POSTGRES_PASSWORD: 'spring'
+    CI_DB_HOST_PORT: 'postgres:5432'
+  script:
+      - chmod +x ./gradlew
+      - ./gradlew check
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+      - build
+      - .gradle
 
 deploy:
   stage: deploy
@@ -104,4 +104,4 @@ deploy:
 
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
-#  needs: ["test"]
+  needs: ["test"]
