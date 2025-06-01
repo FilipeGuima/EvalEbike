@@ -42,4 +42,12 @@ public interface TestRepository extends JpaRepository<Test, Long> {
     WHERE t.eBike.ebikeId = :bikeId
 """)
     Optional<TestReport> getOptionalTestsByEBikeId(@Param("bikeId") Long bikeId);
+
+    @Query("""
+    SELECT t FROM Test t
+    JOIN FETCH t.testBench tb
+    JOIN FETCH tb.workshop
+    WHERE t.testId IN :ids
+""")
+    List<Test> findAllWithTestBenchAndWorkshop(@Param("ids") List<Long> ids);
 }

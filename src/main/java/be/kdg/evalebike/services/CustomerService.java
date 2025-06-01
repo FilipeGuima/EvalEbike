@@ -44,6 +44,11 @@ public class CustomerService {
         return customerRepository.findAllByTechnicianId(userId);
     }
 
+    public long countAllCustomers() {
+        return customerRepository.countAllCustomersById();
+    }
+
+
     @Transactional
     public Optional<List<Customer>> getCustomersByName(String nameSearch) {
         return customerRepository.findCustomersByFirstNameOrLastNameContainingIgnoreCase(nameSearch, nameSearch);
@@ -62,5 +67,7 @@ public class CustomerService {
     public void deleteCustomer(Long id) {
         customerRepository.deleteById(id);
     }
+
+
 
 }

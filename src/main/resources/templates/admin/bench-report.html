@@ -53,27 +53,28 @@
             </div>
         </div>
 
-        <!-- TODO: Implements the errors-->
         <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="section-title">Error Log</h5>
-                    <ul class="list-group error-log">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span class="text-warning">Error 204</span>
-                            <span>08/02/2025 17:30:21</span>
-                            <span>Tire Pressure is low</span>
-                            <button class="btn btn-sm btn-outline-danger">🗑</button>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <span class="text-danger">Error 107</span>
-                            <span>06/02/2025 13:31:29</span>
-                            <span>Battery temp. exceeds limit</span>
-                            <button class="btn btn-sm btn-outline-danger">🗑</button>
-                        </li>
-                    </ul>
-                </div>
+            <div class="card p-3">
+                <h5>Error Log</h5>
+                <table class="table">
+                    <tbody>
+                    <tr th:if="${error != null}">
+                        <td>
+                            <span th:if="${#strings.contains(error.message, 'No response body was returned')}" class="text-warning"> <i class="bi bi-exclamation-triangle-fill"></i> Error</span>
+                            <span th:if="${#strings.contains(error.message, 'Test bench API error')}" class="text-danger"> <i class="bi bi-dash-circle-fill"></i> Error</span>
+                        </td>
+                        <td th:text="${error.message}">Error message</td>
+                        <td th:text="${#temporals.format(error.date, 'yyyy-MM-dd HH:mm')}">2025-05-30 12:00</td>
+                    </tr>
+
+                    <tr th:if="${error == null}">
+                        <td colspan="4" class="text-center text-success"><i class="bi bi-check"></i> No errors</td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
+        </div>
+
     </div>
 
     <div class="card mt-3">

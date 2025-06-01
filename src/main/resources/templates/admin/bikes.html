@@ -3,62 +3,90 @@
       xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Bikes</title>
-    <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
-    <script src="/js/technician/bikes.js" defer></script>
+    <title>Bike Dashboard</title> <th:block th:replace="~{fragments/head :: meta_script_link}"></th:block>
+    <link rel="stylesheet" href="../../static/css/technician/dashStyle.css"> <script src="/js/technician/bikes.js" defer></script>
 </head>
 <body>
 <header th:replace="~{fragments/header :: headerAdmin(${pages}, ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
+
 <div class="container mt-4">
-    <h2>All Bikes</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Your bikes</h1> <div class="d-flex gap-2">
+        <a th:href="@{/technician/addBikes}" class="btn btn-primary">Add Bike</a> <a th:href="@{/technician/addBikeModel}" class="btn btn-primary">Add New Model</a> </div>
+    </div>
+
     <div class="table-responsive mt-3">
         <table class="table table-hover align-middle">
             <thead class="table-light">
             <tr>
-                <th>Bikes</th>
-                <th>Engine Power AVG</th>
-                <th>Battery Capacity</th>
-                <th>Rol Torque</th>
-                <th>Mileage</th>
-                <th>Actions</th> </tr>
+                <th>Bikes</th> <th>Engine Power Max</th> <th>Battery Capacity</th> <th>Rol Torque</th> <th>Mileage</th> <th>Test Status</th> <th>Actions</th> </tr>
             </thead>
             <tbody>
             <tr th:each="bike : ${bikes}"
-                class="bike-row"
-                th:data-bike-id="${bike.ebikeId}">
-                <td>
-                    <div class="d-flex align-items-center">
-                        <i class="bi bi-bicycle me-2"></i>
-                        <div>
-                            <strong th:text="'Bike ' + ${bike.ebikeId}">Bike 1</strong><br>
-                            <small class="text-muted" th:text="'#' + ${bike.chassisNumber}">#34563</small>
-                        </div>
-                    </div>
-                </td>
+                th:with="test=${latestTests[bike.ebikeId]}" class="bike-row"                           th:data-bike-id="${bike.ebikeId}">         <td>
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-bicycle me-2"></i> <div>
+                    <strong th:text="${bike.ebikeModel != null ? bike.ebikeModel.brand + ' ' + bike.ebikeModel.model : 'N/A Model'}">Brand Model</strong><br/>
+                    <small class="text-muted" th:text="'Bike ' + ${bike.ebikeId} + ' / #' + ${bike.chassisNumber}">Bike 1 / #34563</small><br/>
+                    <small th:if="${bike.customer != null}"
+                           th:text="${bike.customer.firstName} + ' ' + ${bike.customer.lastName} + ' (' + ${bike.customer.email} + ')'">
+                        Customer Name (email)
+                    </small>
+                    <small th:unless="${bike.customer != null}" class="text-muted">No customer assigned</small>
+                </div>
+                </div>
+            </td>
                 <td th:text="${bike.ebikeModel != null ? bike.ebikeModel.enginePowerMax + ' W' : 'N/A'}">120W</td>
                 <td th:text="${bike.ebikeModel != null ? bike.ebikeModel.batteryCapacity + '%' : 'N/A'}">85%</td>
                 <td th:text="${bike.ebikeModel != null ? bike.ebikeModel.motorTorque + 'Nm' : 'N/A'}">21,68Nm</td>
                 <td th:text="${bike.ebikeModel != null ? bike.ebikeModel.mileage + 'km' : 'N/A'}">75km</td>
-                <td>
-                    <div class="dropdown" onclick="event.stopPropagation();"> <button class="btn btn-sm btn-link text-dark" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <td> <span class="badge"
+                           th:if="${test != null}"
+                           th:switch="${test.status.name()}">
+                        <span th:case="'COMPLETED'" class="bg-success text-white">Completed</span>
+                        <span th:case="'STARTED'" class="bg-warning text-dark">In Progress</span>
+                        <span th:case="'NOT_STARTED'" class="bg-secondary text-white">Not Started</span>
+                        <span th:case="*" class="bg-light text-dark" th:text="${test.status.name()}">Unknown</span>
+                    </span>
+                    <span th:if="${test == null}" class="badge bg-light text-dark">No Test Data</span> </td>
+                <td> <div class="dropdown" onclick="event.stopPropagation();">
+                    <button class="btn btn-sm btn-link text-dark" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="bi bi-three-dots-vertical"></i>
                     </button>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li>
-                                <form th:action="@{/admin/deleteBike}" method="post" onsubmit="return confirm('Are you sure you want to delete this Bike? This action cannot be undone.');" onclick="event.stopPropagation();">
-                                    <input type="hidden" name="bikeId" th:value="${bike.ebikeId}" />
-                                    <button type="submit" class="dropdown-item text-danger">Delete</button>
-                                </form>
-                            </li>
-                        </ul>
-                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <form th:action="@{/admin/deleteBike}" method="post" onsubmit="return confirm('Are you sure you want to delete this Bike? This action cannot be undone.');" onclick="event.stopPropagation();">
+                                <input type="hidden" name="bikeId" th:value="${bike.ebikeId}" />
+                                <button type="submit" class="dropdown-item text-danger">Delete</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
                 </td>
             </tr>
             <tr th:if="${#lists.isEmpty(bikes)}">
-                <td colspan="6" class="text-center">No bikes found.</td> </tr>
+                <td colspan="7" class="text-center">No bikes found.</td>
+            </tr>
             </tbody>
         </table>
     </div>
+
+    <nav th:if="${totalPages != null and totalPages > 0}">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+                <a class="page-link" th:href="@{/technician/bikes(page=${currentPage - 1})}">Previous</a>
+            </li>
+            <li th:each="i : ${#numbers.sequence(1, totalPages)}"
+                th:classappend="${i == currentPage} ? 'active'"
+                class="page-item">
+                <a class="page-link" th:href="@{/technician/bikes(page=${i})}" th:text="${i}"></a>
+            </li>
+            <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
+                <a class="page-link" th:href="@{/technician/bikes(page=${currentPage + 1})}">Next</a>
+            </li>
+        </ul>
+    </nav>
 </div>
+
 </body>
 </html>

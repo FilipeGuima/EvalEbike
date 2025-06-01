@@ -1,7 +1,6 @@
 stages:
   - build
   - test
-  - deploy
 
 before_script:
   - GRADLE_USER_HOME="$(pwd)/.gradle"
@@ -34,74 +33,74 @@ build:
       - build/libs/*.jar
     #expire_in: 1 week
 
-#test:
-#  stage: test
-#  image: eclipse-temurin:21-alpine
-#  tags:
-#    - docker
-#    - java
-#  services:
-#    - postgres:17.2-alpine
-#  variables:
-#    POSTGRES_DB: 'evalebike-test'
-#    POSTGRES_USER: 'spring'
-#    POSTGRES_PASSWORD: 'spring'
-#    CI_DB_HOST_PORT: 'postgres:5432'
-#  script:
-#      - chmod +x ./gradlew
-#      - ./gradlew check
-#  artifacts:
-#    when: always
-#    reports:
-#      junit: build/test-results/test/**/TEST-*.xml
-#  cache:
-#    key: "$CI_COMMIT_REF_NAME"
-#    policy: pull
-#    paths:
-#      - build
-#      - .gradle
-
-deploy:
-  stage: deploy
-  image: docker:stable
-  services:
-    - name: docker:dind
-      alias: docker
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-    DOCKERHUB_USER: $DOCKER_USERNAME
-    DOCKERHUB_PASS: $DOCKER_PASSWORD
+test:
+  stage: test
+  image: eclipse-temurin:21-alpine
   tags:
     - docker
-  before_script:
-    - |
-      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
-
-    # Decode the base64 private ssh key:
-    - |
-      mkdir -p ~/.ssh
-      echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
-      chmod 600 ~/.ssh/gitlabrunner
-      eval "$(ssh-agent -s)"
-      ssh-add ~/.ssh/gitlabrunner
-      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
-
+    - java
+  services:
+    - postgres:17.2-alpine
+  variables:
+    POSTGRES_DB: 'evalebike-test'
+    POSTGRES_USER: 'spring'
+    POSTGRES_PASSWORD: 'spring'
+    CI_DB_HOST_PORT: 'postgres:5432'
   script:
-    # Build and push the spring app image
-    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
-    - docker push $IMAGE_NAME:$IMAGE_TAG
+      - chmod +x ./gradlew
+      - ./gradlew check
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+      - build
+      - .gradle
 
-    # Send docker-compose.yml content to remote server using SSH and 'cat'
-    - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
-
-    # SSH into server and run docker-compose using the uploaded file
-    - ssh student@$EVALEBIKESERVER "
-      docker compose -f /home/student/docker-compose.yml pull &&
-      docker compose -f /home/student/docker-compose.yml down &&
-      docker compose -f /home/student/docker-compose.yml up -d
-      "
-
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+#deploy:
+#  stage: deploy
+#  image: docker:stable
+#  services:
+#    - name: docker:dind
+#      alias: docker
+#  variables:
+#    DOCKER_HOST: tcp://docker:2375
+#    DOCKER_TLS_CERTDIR: ""
+#    DOCKERHUB_USER: $DOCKER_USERNAME
+#    DOCKERHUB_PASS: $DOCKER_PASSWORD
+#  tags:
+#    - docker
+#  before_script:
+#    - |
+#      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
+#
+#    # Decode the base64 private ssh key:
+#    - |
+#      mkdir -p ~/.ssh
+#      echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
+#      chmod 600 ~/.ssh/gitlabrunner
+#      eval "$(ssh-agent -s)"
+#      ssh-add ~/.ssh/gitlabrunner
+#      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
+#
+#  script:
+#    # Build and push the spring app image
+#    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+#    - docker push $IMAGE_NAME:$IMAGE_TAG
+#
+#    # Send docker-compose.yml content to remote server using SSH and 'cat'
+#    - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
+#
+#    # SSH into server and run docker-compose using the uploaded file
+#    - ssh student@$EVALEBIKESERVER "
+#      docker compose -f /home/student/docker-compose.yml pull &&
+#      docker compose -f /home/student/docker-compose.yml down &&
+#      docker compose -f /home/student/docker-compose.yml up -d
+#      "
+#
+#  rules:
+#    - if: $CI_COMMIT_BRANCH == "main"
 #  needs: ["test"]

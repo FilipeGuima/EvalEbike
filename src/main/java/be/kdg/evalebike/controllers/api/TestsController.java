@@ -4,6 +4,8 @@ import be.kdg.evalebike.controllers.api.dtos.PreTestDto;
 import be.kdg.evalebike.controllers.api.dtos.TestStatusResponseDto;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.domain.TestStatus;
+import be.kdg.evalebike.exceptions.EmptyTestResponseException;
+import be.kdg.evalebike.exceptions.TestBenchCommunicationException;
 import be.kdg.evalebike.services.TestReportService;
 import be.kdg.evalebike.services.TestService;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -35,7 +37,12 @@ public class TestsController {
             testReport.setDate(LocalDate.now());
             testReport.setType(preTestDto.type());
 
+
             String responseBody = response.getBody();
+
+            if (responseBody == null || responseBody.isBlank()) {
+                throw new EmptyTestResponseException("No response body was returned");
+            }
             ObjectMapper objectMapper = new ObjectMapper();
             JsonNode jsonNode = objectMapper.readTree(responseBody);
             String newTestId = jsonNode.get("id").asText();
@@ -49,8 +56,14 @@ public class TestsController {
             testService.updateTestStatus(preTestDto.testId(), TestStatus.STARTED);
 
             return response;
+        } catch (EmptyTestResponseException | TestBenchCommunicationException e) {
+            testService.logTestError(preTestDto.testId(), e.getMessage());
+            testService.updateTestStatus(preTestDto.testId(), TestStatus.FAILED);
+            return ResponseEntity.internalServerError().body("Test failed: " + e.getMessage());
         } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Error starting test: " + e.getMessage());
+            testService.logTestError(preTestDto.testId(), "Unexpected error: " + e.getMessage());
+            testService.updateTestStatus(preTestDto.testId(), TestStatus.FAILED);
+            return ResponseEntity.internalServerError().body("Unexpected error starting test: " + e.getMessage());
         }
     }
 

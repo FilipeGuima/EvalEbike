@@ -3,6 +3,8 @@ package be.kdg.evalebike.controllers.mvc;
 import be.kdg.evalebike.controllers.mvc.viewmodels.AdminViewModel;
 import be.kdg.evalebike.domain.BenchStatus;
 import be.kdg.evalebike.domain.TestBench;
+import be.kdg.evalebike.domain.Ebike;
+import be.kdg.evalebike.domain.Test;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -13,8 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 @Controller
 @RequestMapping("/admin")
@@ -27,10 +28,12 @@ public class AdminController {
     private final TechnicianService technicianService;
     private final CustomerService customerService;
     private final TestReportService testReportService;
+    private final TestService testService;
     private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(AdminController.class);
 
 
-    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, EBikeService ebikeService, TestBenchService testBenchService, TechnicianService technicianService, CustomerService customerService, TestReportService testReportService) {
+
+    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, EBikeService ebikeService, TestBenchService testBenchService, TechnicianService technicianService, CustomerService customerService, TestReportService testReportService, TestService testService) {
         this.adminService = adminService;
         this.workshopService = workshopService;
         this.workshopOwnerService = workshopOwnerService;
@@ -39,6 +42,8 @@ public class AdminController {
         this.technicianService = technicianService;
         this.customerService = customerService;
         this.testReportService = testReportService;
+        this.testService = testService;
+
     }
 
     @GetMapping
@@ -57,6 +62,19 @@ public class AdminController {
         model.addAttribute("newBenches", testBenchService.getBenchesByStatus(BenchStatus.WAITING_APPROVAL));
 
         model.addAttribute("testsPerBenchJson", testReportService.getTestsPerBenchJson());
+        model.addAttribute("testErrors", testService.getAllTestErrors());
+
+        Set<Long> errorTestIds = testService.getErrorTestMap().keySet();
+        Map<Long, Test> errorTests = testService.getErrorTestsWithBenchAndWorkshop(errorTestIds);
+
+        Map<Long, String> testBenchLabels = new HashMap<>();
+        for (Map.Entry<Long, Test> entry : errorTests.entrySet()) {
+            Test test = entry.getValue();
+            if (test.getTestBench() != null && test.getTestBench().getWorkshop() != null) {
+                String label = test.getTestBench().getWorkshop().getName() + " " + test.getTestBench().getSerialNumber();
+                testBenchLabels.put(entry.getKey(), label);
+            }
+        }
 
         Map<String, Long> uptimeStats = new HashMap<>();
         for (BenchStatus status : BenchStatus.values()) {
@@ -79,13 +97,36 @@ public class AdminController {
         } else {
             percentage = 100.0;
         }
+        double usagePercentage;
+        if (lastMonthUse == 0 && thisMonthUse == 0) {
+            usagePercentage = 0.0;
+        } else if (lastMonthUse == 0) {
+            usagePercentage = 100.0;
+        } else {
+            usagePercentage = ((thisMonthUse - lastMonthUse) * 100.0) / lastMonthUse;
+        }
 
-        model.addAttribute("totalProcessedBikes", testReportService.countAllReports());
+        long errorsThisMonth = testService.countErrorsThisMonth();
+        long errorsLastMonth = testService.countErrorsLastMonth();
+        double errorGrowth = (errorsLastMonth > 0)
+                ? ((errorsThisMonth - errorsLastMonth) * 100.0 / errorsLastMonth)
+                : (errorsThisMonth > 0 ? 100.0 : 0.0);
 
-        model.addAttribute("monthlyBikeDiff", percentage);
 
+        model.addAttribute("errorsThisMonth", errorsThisMonth);
+        model.addAttribute("errorGrowth", errorGrowth);
         model.addAttribute("thisMonthUse", thisMonthUse);
         model.addAttribute("lastMonthUse", lastMonthUse);
+        model.addAttribute("usagePercentage", usagePercentage);
+        model.addAttribute("totalCustomers", customerService.countAllCustomers());
+        model.addAttribute("totalProcessedBikes", testReportService.countAllReports());
+        model.addAttribute("monthlyBikeDiff", percentage);
+        model.addAttribute("testErrorTests", testService.getErrorTestMap());
+        model.addAttribute("thisMonthUse", thisMonthUse);
+        model.addAttribute("lastMonthUse", lastMonthUse);
+        model.addAttribute("testErrorTests", testService.getAllTestErrorTests());
+        model.addAttribute("testBenchLabels", testBenchLabels);
+
 
         return "admin/dashboard";
     }
@@ -130,21 +171,50 @@ public class AdminController {
     }
 
     @GetMapping("/bikes")
-    public String getBikes(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
+    public String getBikes(@RequestParam(defaultValue = "1") int page, @AuthenticationPrincipal UserDetailsImpl user, Model model) {
         if (user == null) {
             return "redirect:/login";
         }
         AdminViewModel admin = adminService.getAdminById(user.getUserId()).map(adm -> new AdminViewModel(
                 adm.getUserId(), adm.getFirstName(), adm.getLastName())).orElseThrow();
+
+        List<Ebike> bikes = ebikeService.getAllEBikesWithEBikeModel();
+        Map<Long, Test> latestTests = new HashMap<>();
+
+        for (Ebike bike : bikes) {
+            if (bike.getTests() != null && !bike.getTests().isEmpty()) {
+                List<Test> sortedTests = new ArrayList<>(bike.getTests());
+                sortedTests.sort(Comparator.comparing(Test::getDate).reversed());
+                latestTests.put(bike.getEbikeId(), sortedTests.get(0));
+            }
+        }
+
+        int pageSize = 10;
+        long totalBikes = bikes.size();
+        int totalPages = (int) Math.ceil((double) totalBikes / pageSize);
+
+        if (page < 1) page = 1;
+        if (page > totalPages) page = totalPages;
+
+        int fromIndex = (page - 1) * pageSize;
+        int toIndex = Math.min(fromIndex + pageSize, bikes.size());
+
+        List<Ebike> paginatedBikes = bikes.subList(fromIndex, toIndex);
+
         model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", totalPages);
+        model.addAttribute("bikes", paginatedBikes);
+        model.addAttribute("latestTests", latestTests);
         model.addAttribute("pages", "bikes");
+        model.addAttribute("role", "admin");
+
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        model.addAttribute("bikes", ebikeService.getAllEBikesWithEBikeModelAndTests());
-
         return "admin/bikes";
     }
+
 
     @GetMapping("/benches")
     public String getBenches(@AuthenticationPrincipal UserDetailsImpl user, Model model) {
@@ -313,7 +383,9 @@ public class AdminController {
         TestBench testBench = testBenchService.getBenchWithComponents(benchID).orElseThrow(() -> new IllegalArgumentException("Bench not found"));
         model.addAttribute("bench", testBench);
 
-        //Test that have failed
+        TestService.ErrorDetails error = testService.getAllTestErrors().get(benchID);
+
+        model.addAttribute("error", error);
         model.addAttribute("failedTests", testBenchService.getFailedTests(testBench.getSerialNumber()));
         model.addAttribute("admin", admin.firstName() + " " + admin.lastName());
         model.addAttribute("pages", "benches");
