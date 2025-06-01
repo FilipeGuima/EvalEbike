@@ -96,11 +96,12 @@ deploy:
     - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
     
     # SSH into server and run docker-compose using the uploaded file
-    - ssh student@$EVALEBIKESERVER "
-      docker compose -f /home/student/docker-compose.yml pull &&
-      docker compose -f /home/student/docker-compose.yml down &&
+    - ssh student@$EVALEBIKESERVER << 'EOF'
+      set -e
+      docker compose -f /home/student/docker-compose.yml pull
+      docker compose -f /home/student/docker-compose.yml down
       docker compose -f /home/student/docker-compose.yml up -d
-      "
+      EOF
 
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
