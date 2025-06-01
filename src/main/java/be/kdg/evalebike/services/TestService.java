@@ -22,30 +22,16 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+
 
 @Service
 public class TestService {
     private final TestRepository testRepository;
     private final RestTemplate restTemplate;
     private final Logger logger = LoggerFactory.getLogger(TestService.class);
-    private final Map<Long, Test> testErrorTests = new HashMap<>();
-    private final Map<Long, ErrorDetails> testErrors = new HashMap<>();
-    public record ErrorDetails(String message, LocalDateTime date) {}
-
-
 
     public TestService(TestRepository testRepository,  RestTemplate restTemplate) {
         this.testRepository = testRepository;
@@ -134,53 +120,6 @@ public class TestService {
                 .orElseThrow(() -> new RuntimeException("Test not found with id: " + testId));
     }
 
-    public void logTestError(Long testId, String message) {
-        Test test = getTest(testId);
-        testErrors.put(testId, new ErrorDetails(message, LocalDateTime.now()));
-        testErrorTests.put(testId, test);
-    }
-
-    public Map<Long, ErrorDetails> getAllTestErrors() {
-        return testErrors;
-    }
-
-
-    public Map<Long, Test> getErrorTestMap() {
-        Map<Long, Test> errorTests = new HashMap<>();
-        for (Long testId : testErrors.keySet()) {
-            testRepository.findById(testId).ifPresent(test -> errorTests.put(testId, test));
-        }
-        return errorTests;
-    }
-
-    @Transactional(readOnly = true)
-    public Map<Long, Test> getErrorTestsWithBenchAndWorkshop(Set<Long> ids) {
-        List<Test> tests = testRepository.findAllWithTestBenchAndWorkshop(new ArrayList<>(ids));
-        return tests.stream().collect(Collectors.toMap(Test::getTestID, Function.identity()));
-    }
-
-
-    public Map<Long, Test> getAllTestErrorTests() {
-        return testErrorTests;
-    }
-
-    public long countErrorsThisMonth() {
-        return testErrors.values().stream()
-                .filter(error -> error.date().getMonth() == LocalDate.now().getMonth()
-                        && error.date().getYear() == LocalDate.now().getYear())
-                .count();
-    }
-
-    public long countErrorsLastMonth() {
-        LocalDate now = LocalDate.now();
-        LocalDate lastMonth = now.minusMonths(1);
-
-        return testErrors.values().stream()
-                .filter(error -> error.date().getMonth() == lastMonth.getMonth()
-                        && error.date().getYear() == lastMonth.getYear())
-                .count();
-    }
-
 
     public List<TestReport> getTestsByBikeId(Long bikeId) {
         return testRepository.getTestsByEBikeId(bikeId);
@@ -189,5 +128,6 @@ public class TestService {
     public Optional<TestReport> getOptionalTestsByBikeId(Long bikeId) {
         return testRepository.getOptionalTestsByEBikeId(bikeId);
     }
+
 
 }

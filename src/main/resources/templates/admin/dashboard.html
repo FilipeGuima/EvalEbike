@@ -66,7 +66,6 @@
     </div>
     </div>
 
-
     <div class="row mt-4">
         <!-- Notifications -->
         <div class="col-md-6">
@@ -88,14 +87,15 @@
                 <h5>Error Log</h5>
                 <table class="table">
                     <tbody>
-                    <tr th:each="entry : ${testErrors}" th:if="${!testErrors.isEmpty()}">
+                    <tr th:each="error : ${testErrors}">
                         <td>
-                            <span th:if="${#strings.contains(entry.value.message, 'No response body was returned')}" class="text-warning"> ⚠ Error</span>
-                            <span th:if="${#strings.contains(entry.value.message, 'Test bench API error')}" class="text-danger"> ⛔ Error</span>
+                            <span th:if="${error.exceptionType == 'TestBenchCommunicationException'}" class="text-danger">⛔ Error</span>
+                            <span th:if="${error.exceptionType == 'EmptyTestResponseException'}" class="text-warning">⚠ Error</span>
+                            <span th:if="${error.exceptionType != 'EmptyTestResponseException' and error.exceptionType != 'TestBenchCommunicationException'}" class="text-secondary">❔ Unknown Error</span>
                         </td>
-                        <td th:text="${testBenchLabels[entry.key]}">Workbench Label</td>
-                        <td th:text="${entry.value.message}">Error message</td>
-                        <td th:text="${#temporals.format(entry.value.date, 'yyyy-MM-dd HH:mm')}">2025-05-30 12:00</td>
+                        <td th:text="${testBenchLabels[error.test.testID]}">Workbench</td>
+                        <td th:text="${error.message}">Error message</td>
+                        <td th:text="${#temporals.format(error.date, 'yyyy-MM-dd HH:mm')}">Date</td>
                     </tr>
 
                     <tr th:if="${testErrors.isEmpty()}">

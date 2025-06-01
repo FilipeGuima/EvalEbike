@@ -41,13 +41,14 @@ public class WorkShopOwnerController {
     private final TechnicianService technicianService;
     private final TestReportService testReportService;
     private final TestService testService;
+    private final TestErrorService testErrorService;
 
 
     @Autowired
     public WorkShopOwnerController(WorkshopOwnerService workshopOwnerService, EBikeService ebikeService,
                                    CustomerService customerService, UserService userService,
                                    TestBenchService testBenchService, WorkshopService workshopService,
-                                   EBikeModelService eBikeModelService, TechnicianService technicianService, TestReportService testReportService, TestService testService) {
+                                   EBikeModelService eBikeModelService, TechnicianService technicianService, TestReportService testReportService, TestService testService, TestErrorService testErrorService) {
         this.workshopOwnerService = workshopOwnerService;
         this.ebikeService = ebikeService;
         this.customerService = customerService;
@@ -59,6 +60,7 @@ public class WorkShopOwnerController {
         this.testReportService = testReportService;
 
         this.testService = testService;
+        this.testErrorService = testErrorService;
     }
 
     @GetMapping
@@ -307,9 +309,9 @@ public class WorkShopOwnerController {
 
         TestBench testBench = testBenchService.getBenchWithComponents(benchID).orElseThrow(() -> new IllegalArgumentException("Bench not found"));
         model.addAttribute("bench", testBench);
-        TestService.ErrorDetails error = testService.getAllTestErrors().get(benchID);
+        List<TestError> testErrors = testErrorService.getErrorsByBench(benchID);
 
-        model.addAttribute("error", error);
+        model.addAttribute("errors", testErrors);
         model.addAttribute("failedTests", testBenchService.getFailedTests(testBench.getSerialNumber()));
         model.addAttribute("workshopOwner", workshopOwner.firstName() + " " + workshopOwner.lastName());
         model.addAttribute("pages", "benches");
