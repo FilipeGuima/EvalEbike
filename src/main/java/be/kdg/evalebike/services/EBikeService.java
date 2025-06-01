@@ -11,10 +11,7 @@ import org.springframework.stereotype.Service;
 import be.kdg.evalebike.repositories.EBikeRepository;
 
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -68,6 +65,38 @@ public class EBikeService {
 
         return bikes;
     }
+
+    public Map<String, Object> getPaginatedBikesWithLatestTests(Long userId, int page, int pageSize) {
+        List<Ebike> allBikes = Optional.ofNullable(
+                getAllEBikesWithEBikeModelForTechnician(userId)
+        ).orElse(Collections.emptyList());
+
+        Map<Long, Test> latestTests = new HashMap<>();
+        for (Ebike bike : allBikes) {
+            List<Test> tests = Optional.ofNullable(bike.getTests()).orElse(Collections.emptyList());
+            if (!tests.isEmpty()) {
+                tests.sort(Comparator.comparing(Test::getDate).reversed());
+                latestTests.put(bike.getEbikeId(), tests.get(0));
+            }
+        }
+
+        int totalBikes = allBikes.size();
+        int totalPages = (int) Math.ceil((double) totalBikes / pageSize);
+        if (totalPages == 0) totalPages = 1;
+        page = Math.max(1, Math.min(page, totalPages));
+
+        int fromIndex = (page - 1) * pageSize;
+        int toIndex = Math.min(fromIndex + pageSize, totalBikes);
+        List<Ebike> paginatedBikes = allBikes.subList(fromIndex, toIndex);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("bikes", paginatedBikes);
+        result.put("latestTests", latestTests);
+        result.put("currentPage", page);
+        result.put("totalPages", totalPages);
+        return result;
+    }
+
 
     public List<Ebike> getAllEbikes() {
         return ebikeRepository.findAll();}
