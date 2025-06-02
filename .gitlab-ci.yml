@@ -48,8 +48,8 @@ test:
     POSTGRES_PASSWORD: 'spring'
     CI_DB_HOST_PORT: 'postgres:5432'
   script:
-      - chmod +x ./gradlew
-      - ./gradlew check
+    - chmod +x ./gradlew
+    - ./gradlew check
   artifacts:
     when: always
     reports:
@@ -87,35 +87,20 @@ deploy:
       ssh-add ~/.ssh/gitlabrunner
       ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
 
-#  script:
-#    # Build and push the spring app image
-#    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
-#    - docker push $IMAGE_NAME:$IMAGE_TAG
-#
-#    # Send docker-compose.yml content to remote server using SSH and 'cat'
-#    - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
-#
-#    # SSH into server and run docker-compose using the uploaded file
-#    - ssh student@$EVALEBIKESERVER << 'EOF'
-#      set -e
-#      docker compose -f /home/student/docker-compose.yml pull
-#      docker compose -f /home/student/docker-compose.yml down
-#      docker compose -f /home/student/docker-compose.yml up -d
-#      EOF
   script:
-    - echo "Start build & push"
+    # Build and push the spring app image
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     - docker push $IMAGE_NAME:$IMAGE_TAG
-    - echo "Deploying to $EVALEBIKESERVER as student"
-    - ssh -v -o StrictHostKeyChecking=no student@$EVALEBIKESERVER "echo SSH connection succeeded"
-    - ssh -v -o StrictHostKeyChecking=no student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
-    - echo "SSH setup"
-    - ssh -o StrictHostKeyChecking=no student@$EVALEBIKESERVER /bin/bash << 'EOF'
-      set -ex
-      docker compose -f /home/student/docker-compose.yml pull
-      docker compose -f /home/student/docker-compose.yml down
+
+    # Send docker-compose.yml content to remote server using SSH and 'cat'
+    - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
+
+    # SSH into server and run docker-compose using the uploaded file
+    - ssh student@$EVALEBIKESERVER "
+      docker compose -f /home/student/docker-compose.yml pull &&
+      docker compose -f /home/student/docker-compose.yml down &&
       docker compose -f /home/student/docker-compose.yml up -d
-      EOF
+      "
 
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
