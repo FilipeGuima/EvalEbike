@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const ctx = document.getElementById("testChart").getContext("2d");
 
     const intervalSelect = document.getElementById("interval");
-    const measurementSelect = document.getElementById("measurements");
+    const measurementContainer = document.getElementById("measurements"); // div with checkboxes
     const normalizedCheckbox = document.getElementById("normalized");
 
     let chart;
@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function normalize(values) {
         const min = Math.min(...values);
         const max = Math.max(...values);
+        if (max === min) return values.map(() => 0.5); // avoid divide by zero if all equal
         return values.map(v => ((v - min) / (max - min)));
     }
 
@@ -17,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!data.length) return [];
 
         const grouped = [];
-        let groupStartTime = new Date(data[0].timestamp).getTime(); // in ms
+        let groupStartTime = new Date(data[0].timestamp).getTime();
         let currentGroup = [];
 
         for (const entry of data) {
@@ -75,7 +76,17 @@ document.addEventListener("DOMContentLoaded", function () {
     function renderChart(data) {
         if (chart) chart.destroy();
 
-        const selectedMeasurements = Array.from(measurementSelect.selectedOptions).map(opt => opt.value);
+        // Get all checked checkboxes inside #measurements div
+        const selectedMeasurements = Array.from(
+            measurementContainer.querySelectorAll("input[type='checkbox']:checked")
+        ).map(cb => cb.value);
+
+        if (selectedMeasurements.length === 0) {
+            // If none selected, clear chart and return early
+            ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+            return;
+        }
+
         const interval = parseInt(intervalSelect.value);
         const normalized = normalizedCheckbox.checked;
 
@@ -84,7 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const labels = groupedData.map(d => new Date(d.timestamp).toLocaleTimeString());
 
         const datasets = selectedMeasurements.map((m, idx) => {
-            let values = groupedData.map(d => d.values[m]);
+            let values = groupedData.map(d => d.values[m] ?? 0); // fallback to 0 if missing
             if (normalized) {
                 values = normalize(values);
             }
@@ -136,10 +147,14 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Trigger chart rendering on input change
-    [intervalSelect, measurementSelect, normalizedCheckbox].forEach(el =>
-        el.addEventListener("change", () => renderChart(rawData))
-    );
+    // Attach event listeners
+    intervalSelect.addEventListener("change", () => renderChart(rawData));
+    normalizedCheckbox.addEventListener("change", () => renderChart(rawData));
+
+    // Listen to changes on all checkboxes inside measurements div
+    measurementContainer.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", () => renderChart(rawData));
+    });
 
     // Initial render
     renderChart(rawData);

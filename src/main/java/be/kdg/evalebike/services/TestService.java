@@ -3,7 +3,9 @@ package be.kdg.evalebike.services;
 import be.kdg.evalebike.controllers.mvc.TestController;
 import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.domain.Test;
+import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.domain.TestStatus;
+import be.kdg.evalebike.exceptions.TestBenchCommunicationException;
 import be.kdg.evalebike.repositories.EBikeRepository;
 import be.kdg.evalebike.repositories.TestRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -20,10 +22,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
+import java.util.*;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
 
 @Service
 public class TestService {
@@ -45,7 +47,10 @@ public class TestService {
 
     @Transactional
     public ResponseEntity<String> startTest(long testId, String testName) {
+
         String apiUrl = "https://testbench.raoul.dev/api/test";
+//        String apiUrl = "https://testbench.raoul.dev/api/INVALID"; // force 404 or connection error for exception
+
 
         HttpHeaders headers = new HttpHeaders();
         headers.set("X-Api-Key", "91346abd-bec8-4e08-ab15-99ddb05906d4");
@@ -71,7 +76,15 @@ public class TestService {
         }
 
         HttpEntity<String> requestEntity = new HttpEntity<String>(jsonRequestBody, headers);
-        return restTemplate.exchange(apiUrl, HttpMethod.POST, requestEntity, String.class);
+        try {
+//            return ResponseEntity.ok(""); // empty test Exception
+            return restTemplate.exchange(apiUrl, HttpMethod.POST, requestEntity, String.class);
+        } catch (HttpClientErrorException | HttpServerErrorException e) {
+            String statusText = e.getRawStatusCode() + " " + e.getStatusText();
+            throw new TestBenchCommunicationException("Test bench API error: " + statusText);
+        } catch (Exception e) {
+            throw new TestBenchCommunicationException("Unexpected error when contacting test bench", e);
+        }
     }
 
     public String testStatus(String testId) {
@@ -106,4 +119,15 @@ public class TestService {
         return testRepository.findById(testId)
                 .orElseThrow(() -> new RuntimeException("Test not found with id: " + testId));
     }
+
+
+    public List<TestReport> getTestsByBikeId(Long bikeId) {
+        return testRepository.getTestsByEBikeId(bikeId);
+    }
+
+    public Optional<TestReport> getOptionalTestsByBikeId(Long bikeId) {
+        return testRepository.getOptionalTestsByEBikeId(bikeId);
+    }
+
+
 }

@@ -50,9 +50,20 @@ public class WorkshopOwnerService {
         return workshopOwnerRepository.findByIdWithWorkshops(id);
     }
 
-
     //    public List<WorkshopOwner> getTechniciansByWorkshopId(Long workshopId) {
 //        return workshopownerRepository.findTechniciansByWorkshopId(workshopId);
 //    }
 
+    public long countEbikeByCustomerId(Long userId) {
+        return workshopOwnerRepository.countCustomersByWorkshopOwnerId(userId);
+    }
+
+    @Transactional
+    public void deleteWorkshopOwner(Long workshopOwnerId) {
+        workshopOwnerRepository.deleteById(workshopOwnerId);
+    }
+
+    public List<WorkShopOwner> getPendingWorkshopOwners() {
+        return workshopOwnerRepository.findByAuthorizedFalse();
+    }
 }

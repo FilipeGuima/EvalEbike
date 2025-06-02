@@ -3,6 +3,7 @@ package be.kdg.evalebike.domain;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.Set;
 
 //@Entity
 //@Table(name = "technician")
@@ -48,5 +49,9 @@ public class Technician extends User{
 
     public void setTrainingDate(LocalDate trainingDate) {
         this.trainingDate = trainingDate;
+    }
+
+    public Set<TestBench> getTests() {
+        return Set.of();
     }
 }

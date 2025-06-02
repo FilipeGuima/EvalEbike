@@ -1,6 +1,9 @@
 package be.kdg.evalebike.domain;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -21,6 +24,7 @@ public class Test {
     private Components components;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "test_bench_serial_number", referencedColumnName = "serial_number", nullable = false)
     private TestBench testBench;
 
     @OneToOne(mappedBy = "test", fetch = FetchType.LAZY, orphanRemoval = true)
@@ -36,6 +40,8 @@ public class Test {
     @Column(nullable = false)
     private TestStatus status;
 
+    @OneToMany(mappedBy = "test", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<TestError> testErrors = new ArrayList<>();
 
     // Constructors
     public Test() {}
@@ -121,4 +127,10 @@ public class Test {
     public void setTestReport(TestReport testReport) {
         this.testReport = testReport;
     }
+
+    public long getTestBenchSerialNumber() {
+        return testBench != null ? testBench.getSerialNumber() : -1;
+    }
+
+
 }

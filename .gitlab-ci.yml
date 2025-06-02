@@ -1,7 +1,6 @@
 stages:
   - build
   - test
-  - deploy
 
 before_script:
   - GRADLE_USER_HOME="$(pwd)/.gradle"
@@ -33,6 +32,7 @@ build:
     paths:
       - build/libs/*.jar
     #expire_in: 1 week
+
 test:
   stage: test
   image: eclipse-temurin:21-alpine
@@ -60,127 +60,47 @@ test:
       - build
       - .gradle
 
-deploy:
-  stage: deploy
-  image: docker:stable
-  services:
-    - name: docker:dind
-      alias: docker
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-    DOCKERHUB_USER: $DOCKER_USERNAME
-    DOCKERHUB_PASS: $DOCKER_PASSWORD
-  tags:
-    - docker
-  before_script:
-    - |
-      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
-
-    # Decode the base64 private ssh key:
-    - |
-      mkdir -p ~/.ssh
-      echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
-      chmod 600 ~/.ssh/gitlabrunner
-      eval "$(ssh-agent -s)"
-      ssh-add ~/.ssh/gitlabrunner
-      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
-
-  script:
-    - |
-      docker build -t $IMAGE_NAME:$IMAGE_TAG .
-      docker push $IMAGE_NAME:$IMAGE_TAG
-      ssh student@$EVALEBIKESERVER "docker pull $IMAGE_NAME:$IMAGE_TAG && docker stop spring-app || true && docker rm spring-app || true"
-      ssh student@$EVALEBIKESERVER "docker run -d --name spring-app -p 80:8080 $IMAGE_NAME:$IMAGE_TAG"
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-  needs: ["test"]
-
-#stages:
-#  - build
-#  - test
-#  - deploy
-#
-#image: eclipse-temurin:21-alpine
-#
-#before_script:
-#  - GRADLE_USER_HOME="$(pwd)/.gradle"
-#  - export GRADLE_USER_HOME
-#
-#build:
-#  stage: build
-#  script:
-#    - chmod +x ./gradlew
-#    - ./gradlew --build-cache assemble
-#  cache:
-#    key: "$CI_COMMIT_REF_NAME"
-#    policy: push
-#    paths:
-#      - build
-#      - .gradle
-#
-#test:
-#  stage: test
-#  services:
-#    - postgres:17.2-alpine
-#  variables:
-#    POSTGRES_DB: 'boardgames-test'
-#    POSTGRES_USER: 'spring'
-#    POSTGRES_PASSWORD: 'spring'
-#    CI_DB_HOST_PORT: 'postgres:5432'
-#  script:
-#      - chmod +x ./gradlew
-#      - ./gradlew check
-#  artifacts:
-#    when: always
-#    reports:
-#      junit: build/test-results/test/**/TEST-*.xml
-#  cache:
-#    key: "$CI_COMMIT_REF_NAME"
-#    policy: pull
-#    paths:
-#      - build
-#      - .gradle
-
-
-
-#build_app:
-#  stage: build
-#  tags:
-#    - azure
-#    - evalebike
-#  script:
-#    # Ensure gradlew has execute permissions
-#    - echo "Setting execute permissions for gradlew..."
-#    - chmod +x ./gradlew # Set the execute permission on gradlew
-#    - echo "Building the Java application with Gradle..."
-#    - ./gradlew build # Builds the .jar file
-#    - ls build/libs/ # Check if the .jar file exists
-
-#deploy_app:
+#deploy:
 #  stage: deploy
+#  image: docker:stable
+#  services:
+#    - name: docker:dind
+#      alias: docker
+#  variables:
+#    DOCKER_HOST: tcp://docker:2375
+#    DOCKER_TLS_CERTDIR: ""
+#    DOCKERHUB_USER: $DOCKER_USERNAME
+#    DOCKERHUB_PASS: $DOCKER_PASSWORD
 #  tags:
-#    - azure
-#    - evalebike
+#    - docker
 #  before_script:
-#    # Start SSH agent and add the private key from CI/CD variables
-#    - eval $(ssh-agent -s)
-#    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-#    - mkdir -p ~/.ssh
-#    - ssh-keyscan "$SERVER_IP" >> ~/.ssh/known_hosts
-#  script:
-#    - echo "Cloning the repository and deploying the app..."
 #    - |
-#      ssh "$SSH_USER@$SERVER_IP" << EOF
-#        if [ ! -d "eVALeBike" ]; then
-#          git clone https://gitlab.com/kdg-ti/integration-4/2024-2025/team-5/evalebike.git eVALeBike
-#        else
-#          cd eVALeBike && git pull origin main
-#        fi
+#      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
 #
-#        cd ~/eVALeBike
-#        docker-compose down
-#        docker-compose up -d
-#        docker ps
-#        docker-compose logs
-#      EOF
+#    # Decode the base64 private ssh key:
+#    - |
+#      mkdir -p ~/.ssh
+#      echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
+#      chmod 600 ~/.ssh/gitlabrunner
+#      eval "$(ssh-agent -s)"
+#      ssh-add ~/.ssh/gitlabrunner
+#      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
+#
+#  script:
+#    # Build and push the spring app image
+#    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+#    - docker push $IMAGE_NAME:$IMAGE_TAG
+#
+#    # Send docker-compose.yml content to remote server using SSH and 'cat'
+#    - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
+#
+#    # SSH into server and run docker-compose using the uploaded file
+#    - ssh student@$EVALEBIKESERVER "
+#      docker compose -f /home/student/docker-compose.yml pull &&
+#      docker compose -f /home/student/docker-compose.yml down &&
+#      docker compose -f /home/student/docker-compose.yml up -d
+#      "
+#
+#  rules:
+#    - if: $CI_COMMIT_BRANCH == "main"
+#  needs: ["test"]

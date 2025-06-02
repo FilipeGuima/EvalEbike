@@ -9,55 +9,55 @@
 <header th:replace="~{fragments/header :: headerAdmin('users', ${admin}, ${numberBenches}, ${numberActiveBenches})}"></header>
 
 <div class="container mt-4">
-    <h1 id="nameUser">Michael Lukyanov</h1>
-
-    <!-- Centering Container -->
-    <div class="d-flex justify-content-center">
-        <div class="col-md-8"> <!-- Constrain width to col-md-8 -->
-            <!-- First Row -->
-            <div class="row mt-4">
-                <div class="col">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Personal Details</h5>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <p><strong>First Name:</strong></p>
-                                    <p><strong>Last Name:</strong></p>
-                                    <p><strong>E-mail:</strong></p>
-                                    <p><strong>Role:</strong></p>
-                                </div>
-                                <div class="col-md-6">
-                                    <p id="firstNameUser">Michael</p>
-                                    <p id="lastNameUser">Lukyanov</p>
-                                    <p id="emailUser">michael.luk77@gmail.com</p>
-                                    <p>Technician</p>
-                                </div>
-                            </div>
+    <h1 id="nameUser">Michael Lukyanov</h1> <div class="d-flex justify-content-center">
+    <div class="col-md-8"> <div class="row mt-4">
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Personal Details</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>First Name:</strong></p>
+                            <p><strong>Last Name:</strong></p>
+                            <p><strong>E-mail:</strong></p>
+                            <p><strong>Role:</strong></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p id="firstNameUser">Michael</p>
+                            <p id="lastNameUser">Lukyanov</p>
+                            <p id="emailUser">michael.luk77@gmail.com</p>
+                            <p>Technician</p>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <!-- Second Row -->
-            <div class="row mt-4">
-                <div class="col">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Confirm Approval</h5>
-                            <form>
-                                <div class="mb-3">
-                                    <label>Workshop</label>
-                                    <input type="text" class="form-control" id="workshopInput" placeholder="Search for a workshop..." required>
-                                    <div id="workshopDropdown" class="dropdown-menu">
-                                    </div>
-                                </div>
+        <div class="row mt-4">
+            <div class="col">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Approval Process</h5>
 
-                                <div class="mb-3">
-                                    <label for="trainingDateInput" class="form-label">Enter Training Date</label>
-                                    <input type="date" class="form-control" id="trainingDateInput" placeholder="dd/mm/yyyy">
-                                </div>
-                                <button type="submit" class="btn btn-primary" id="confirmTechnician">Confirm</button>
+                        <form id="confirmApprovalForm">
+                            <div class="mb-3">
+                                <label for="workshopInput" class="form-label">Assign Workshop </label>
+                                <input type="text" class="form-control" id="workshopInput" placeholder="Search for a workshop..." required>
+                                <div id="workshopDropdown" class="dropdown-menu"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="trainingDateInput" class="form-label">Enter Training Date </label>
+                                <input type="date" class="form-control" id="trainingDateInput" placeholder="dd/mm/yyyy" >
+                            </div>
+                        </form>
+
+                        <div class="d-flex align-items-center mt-3">
+                            <button type="button" class="btn btn-primary me-3" id="confirmTechnician">Confirm Approval</button>
+
+                            <form th:action="@{/admin/deleteUser}" method="post" style="display: inline;" onsubmit="return confirm('Are you sure you want to deny approval for this technician? This may involve deleting their record.');">
+                                <input type="hidden" name="userId" id="approvalUserId" value="" />
+                                <button type="submit" class="btn btn-danger">Deny Approval</button>
                             </form>
                         </div>
                     </div>
@@ -65,7 +65,8 @@
             </div>
         </div>
     </div>
-    <!-- Go back button -->
+</div>
+
     <div class="row mt-4">
         <div class="col">
             <button class="btn btn-primary hBack" type="button"><i class="bi bi-arrow-left"></i></button>

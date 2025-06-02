@@ -5,6 +5,7 @@ import be.kdg.evalebike.domain.TestBench;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.repositories.BikeEvaluationRepository;
+import be.kdg.evalebike.repositories.TestBenchRepository;
 import be.kdg.evalebike.repositories.TestReportRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,12 +38,16 @@ public class TestReportService {
     private final TestService testService;
     private final TestReportRepository reportRepository;
     private final BikeEvaluationRepository bikeEvaluationRepository;
+    private final TestBenchService testBenchService;
+    private final TestBenchRepository testBenchRepository;
 
-    public TestReportService(RestTemplate restTemplate, TestService testService, TestReportRepository reportRepository, BikeEvaluationRepository bikeEvaluationRepository) {
+    public TestReportService(RestTemplate restTemplate, TestService testService, TestReportRepository reportRepository, BikeEvaluationRepository bikeEvaluationRepository, TestBenchService testBenchService, TestBenchRepository testBenchRepository) {
         this.restTemplate = restTemplate;
         this.testService = testService;
         this.reportRepository = reportRepository;
         this.bikeEvaluationRepository = bikeEvaluationRepository;
+        this.testBenchService = testBenchService;
+        this.testBenchRepository = testBenchRepository;
     }
 
     @Transactional
@@ -121,7 +126,7 @@ public class TestReportService {
                     testService.updateTestStatus( testReport.getTest().getTestID(), TestStatus.COMPLETED);
                 }
 
-                return ResponseEntity.ok("Report saved successfully as " + filename);
+                return ResponseEntity.ok("Report saved to database");
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -144,10 +149,33 @@ public class TestReportService {
                 ));
     }
 
+    public Map<String, Long> getTestsPerBenchAndId(long workshopOwnerId) {
+        List<TestReport> reports = reportRepository.findAllByTest_TestBench_Workshop_Owner_UserId(workshopOwnerId);
+        return reports.stream()
+                .collect(Collectors.groupingBy(
+                        r -> {
+                            TestBench bench = r.getTest().getTestBench();
+                            return bench.getWorkshop().getName() + " " + bench.getSerialNumber();
+                        },
+                        Collectors.counting()
+                ));
+    }
+
     @Transactional
     public String getTestsPerBenchJson() {
         try {
             Map<String, Long> testsPerBench = getTestsPerBench(); // your existing method
+            return new ObjectMapper().writeValueAsString(testsPerBench);
+        } catch (JsonProcessingException e) {
+            logger.error("Failed to serialize tests per bench", e);
+            return "{}";
+        }
+    }
+
+    @Transactional
+    public String getTestsPerBenchAndIdJson(long workshopOwnerId) {
+        try {
+            Map<String, Long> testsPerBench = getTestsPerBenchAndId(workshopOwnerId); // your existing method
             return new ObjectMapper().writeValueAsString(testsPerBench);
         } catch (JsonProcessingException e) {
             logger.error("Failed to serialize tests per bench", e);
@@ -167,28 +195,54 @@ public class TestReportService {
         return reportRepository.countDistinctBikesBetween(start, end);
     }
 
-    public long countReportsThisMonth() {
-        LocalDate now = LocalDate.now();
-        return reportRepository.countByDateBetween(
-                now.withDayOfMonth(1),
-                now.withDayOfMonth(now.lengthOfMonth())
-        );
+    public double calculateBikeGrowthPercentage(long currentMonth, long lastMonth) {
+        if (lastMonth > 0) {
+            return ((currentMonth - lastMonth) * 100.0) / lastMonth;
+        } else {
+            return 100.0;
+        }
+    }
 
+    public double calculateUsageGrowthPercentage(long currentMonthUsage, long lastMonthUsage) {
+        if (lastMonthUsage == 0 && currentMonthUsage == 0) {
+            return 0.0;
+        } else if (lastMonthUsage == 0) {
+            return 100.0;
+        } else {
+            return ((currentMonthUsage - lastMonthUsage) * 100.0) / lastMonthUsage;
+        }
     }
 
     public long countAllReports() {
         return reportRepository.count();
     }
 
-    public long countReportsLastMonth() {
-        LocalDate now = LocalDate.now().minusMonths(1);
-        return reportRepository.countByDateBetween(
-                now.withDayOfMonth(1),
-                now.withDayOfMonth(now.lengthOfMonth())
-        );
+    public long countAllReportsForWorkshopOwner(Long workshopOwnerId) {
+        return reportRepository.countByTest_TestBench_Workshop_Owner_UserId(workshopOwnerId);
     }
 
+    public long countReportsThisMonth() {
+        LocalDate start = LocalDate.now().withDayOfMonth(1);
+        LocalDate end = start.plusMonths(1).minusDays(1);
+        return reportRepository.countByDateBetween(start, end);
+    }
 
+    public long countReportsLastMonth() {
+        LocalDate start = LocalDate.now().minusMonths(1).withDayOfMonth(1);
+        LocalDate end = start.withDayOfMonth(1).minusDays(1); // End of last month
+        return reportRepository.countByDateBetween(start, end);
 
+    }
+
+    public boolean updateComments(Long id, String comments) {
+        var testReport = reportRepository.findById(id);
+        if(testReport.isEmpty()) {
+            return false;
+        }
+        testReport.get().setComments(comments);
+        reportRepository.save(testReport.get());
+        return true;
+
+    }
 
 }

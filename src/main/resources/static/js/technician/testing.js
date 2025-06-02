@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
         button.disabled = true;
 
         try {
-            const response = await fetch("/api/test", {
+            const response = await fetch("/api/tests", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const interval = setInterval(async () => {
             try {
-                const response = await fetch(`/api/test/${testId}/status`, {
+                const response = await fetch(`/api/tests/${testId}/status`, {
                     headers: { "Accept": "application/json",
                         [header]: token
                     }
@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         completeButton.textContent = "View Test";
                         completeButton.className = "btn btn-success";
                         completeButton.addEventListener("click", function () {
-                            window.location.href = `/evaluation/1?eBikeId=${eBikeId}&testReportId=${testReportId}`;
+                            window.location.href = `/evaluation/report?eBikeId=${eBikeId}&testReportId=${testReportId}`;
                         });
 
                         // Append the new button where the old one was
@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function fetchTestReport(testId) {
         try {
-            const response = await fetch(`/api/test/${testId}/report`, {
+            const response = await fetch(`/api/tests/${testId}/report`, {
                 headers: { "Accept": "application/json",
                     [header]: token
                 }

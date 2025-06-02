@@ -1,3 +1,43 @@
 .status-col {
     width: 35px;
 }
+@media print {
+    body {
+        margin: 0;
+        font-size: 12pt;
+        color: #000;
+    }
+
+    nav, .buttons, .footer, .btn {
+        display: none !important; /* Hide UI elements */
+    }
+
+    .page-break {
+        page-break-before: always;
+    }
+
+    @page {
+        margin: 0;
+        size: A4;
+    }
+}
+
+.report-summary {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+    background-color: #f9f9f9;
+}
+.dropdown-checkboxes {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.big-checkbox {
+    transform: scale(1.5);
+}
+
+.content-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+}

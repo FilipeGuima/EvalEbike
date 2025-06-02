@@ -17,8 +17,7 @@
             <tr>
                 <th>Name</th>
                 <th>Email</th>
-                <th></th>
-            </tr>
+                <th>Actions</th> </tr>
             </thead>
             <tbody>
             <tr th:each="workshopOwner : ${workshopOwners}" class="clickable-row-workshopOwner" th:data-id="${workshopOwner.userId}">
@@ -34,7 +33,23 @@
                     </div>
                 </td>
                 <td th:text="${workshopOwner.email}">Email</td>
-                <td><i class="bi bi-three-dots-vertical"></i></td>
+                <td>
+                    <div class="dropdown" onclick="event.stopPropagation();">
+                        <button class="btn btn-sm btn-link text-dark" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                            </li>
+                            <li>
+                                <form th:action="@{/admin/deleteWorkshopOwner}" method="post" onsubmit="return confirm('Are you sure you want to delete this Workshop Owner? This action cannot be undone.');" onclick="event.stopPropagation();">
+                                    <input type="hidden" name="workshopOwnerId" th:value="${workshopOwner.userId}" />
+                                    <button type="submit" class="dropdown-item text-danger">Delete</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </td>
             </tr>
             </tbody>
         </table>
@@ -49,8 +64,7 @@
                 <th>Workshop</th>
                 <th>Location</th>
                 <th>Training Date</th>
-                <th></th>
-            </tr>
+                <th>Actions</th> </tr>
             </thead>
             <tbody>
             <tr th:each="technic : ${technicians}"  class="clickable-row-technician" th:data-id="${technic.userId}">
@@ -68,7 +82,23 @@
                 <td th:text="${technic.workshop != null ? technic.workshop.name : 'Unassigned'}">Workshop</td>
                 <td th:text="${technic.workshop != null ? technic.workshop.location : 'N/A'}">Location</td>
                 <td th:text="${technic.trainingDate}">Training Date</td>
-                <td><i class="bi bi-three-dots-vertical"></i></td>
+                <td>
+                    <div class="dropdown" onclick="event.stopPropagation();">
+                        <button class="btn btn-sm btn-link text-dark" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                            </li>
+                            <li>
+                                <form th:action="@{/admin/deleteTechnician}" method="post" onsubmit="return confirm('Are you sure you want to delete this Technician? This action cannot be undone.');" onclick="event.stopPropagation();">
+                                    <input type="hidden" name="technicianId" th:value="${technic.userId}" />
+                                    <button type="submit" class="dropdown-item text-danger">Delete</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </td>
             </tr>
             </tbody>
         </table>
@@ -83,15 +113,14 @@
                 <th>Email</th>
                 <th>Phone</th>
                 <th>Address</th>
-                <th></th>
-            </tr>
+                <th>Actions</th> </tr>
             </thead>
             <tbody>
             <tr th:each="customer : ${customers}"
                 class="clickable-row-customer"
                 th:attr="data-userid=${customer.userId}, data-role=${role}"
                 style="cursor: pointer;">
-            <td>
+                <td>
                     <div class="d-flex align-items-center">
                         <i class="bi bi-person-circle me-2"></i>
                         <div>
@@ -103,7 +132,23 @@
                 <td th:text="${customer.email}">Email</td>
                 <td th:text="${customer.phone}">Phone</td>
                 <td th:text="${customer.address}">Address</td>
-                <td><i class="bi bi-three-dots-vertical"></i></td>
+                <td>
+                    <div class="dropdown" onclick="event.stopPropagation();">
+                        <button class="btn btn-sm btn-link text-dark" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                            </li>
+                            <li>
+                                <form th:action="@{/admin/deleteCustomer}" method="post" onsubmit="return confirm('Are you sure you want to delete this Customer? This action cannot be undone.');" onclick="event.stopPropagation();">
+                                    <input type="hidden" name="customerId" th:value="${customer.userId}" />
+                                    <button type="submit" class="dropdown-item text-danger">Delete</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </td>
             </tr>
             </tbody>
         </table>
