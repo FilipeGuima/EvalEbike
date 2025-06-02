@@ -75,23 +75,21 @@ deploy:
   tags:
     - docker
   before_script:
-    - echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
-
     - |
+      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
+
       mkdir -p ~/.ssh
-      chmod 700 ~/.ssh
       echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
       chmod 600 ~/.ssh/gitlabrunner
-
       eval "$(ssh-agent -s)"
       ssh-add ~/.ssh/gitlabrunner
 
-      ssh-keyscan -H $EVALEBIKESERVER >> ~/.ssh/known_hosts
+      ssh-keyscan -H "$EVALEBIKESERVER" >> ~/.ssh/known_hosts
 
-      # Test connection to fail early if SSH setup is broken
-      ssh -o StrictHostKeyChecking=no -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER 'echo SSH connection succeeded'
-
-
+      # ✅ test login explicitly as 'student'
+      ssh -o StrictHostKeyChecking=no -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "echo SSH connection successful"
+  
+  
   script:
     # Build and push the spring app image
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
