@@ -98,10 +98,10 @@ deploy:
     - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
 
     - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "
-      export CI_REGISTRY_IMAGE=$IMAGE_NAME
-      export CI_COMMIT_REF_SLUG=$IMAGE_TAG
-      docker compose -f /home/student/docker-compose.yml pull &&
-      docker compose -f /home/student/docker-compose.yml down &&
+      export CI_REGISTRY_IMAGE=$IMAGE_NAME && \
+      export CI_COMMIT_REF_SLUG=$IMAGE_TAG && \
+      docker compose -f /home/student/docker-compose.yml pull && \
+      docker compose -f /home/student/docker-compose.yml down && \
       docker compose -f /home/student/docker-compose.yml up -d
       "
 
