@@ -43,21 +43,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         const badgeClass = report.status === "COMPLETED" ? "badge bg-success" : "badge bg-secondary";
 
-                        const link = document.createElement("a");
-                        link.href = `/evaluation/report?eBikeId=${bikeId}&testReportId=${report.id}`;
-                        link.textContent = `Test ${report.id} - ${report.date} - ${report.type} Test`;
-                        link.style.textDecoration = "none";
-                        link.style.color = "inherit";
-
                         const statusSpan = document.createElement("span");
                         statusSpan.className = badgeClass;
                         statusSpan.textContent = `${formatStatus(report.status)}`;
                         statusSpan.style.marginRight = "5%";
 
-                        item.appendChild(link);
+                        if (report.status === "COMPLETED") {
+                            const link = document.createElement("a");
+                            link.href = `/evaluation/report?eBikeId=${bikeId}&testReportId=${report.id}`;
+                            link.textContent = `Test ${report.id} - ${report.date} - ${report.type} Test`;
+                            link.style.textDecoration = "none";
+                            link.style.color = "inherit";
+                            item.appendChild(link);
+                        } else {
+                            const span = document.createElement("span");
+                            span.textContent = `Test ${report.id} - ${report.date} - ${report.type} Test`;
+                            item.appendChild(span);
+                        }
+
                         item.appendChild(statusSpan);
                         list.appendChild(item);
                     });
+
 
                     cell.appendChild(list);
                 }

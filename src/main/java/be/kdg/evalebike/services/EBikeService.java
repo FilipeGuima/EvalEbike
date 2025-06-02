@@ -50,8 +50,8 @@ public class EBikeService {
         return bikes;
     }
 
-    public List<Ebike> getAllEBikesWithEBikeModelForTechnician(Long technicianId) {
-        List<Ebike> bikes = ebikeRepository.findAllByEbikeModelByTechnician(technicianId);
+    public List<Ebike> getAllEBikesWithEBikeModelForTechnician(Long workshopId) {
+        List<Ebike> bikes = ebikeRepository.findAllByEbikeModelByTechnician(workshopId);
 
         for (Ebike bike : bikes) {
             if (bike.getTests() != null) {
@@ -66,9 +66,9 @@ public class EBikeService {
         return bikes;
     }
 
-    public Map<String, Object> getPaginatedBikesWithLatestTests(Long userId, int page, int pageSize) {
+    public Map<String, Object> getPaginatedBikesWithLatestTests(Long workshopId, int page, int pageSize) {
         List<Ebike> allBikes = Optional.ofNullable(
-                getAllEBikesWithEBikeModelForTechnician(userId)
+                getAllEBikesWithEBikeModelForTechnician(workshopId)
         ).orElse(Collections.emptyList());
 
         Map<Long, Test> latestTests = new HashMap<>();

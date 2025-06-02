@@ -25,7 +25,7 @@ body {
 }
 
 .btn-custom {
-    width: 80%; /* Full width */
+    width: 80%; /* Specific width for the primary custom button */
     padding: 15px 20px; /* Increase padding for a larger button */
     font-size: 18px; /* Slightly larger font size */
     background-color: #0070C0;
@@ -39,6 +39,16 @@ body {
     background-color: #005a99;
     cursor: pointer; /* Changes the cursor to indicate it's clickable */
 }
+
+.btn-outline-secondary {
+    border-radius: 0;
+}
+
+
+.text-center .btn-block + .btn-block {
+    margin-top: 0.75rem; /* Adjust this value as needed for spacing */
+}
+
 
 /* Optional: Adds spacing between the form and the card */
 .card-custom .form-group {
@@ -69,5 +79,3 @@ p.text-center.mb-4 {
     height: 15px; /* Size of the checkbox */
     border: 2px solid #000; /* Thicker black border */
 }
-
-

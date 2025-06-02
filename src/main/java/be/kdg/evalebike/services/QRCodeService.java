@@ -16,7 +16,7 @@ public class QRCodeService {
 
     private final String appBaseUrl;
 
-    public QRCodeService(@Value("${app.base-url}") String appBaseUrl) {
+    public QRCodeService(@Value("https://evalebikeproject.duckdns.org") String appBaseUrl) {
 
         if (appBaseUrl != null && appBaseUrl.endsWith("/")) {
             this.appBaseUrl = appBaseUrl.substring(0, appBaseUrl.length() - 1);

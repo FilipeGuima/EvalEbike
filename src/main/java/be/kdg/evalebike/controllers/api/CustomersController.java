@@ -3,6 +3,7 @@ package be.kdg.evalebike.controllers.api;
 import be.kdg.evalebike.controllers.api.dtos.CustomerSearchDto;
 import be.kdg.evalebike.controllers.api.dtos.EbikeDto;
 import be.kdg.evalebike.services.CustomerService;
+import be.kdg.evalebike.services.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -19,9 +20,11 @@ import java.util.stream.Collectors;
 public class CustomersController {
     private static final Logger log = LoggerFactory.getLogger(CustomersController.class);
     private final CustomerService customerService;
+    private final UserService userService;
 
-    public CustomersController(CustomerService customerService) {
+    public CustomersController(CustomerService customerService, UserService userService) {
         this.customerService = customerService;
+        this.userService = userService;
     }
 
     @GetMapping("/{customerName}")

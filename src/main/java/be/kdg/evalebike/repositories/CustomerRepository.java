@@ -56,24 +56,26 @@ public interface CustomerRepository extends JpaRepository <Customer, Long> {
 
 
     @Query(value = """
-    SELECT DISTINCT
-        u.user_id,
-        u.first_name,
-        u.last_name,
-        u.email,
-        c.phone
-    FROM
-        users u
-    JOIN
-        customer c ON u.user_id = c.user_id
-    JOIN
-        e_bike eb ON c.user_id = eb.customer_user_id
-    JOIN
-        test t ON eb.ebike_id = t.e_bike_ebike_id
-    WHERE
-        t.technician_user_id = :userId;
+SELECT DISTINCT
+    u.user_id,
+    u.first_name,
+    u.last_name,
+    u.email,
+    c.phone
+FROM
+    users u
+        JOIN
+    customer c ON u.user_id = c.user_id
+        JOIN
+    e_bike eb ON c.user_id = eb.customer_user_id
+        JOIN
+    test t ON eb.ebike_id = t.e_bike_ebike_id
+        JOIN
+    technician tech ON t.technician_user_id = tech.user_id
+WHERE
+    tech.workshop_workshop_id = :workshopId;
 """, nativeQuery = true)
-    List<CustomerDisplayDto> findAllByTechnicianId(Long userId);
+    List<CustomerDisplayDto> findAllByWorkshopId(Long workshopId);
 
 
 
@@ -82,6 +84,20 @@ public interface CustomerRepository extends JpaRepository <Customer, Long> {
             "LEFT JOIN FETCH e.ebikeModel " +
             "WHERE c.userId = :id")
     Optional<Customer> findByIdWithEbikesAndEbikeModel(@Param("id") Long id);
+
+    @Query("""
+    SELECT DISTINCT c
+    FROM Customer c
+    JOIN User u ON c.userId = u.userId
+    JOIN c.ebikes eb
+    JOIN eb.tests t
+    WHERE t.technician.userId = :technicianId
+    AND (
+        LOWER(u.firstName) LIKE LOWER(CONCAT('%', :name, '%'))
+        OR LOWER(u.lastName) LIKE LOWER(CONCAT('%', :name, '%'))
+    )
+    """)
+    Optional<List<Customer>> findAllCustomersByNameByTechnicianId(@Param("technicianId") Long technicianId, @Param("name") String name);
 
 
 }

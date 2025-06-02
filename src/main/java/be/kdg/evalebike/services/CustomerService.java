@@ -1,5 +1,9 @@
 package be.kdg.evalebike.services;
 
+
+import be.kdg.evalebike.domain.Role;
+import be.kdg.evalebike.repositories.UserRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import be.kdg.evalebike.controllers.api.dtos.CustomerBikeDTO;
 import be.kdg.evalebike.controllers.api.dtos.CustomerDisplayDto;
 import be.kdg.evalebike.domain.Customer;
@@ -7,6 +11,7 @@ import be.kdg.evalebike.domain.Ebike;
 import be.kdg.evalebike.repositories.CustomerRepository;
 import be.kdg.evalebike.repositories.EBikeRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,13 +20,19 @@ import java.util.Optional;
 @Service
 public class CustomerService {
     private final CustomerRepository customerRepository;
+    private final BCryptPasswordEncoder passwordEncoder;
 
-    public CustomerService(CustomerRepository customerRepository) {
+    public CustomerService(CustomerRepository customerRepository, BCryptPasswordEncoder passwordEncoder, UserRepository userRepository) {
         this.customerRepository = customerRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    public Customer createCustomer(Customer customer) {
+    public Customer createCustomer(Customer customer, Role role) {
+
+        String encodedPassword = passwordEncoder.encode(customer.getPassword());
+        customer.setPassword(encodedPassword);
         return customerRepository.save(customer);
+
     }
 
     public List<Customer> getAllCustomers() {
@@ -40,12 +51,16 @@ public class CustomerService {
         return customerRepository.findByIdWithEbikesAndEbikeModel(id);
     }
 
+    public Optional<List<Customer>> getCustomersByNameByTechnicianId(Long technicianId, String name) {
+        return customerRepository.findAllCustomersByNameByTechnicianId(technicianId, name);
+    }
+
     public List<CustomerBikeDTO> getCustomerWithEbikesByIdByCustomer(Long userId) {
         return customerRepository.findByIdWithEbikesByCustomer(userId);
     }
 
-    public List<CustomerDisplayDto> findAllCustomersById(Long userId) {
-        return customerRepository.findAllByTechnicianId(userId);
+    public List<CustomerDisplayDto> findAllCustomersById(Long workshopId) {
+        return customerRepository.findAllByWorkshopId(workshopId);
     }
 
     public long countAllCustomers() {

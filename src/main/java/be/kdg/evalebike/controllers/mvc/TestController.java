@@ -27,15 +27,13 @@ public class TestController {
     private final EBikeService eBikeService;
     private final TestBenchService testBenchService;
     private final TechnicianService technicianService;
-    private final TestReportService testReportService;
     private final ComponentService componentService;
 
-    public TestController(TestService testService, EBikeService eBikeService, TestBenchService testBenchService, TechnicianService technicianService, TestReportService testReportService, ComponentService componentService) {
+    public TestController(TestService testService, EBikeService eBikeService, TestBenchService testBenchService, TechnicianService technicianService, ComponentService componentService) {
         this.testService = testService;
         this.eBikeService = eBikeService;
         this.testBenchService = testBenchService;
         this.technicianService = technicianService;
-        this.testReportService = testReportService;
         this.componentService = componentService;
     }
 
@@ -121,7 +119,5 @@ public class TestController {
         model.addAttribute("eBikeId", eBikeId);
         return "technician/testing";
     }
-
-
 
 }

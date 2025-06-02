@@ -56,14 +56,14 @@ public class SecurityConfig {
 
                             if (exception instanceof BadCredentialsException) {
                                 errorMessage = "Invalid username or password";
+                            } else if (exception instanceof UsernameNotFoundException &&
+                                    exception.getMessage().equals("User is not authorized")) {
+                                errorMessage = "Your account is not yet approved by an admin.";
                             } else {
                                 errorMessage = "Authentication failed: " + exception.getMessage();
                             }
 
-                            // Store the error message in session so you can show it on the login page
                             req.getSession().setAttribute("errorMessage", errorMessage);
-
-                            // Redirect back to login page
                             resp.sendRedirect("/login?error");
                         })
                         .permitAll())
