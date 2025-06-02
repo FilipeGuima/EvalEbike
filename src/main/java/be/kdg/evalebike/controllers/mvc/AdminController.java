@@ -246,7 +246,7 @@ public class AdminController {
         model.addAttribute("numberBenches", testBenchService.getAllBenches().size());
         model.addAttribute("numberActiveBenches", testBenchService.getBenchesByStatus(BenchStatus.ACTIVE).size());
 
-        return "/admin/users/approveTechnician";
+        return "admin/users/approveTechnician";
     }
 
     @GetMapping("/approveworkshopowner")
