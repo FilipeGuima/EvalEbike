@@ -30,7 +30,6 @@
     </a>
     <a class="nav-link" th:classappend="${page == 'users'} ? 'active'" th:href="@{/admin/users}">Users</a>
     <a class="nav-link" th:classappend="${page == 'workshop'} ? 'active'" th:href="@{/admin/workshop}">Workshop</a>
-    <a class="nav-link ms-auto" href="#"><i class="bi bi-search"></i> Search</a>
   </nav>
 </header>
 
@@ -60,7 +59,6 @@
       <div th:if="${pages == 'customers'}" class="ms-auto">
         <input type="text" id="customerSearchInput" class="form-control" placeholder="Search Customers...">
       </div>
-      <a th:unless="${pages == 'customers'}" class="nav-link ms-auto" href="#"><i class="bi bi-search"></i> Search</a>
     </nav>
   </div>
 </header>
@@ -91,7 +89,6 @@
     </a>
     <a class="nav-link" th:classappend="${page == 'customers'} ? 'active'" th:href="@{/workshopowner/technicians}">Technicians</a>
     <a class="nav-link" th:classappend="${page == 'workshop'} ? 'active'" th:href="@{/workshopowner/workshop}">Workshop</a>
-    <a class="nav-link ms-auto" href="#"><i class="bi bi-search"></i> Search</a>
   </nav>
 </header>
 
