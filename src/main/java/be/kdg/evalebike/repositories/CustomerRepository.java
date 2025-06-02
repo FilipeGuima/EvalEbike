@@ -83,5 +83,19 @@ public interface CustomerRepository extends JpaRepository <Customer, Long> {
             "WHERE c.userId = :id")
     Optional<Customer> findByIdWithEbikesAndEbikeModel(@Param("id") Long id);
 
+    @Query("""
+    SELECT DISTINCT c
+    FROM Customer c
+    JOIN User u ON c.userId = u.userId
+    JOIN c.ebikes eb
+    JOIN eb.tests t
+    WHERE t.technician.userId = :technicianId
+    AND (
+        LOWER(u.firstName) LIKE LOWER(CONCAT('%', :name, '%'))
+        OR LOWER(u.lastName) LIKE LOWER(CONCAT('%', :name, '%'))
+    )
+    """)
+    Optional<List<Customer>> findAllCustomersByNameByTechnicianId(@Param("technicianId") Long technicianId, @Param("name") String name);
+
 
 }

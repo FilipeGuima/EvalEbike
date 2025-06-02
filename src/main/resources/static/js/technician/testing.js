@@ -120,6 +120,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } catch (error) {
                 console.error("Error fetching test status:", error);
+
+                clearInterval(interval);
+
+                button.textContent = "Test Failed";
+                button.className = "btn btn-danger";
+                button.disabled = false;
+
+                button.addEventListener("click", () => {
+                    window.location.href = `/technician/bikes`;
+                });
             }
         }, 5000);
     }

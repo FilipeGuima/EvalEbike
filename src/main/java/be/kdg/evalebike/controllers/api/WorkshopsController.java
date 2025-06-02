@@ -1,12 +1,15 @@
 package be.kdg.evalebike.controllers.api;
 
 import be.kdg.evalebike.controllers.api.dtos.*;
+import be.kdg.evalebike.domain.Role;
 import be.kdg.evalebike.domain.WorkShop;
 import be.kdg.evalebike.domain.WorkShopOwner;
 import be.kdg.evalebike.security.UserDetailsImpl;
 import be.kdg.evalebike.services.WorkshopOwnerService;
 import be.kdg.evalebike.services.WorkshopService;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +21,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/workshops")
 public class WorkshopsController {
+    private final Logger logger= LoggerFactory.getLogger(WorkshopsController.class);
     private final WorkshopOwnerService workshopOwnerService;
     private final WorkshopService workshopService;
     private final WorkShopMapper workShopMapper;
@@ -30,8 +34,11 @@ public class WorkshopsController {
 
     // For ADMIN: provides ownerId
     @PostMapping()
-    public ResponseEntity<WorkshopResponseDto> addWorkshop(@RequestBody @Valid NewWorkshopDto newWorkshopDto) {
+    public ResponseEntity<WorkshopResponseDto> addWorkshop(@RequestBody @Valid NewWorkshopDto newWorkshopDto, @AuthenticationPrincipal UserDetailsImpl user) {
         var owner = workshopOwnerService.getWorkshopOwnerWithWorkshops(newWorkshopDto.ownerId());
+        if (!user.getRole().equals(Role.ADMIN)) {
+            return ResponseEntity.badRequest().build();
+        }
         if (owner.isEmpty()) {
             return ResponseEntity.badRequest().build();
         }

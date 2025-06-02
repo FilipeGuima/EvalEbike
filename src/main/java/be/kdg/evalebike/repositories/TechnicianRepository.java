@@ -21,5 +21,6 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
 
     List<Technician> findByWorkshopWorkshopIdIn(List<Long> workshopIds);
 
+    List<Technician> findByAuthorizedFalse();
 }
 
