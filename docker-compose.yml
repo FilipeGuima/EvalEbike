@@ -14,30 +14,27 @@ services:
   #      - db-data:/var/lib/postgresql/data
   #    networks:
   #      - spring_network
-  
-  postgres_evalebike_test_db:
-    image: postgres:17.2-alpine
-    restart: always
-    environment:
-      POSTGRES_DB: 'evalebike-test'
-      POSTGRES_USER: 'spring'
-      POSTGRES_PASSWORD: 'spring'
-    ports:
-      - "5059:5432"
-    volumes:
-      - db-data-test:/var/lib/postgresql/data-test
+
+  # Test database - commented out for production deployment
+  # postgres_evalebike_test_db:
+  #   image: postgres:17.2-alpine
+  #   restart: always
+  #   environment:
+  #     POSTGRES_DB: 'evalebike-test'
+  #     POSTGRES_USER: 'spring'
+  #     POSTGRES_PASSWORD: 'spring'
+  #   ports:
+  #     - "5059:5432"
+  #   volumes:
+  #     - db-data-test:/var/lib/postgresql/data-test
 
   spring-app:
-    image: annamestres/spring-app:main
+    image: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_REF_SLUG}
     container_name: spring-app
-    #    depends_on:
-    #      - postgres_evalebikeproject_db
     ports:
       - "8080"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_evalebikeproject_db:5432/evalebike
-      SPRING_DATASOURCE_USERNAME: admin
-      SPRING_DATASOURCE_PASSWORD: admin
+      SPRING_PROFILES_ACTIVE: prod
     networks:
       - spring_network
 
@@ -60,8 +57,7 @@ services:
 
 volumes:
   db-data:
-  db-data-test:
 
 networks:
   spring_network:
-    external: true
+    driver: bridge

@@ -90,25 +90,25 @@ deploy:
 
       # Test connection to fail early if SSH setup is broken
       ssh -o StrictHostKeyChecking=no -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER 'echo SSH connection succeeded'
-  
-  
+
+
   script:
-    - |
-      for i in {1..10}; do
-        docker info && break || sleep 3
-      done
+    # Build and push the spring app image
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     - docker push $IMAGE_NAME:$IMAGE_TAG
 
     # Send docker-compose.yml content to remote server using SSH and 'cat'
-    - ssh student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
+    - ssh -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
 
     # SSH into server and run docker-compose using the uploaded file
-    - ssh student@$EVALEBIKESERVER "
+    - ssh -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "
+      export CI_REGISTRY_IMAGE=$IMAGE_NAME &&
+      export CI_COMMIT_REF_SLUG=$IMAGE_TAG &&
       docker compose -f /home/student/docker-compose.yml pull &&
       docker compose -f /home/student/docker-compose.yml down &&
       docker compose -f /home/student/docker-compose.yml up -d
       "
+
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   needs: ["test"]
