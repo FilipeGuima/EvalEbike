@@ -5,7 +5,7 @@ COPY gradlew gradlew
 RUN chmod +x gradlew
 
 COPY . .
-RUN #./gradlew bootJar
+#RUN ./gradlew bootJar
 RUN ./gradlew bootJar --stacktrace --info
 
 # Runtime stage
