@@ -191,7 +191,8 @@ public class WorkShopOwnerController {
 
         WorkshopOwnerViewModel workshopOwner = workshopOwnerService.getWorkshopOwnerByUserId(user.getUserId())
                 .map(owner -> new WorkshopOwnerViewModel(owner.getUserId(), owner.getFirstName(), owner.getLastName()))
-                .orElseThrow();
+                .orElseThrow(() -> new RuntimeException("Workshop owner not found for user ID: " + user.getUserId()));
+        ;
 
         List<WorkShop> workshops = workshopService.getWorkshopsByOwner(workshopOwner.id()).orElseThrow();
         List<Long> workshopIds = workshops.stream()
