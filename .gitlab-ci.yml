@@ -93,7 +93,10 @@ deploy:
   
   
   script:
-    # Build and push the spring app image
+    - |
+      for i in {1..10}; do
+        docker info && break || sleep 3
+      done
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     - docker push $IMAGE_NAME:$IMAGE_TAG
 
@@ -106,7 +109,6 @@ deploy:
       docker compose -f /home/student/docker-compose.yml down &&
       docker compose -f /home/student/docker-compose.yml up -d
       "
-
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   needs: ["test"]
