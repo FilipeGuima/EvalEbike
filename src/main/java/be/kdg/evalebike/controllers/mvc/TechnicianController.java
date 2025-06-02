@@ -78,7 +78,9 @@ public class TechnicianController {
 
     @GetMapping("/viewCustomer")
     public String viewCustomers(Model model, @AuthenticationPrincipal UserDetailsImpl user) {
-        List<CustomerDisplayDto> customers = customerService.findAllCustomersById(user.getUserId());
+        Technician technician = technicianService.getTechnicianById(user.getUserId()).orElseThrow();
+
+        List<CustomerDisplayDto> customers = customerService.findAllCustomersById(technician.getWorkshop().getWorkshopId());
         model.addAttribute("customers", customers);
         model.addAttribute("pages", "customers");
         model.addAttribute("role", "technician");
@@ -159,9 +161,10 @@ public class TechnicianController {
         if (user == null) {
             return "redirect:/login";
         }
+        Technician technician = technicianService.getTechnicianById(user.getUserId()).orElseThrow();
 
         int pageSize = 10;
-        Map<String, Object> bikeData = eBikeService.getPaginatedBikesWithLatestTests(user.getUserId(), page, pageSize);
+        Map<String, Object> bikeData = eBikeService.getPaginatedBikesWithLatestTests(technician.getWorkshop().getWorkshopId(), page, pageSize);
 
         model.addAttribute("bikes", bikeData.get("bikes"));
         model.addAttribute("latestTests", bikeData.get("latestTests"));

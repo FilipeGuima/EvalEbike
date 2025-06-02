@@ -265,8 +265,9 @@ FROM
     LEFT JOIN FETCH e.tests t
     LEFT JOIN FETCH t.testBench
     LEFT JOIN FETCH t.technician tec
-    WHERE tec.userId = :technicianId
+    LEFT JOIN FETCH tec.workshop w
+    WHERE w.workshopId = :workshopId
 """)
-    List<Ebike> findAllByEbikeModelByTechnician(Long technicianId);
+    List<Ebike> findAllByEbikeModelByTechnician(Long workshopId);
 
 }

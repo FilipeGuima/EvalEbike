@@ -59,8 +59,8 @@ public class CustomerService {
         return customerRepository.findByIdWithEbikesByCustomer(userId);
     }
 
-    public List<CustomerDisplayDto> findAllCustomersById(Long userId) {
-        return customerRepository.findAllByTechnicianId(userId);
+    public List<CustomerDisplayDto> findAllCustomersById(Long workshopId) {
+        return customerRepository.findAllByWorkshopId(workshopId);
     }
 
     public long countAllCustomers() {

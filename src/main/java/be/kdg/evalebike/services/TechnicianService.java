@@ -37,7 +37,7 @@ public class TechnicianService {
     }
 
     public Optional<Technician> getTechnicianById(Long id) {
-        return technicianRepository.findById(id);
+        return technicianRepository.findByIdWithWorkshop(id);
     }
 
 

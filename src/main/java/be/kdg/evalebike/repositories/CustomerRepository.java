@@ -70,10 +70,12 @@ public interface CustomerRepository extends JpaRepository <Customer, Long> {
         e_bike eb ON c.user_id = eb.customer_user_id
     JOIN
         test t ON eb.ebike_id = t.e_bike_ebike_id
+    JOIN
+        workshop w ON w.workshop_id = t.technician_workshop_workshop_id
     WHERE
-        t.technician_user_id = :userId;
+        w.workshop_id = :workshopId;
 """, nativeQuery = true)
-    List<CustomerDisplayDto> findAllByTechnicianId(Long userId);
+    List<CustomerDisplayDto> findAllByWorkshopId(Long workshopId);
 
 
 
