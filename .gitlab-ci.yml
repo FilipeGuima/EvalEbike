@@ -76,18 +76,24 @@ deploy:
     - docker
   before_script:
     - |
+      echo "🔐 Logging into Docker..."
       echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
 
+      echo "📁 Setting up SSH key..."
       mkdir -p ~/.ssh
       echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
       chmod 600 ~/.ssh/gitlabrunner
       eval "$(ssh-agent -s)"
       ssh-add ~/.ssh/gitlabrunner
 
+      echo "🔍 Scanning SSH host key for $EVALEBIKESERVER..."
       ssh-keyscan -H "$EVALEBIKESERVER" >> ~/.ssh/known_hosts
 
-      # ✅ test login explicitly as 'student'
-      ssh -o StrictHostKeyChecking=no -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "echo SSH connection successful"
+      echo "🧪 Testing SSH connection to student@$EVALEBIKESERVER..."
+      ssh -vvv -o StrictHostKeyChecking=no -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "echo ✅ SSH connection successful" || {
+        echo "❌ SSH connection failed"
+        exit 1
+      }
   
   
   script:
