@@ -64,10 +64,15 @@ document.addEventListener("DOMContentLoaded", function () {
             await pollTestStatus(testId);
 
         } catch (error) {
-            console.error("Error:", error);
-            alert("Error starting test: " + error.message);
-            button.innerHTML = "Start Test";
+            console.error("Error starting test:", error);
+
+            button.textContent = "Test Failed";
+            button.className = "btn btn-danger";
             button.disabled = false;
+
+            button.addEventListener("click", () => {
+                window.location.href = `/technician/bikes`;
+            });
         }
     });
 
@@ -83,8 +88,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
 
                 if (!response.ok) {
-                    throw new Error("Failed to fetch test status");
-                }
+                    console.error("Error retrieving test status", error);
+
+                    button.textContent = "Test Failed";
+                    button.className = "btn btn-danger";
+                    button.disabled = false;
+
+                    button.addEventListener("click", () => {
+                        window.location.href = `/technician/bikes`;
+                    });                }
 
                 const data = await response.json();
 
