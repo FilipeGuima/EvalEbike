@@ -90,6 +90,9 @@ public class AdminController {
         long errorsLastMonth = testErrorService.countErrorsLastMonth();
         double errorGrowth = testErrorService.calculateErrorGrowth(errorsThisMonth, errorsLastMonth);
 
+        List<Technician> pendingTechnicians = technicianService.getPendingTechnicians();
+        List<WorkShopOwner> pendingWorkshopOwners = workshopOwnerService.getPendingWorkshopOwners();
+
         model.addAttribute("thisMonthUse", thisMonthUse);
         model.addAttribute("lastMonthUse", lastMonthUse);
         model.addAttribute("usagePercentage", usagePercentage);
@@ -110,6 +113,8 @@ public class AdminController {
         model.addAttribute("errorsLastMonth", errorsLastMonth);
         model.addAttribute("errorGrowth", errorGrowth);
         model.addAttribute("testErrors", testErrors);
+        model.addAttribute("pendingTechnicians", technicianService.getPendingTechnicians());
+        model.addAttribute("pendingWorkshopOwners", workshopOwnerService.getPendingWorkshopOwners());
 
         return "admin/dashboard";
     }

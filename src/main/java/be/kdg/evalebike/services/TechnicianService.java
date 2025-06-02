@@ -99,4 +99,8 @@ public class TechnicianService {
         return technicianRepository.findById(id);
     }
 
+    public List<Technician> getPendingTechnicians() {
+        return technicianRepository.findByAuthorizedFalse();
+    }
+
 }

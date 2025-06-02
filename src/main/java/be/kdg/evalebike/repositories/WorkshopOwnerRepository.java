@@ -46,4 +46,6 @@ FROM
     CustomerServiceByOwner cso;
 """, nativeQuery = true)
     long countCustomersByWorkshopOwnerId(@Param("userId") Long userId);
+
+    List<WorkShopOwner> findByAuthorizedFalse();
 }
