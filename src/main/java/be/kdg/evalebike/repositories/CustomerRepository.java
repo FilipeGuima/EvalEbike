@@ -56,24 +56,24 @@ public interface CustomerRepository extends JpaRepository <Customer, Long> {
 
 
     @Query(value = """
-    SELECT DISTINCT
-        u.user_id,
-        u.first_name,
-        u.last_name,
-        u.email,
-        c.phone
-    FROM
-        users u
-    JOIN
-        customer c ON u.user_id = c.user_id
-    JOIN
-        e_bike eb ON c.user_id = eb.customer_user_id
-    JOIN
-        test t ON eb.ebike_id = t.e_bike_ebike_id
-    JOIN
-        workshop w ON w.workshop_id = t.technician_workshop_workshop_id
-    WHERE
-        w.workshop_id = :workshopId;
+SELECT DISTINCT
+    u.user_id,
+    u.first_name,
+    u.last_name,
+    u.email,
+    c.phone
+FROM
+    users u
+        JOIN
+    customer c ON u.user_id = c.user_id
+        JOIN
+    e_bike eb ON c.user_id = eb.customer_user_id
+        JOIN
+    test t ON eb.ebike_id = t.e_bike_ebike_id
+        JOIN
+    technician tech ON t.technician_user_id = tech.user_id
+WHERE
+    tech.workshop_workshop_id = :workshopId;
 """, nativeQuery = true)
     List<CustomerDisplayDto> findAllByWorkshopId(Long workshopId);
 
