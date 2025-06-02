@@ -28,10 +28,10 @@ public class AdminController {
     private final TestService testService;
     private final TestErrorService testErrorService;
     private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(AdminController.class);
+    private final UserService userService;
 
 
-
-    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, EBikeService ebikeService, TestBenchService testBenchService, TechnicianService technicianService, CustomerService customerService, TestReportService testReportService, TestService testService, TestErrorService testErrorService) {
+    public AdminController(AdminService adminService, WorkshopOwnerService workshopOwnerService, WorkshopService workshopService, EBikeService ebikeService, TestBenchService testBenchService, TechnicianService technicianService, CustomerService customerService, TestReportService testReportService, TestService testService, TestErrorService testErrorService, UserService userService) {
         this.adminService = adminService;
         this.workshopService = workshopService;
         this.workshopOwnerService = workshopOwnerService;
@@ -42,6 +42,7 @@ public class AdminController {
         this.testReportService = testReportService;
         this.testService = testService;
         this.testErrorService = testErrorService;
+        this.userService = userService;
     }
 
     @GetMapping
@@ -89,6 +90,9 @@ public class AdminController {
         long errorsLastMonth = testErrorService.countErrorsLastMonth();
         double errorGrowth = testErrorService.calculateErrorGrowth(errorsThisMonth, errorsLastMonth);
 
+        List<Technician> pendingTechnicians = technicianService.getPendingTechnicians();
+        List<WorkShopOwner> pendingWorkshopOwners = workshopOwnerService.getPendingWorkshopOwners();
+
         model.addAttribute("thisMonthUse", thisMonthUse);
         model.addAttribute("lastMonthUse", lastMonthUse);
         model.addAttribute("usagePercentage", usagePercentage);
@@ -109,6 +113,8 @@ public class AdminController {
         model.addAttribute("errorsLastMonth", errorsLastMonth);
         model.addAttribute("errorGrowth", errorGrowth);
         model.addAttribute("testErrors", testErrors);
+        model.addAttribute("pendingTechnicians", technicianService.getPendingTechnicians());
+        model.addAttribute("pendingWorkshopOwners", workshopOwnerService.getPendingWorkshopOwners());
 
         return "admin/dashboard";
     }
@@ -352,6 +358,11 @@ public class AdminController {
         return "redirect:/admin/bikes";
     }
 
+    @PostMapping("deleteUser")
+    public String deleteUser(@RequestParam Long userId) {
+        userService.deleteUser(userId);
+        return "redirect:/admin/users";
+    }
 
     @GetMapping("/benches/{benchID}")
     public String getBenchReport(@AuthenticationPrincipal UserDetailsImpl user, Model model, @PathVariable Long benchID) {

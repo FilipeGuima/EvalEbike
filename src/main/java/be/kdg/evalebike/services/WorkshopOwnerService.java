@@ -62,4 +62,8 @@ public class WorkshopOwnerService {
     public void deleteWorkshopOwner(Long workshopOwnerId) {
         workshopOwnerRepository.deleteById(workshopOwnerId);
     }
+
+    public List<WorkShopOwner> getPendingWorkshopOwners() {
+        return workshopOwnerRepository.findByAuthorizedFalse();
+    }
 }

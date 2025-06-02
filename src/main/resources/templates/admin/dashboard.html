@@ -71,15 +71,38 @@
         <div class="col-md-6">
             <div class="card p-3">
                 <h5>Notifications</h5>
+
                 <ul th:each="mantainanceBench : ${maintenanceBenches}">
-                    <li>Test bench <span th:text="${mantainanceBench.workshop.getName()} +' ' + ${mantainanceBench.serialNumber}">E-bis 2</span> needs Maintenance</li>
+                    <li>
+                        Test bench <span th:text="${mantainanceBench.workshop.getName()} +' ' + ${mantainanceBench.serialNumber}">E-bis 2</span> needs Maintenance
+                    </li>
                 </ul>
+
                 <ul th:each="newBench : ${newBenches}">
-                    <li>Test bench <span th:text="${newBench.workshop.getName()} +' ' + ${newBench.serialNumber}">E-bis 2</span> pending approval</li>
+                    <li>
+                        Test bench <span th:text="${newBench.workshop.getName()} +' ' + ${newBench.serialNumber}">E-bis 2</span> pending approval
+                    </li>
                 </ul>
-                <p th:classappend="${newBenches.isEmpty() and maintenanceBenches.isEmpty()} ? '' : ' d-none'">There are no notifications</p>
+
+                <ul th:each="tech : ${pendingTechnicians}">
+                    <li>
+                        Technician <span th:text="${tech.firstName + ' ' + tech.lastName}">Name</span> is pending approval
+                    </li>
+                </ul>
+
+                <ul th:each="owner : ${pendingWorkshopOwners}">
+                    <li>
+                        Workshop owner <span th:text="${owner.firstName + ' ' + owner.lastName}">Name</span> is pending approval
+                    </li>
+                </ul>
+
+                <p th:if="${newBenches.isEmpty() and maintenanceBenches.isEmpty() and pendingTechnicians.isEmpty() and pendingWorkshopOwners.isEmpty()}"
+                   class="text-success">
+                    ✔ No notifications
+                </p>
             </div>
         </div>
+
 
         <!-- Error Log -->
         <div class="col-md-6">
