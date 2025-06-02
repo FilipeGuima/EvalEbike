@@ -120,7 +120,6 @@ public class TestService {
                 .orElseThrow(() -> new RuntimeException("Test not found with id: " + testId));
     }
 
-
     public List<TestReport> getTestsByBikeId(Long bikeId) {
         return testRepository.getTestsByEBikeId(bikeId);
     }
