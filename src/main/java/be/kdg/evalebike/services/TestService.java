@@ -107,6 +107,8 @@ public class TestService {
 
     public Test getTest(long testId) {return testRepository.findById(testId).get();}
 
+    public Test getTestWithTestBench(long testId) {return testRepository.findByIdWithTestBench(testId).get();}
+
     public Test getTestWithComponents(long testId) {return testRepository.findByIdWithComponents(testId).get();}
 
     public void deleteTest(long testId) {testRepository.deleteById(testId);}

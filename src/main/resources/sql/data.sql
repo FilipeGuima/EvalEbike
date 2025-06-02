@@ -69,7 +69,7 @@ VALUES (
 -- Insert into test_bench
 INSERT INTO public.test_bench (bench_status, creation_date, workshop_workshop_id)
 VALUES
-    (0, '2023-10-01', 1),
+    (1, '2023-10-01', 1),
     (1, '2023-12-12', 1),
     (1, '2024-12-12', 2);
 

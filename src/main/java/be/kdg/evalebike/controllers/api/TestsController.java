@@ -2,10 +2,13 @@ package be.kdg.evalebike.controllers.api;
 
 import be.kdg.evalebike.controllers.api.dtos.PreTestDto;
 import be.kdg.evalebike.controllers.api.dtos.TestStatusResponseDto;
+import be.kdg.evalebike.domain.BenchStatus;
+import be.kdg.evalebike.domain.TestBench;
 import be.kdg.evalebike.domain.TestReport;
 import be.kdg.evalebike.domain.TestStatus;
 import be.kdg.evalebike.exceptions.EmptyTestResponseException;
 import be.kdg.evalebike.exceptions.TestBenchCommunicationException;
+import be.kdg.evalebike.services.TestBenchService;
 import be.kdg.evalebike.services.TestErrorService;
 import be.kdg.evalebike.services.TestReportService;
 import be.kdg.evalebike.services.TestService;
@@ -22,18 +25,24 @@ public class TestsController {
     private final TestService testService;
     private final TestReportService testReportService;
     private final TestErrorService testErrorService;
+    private final TestBenchService testBenchService;
 
-    public TestsController(TestService testService, TestReportService testReportService, TestErrorService testErrorService) {
+    public TestsController(TestService testService, TestReportService testReportService, TestErrorService testErrorService, TestBenchService testBenchService) {
         this.testService = testService;
         this.testReportService = testReportService;
         this.testErrorService = testErrorService;
+        this.testBenchService = testBenchService;
     }
 
     @PostMapping
     public ResponseEntity<?> startTest(@RequestBody PreTestDto preTestDto) {
-        var test = testService.getTest(preTestDto.testId());
+        var test = testService.getTestWithTestBench(preTestDto.testId());
         try {
             ResponseEntity<String> response = testService.startTest(preTestDto.testId(), preTestDto.type());
+
+            TestBench testBench = test.getTestBench();
+            testBench.setBenchStatus(BenchStatus.ACTIVE);
+            testBenchService.saveTestBench(testBench);
 
             TestReport testReport = new TestReport();
             testReport.setPreTest(test.isPreTest());
@@ -93,7 +102,10 @@ public class TestsController {
     @GetMapping("{id}/report")
     public ResponseEntity<String> getTestReport(@PathVariable Long id) {
         try{
-            var test = testService.getTest(id);
+            var test = testService.getTestWithTestBench(id);
+            TestBench testBench = test.getTestBench();
+            testBench.setBenchStatus(BenchStatus.INACTIVE);
+            testBenchService.saveTestBench(testBench);
             return testReportService.createTestReport(test.getTestReport());
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body("Error retrieving test status: " + e.getMessage());
