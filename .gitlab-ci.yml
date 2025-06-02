@@ -86,11 +86,11 @@ deploy:
       eval "$(ssh-agent -s)"
       ssh-add ~/.ssh/gitlabrunner
 
-      echo "🔍 Scanning SSH host key for $EVALEBIKESERVER..."
-      ssh-keyscan -H "$EVALEBIKESERVER" >> ~/.ssh/known_hosts
-
-      echo "🧪 Testing SSH connection to student@$EVALEBIKESERVER..."
-      ssh -vvv -o StrictHostKeyChecking=no -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "echo ✅ SSH connection successful" || { echo "❌ SSH connection failed"; exit 1; }
+#      echo "🔍 Scanning SSH host key for $EVALEBIKESERVER..."
+#      ssh-keyscan -H "$EVALEBIKESERVER" >> ~/.ssh/known_hosts
+#
+#      echo "🧪 Testing SSH connection to student@$EVALEBIKESERVER..."
+#      ssh -vvv -o StrictHostKeyChecking=no -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "echo ✅ SSH connection successful" || { echo "❌ SSH connection failed"; exit 1; }
 
   script:
     # Build and push the spring app image
