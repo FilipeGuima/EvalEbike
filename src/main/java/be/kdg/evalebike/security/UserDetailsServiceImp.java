@@ -19,6 +19,10 @@ public class UserDetailsServiceImp implements UserDetailsService {
     public UserDetails loadUserByUsername(final String username) throws UsernameNotFoundException {
         return userRepository.findByEmailIgnoreCase(username)
                 .map(user -> {
+                    if (!user.isAuthorized()) {
+                        throw new UsernameNotFoundException("User is not authorized");
+                    }
+
                     Role role;
                     switch (user) {
                         case Technician t -> role = Role.TECHNICIAN;
@@ -27,8 +31,10 @@ public class UserDetailsServiceImp implements UserDetailsService {
                         case Admin a -> role = Role.ADMIN;
                         default -> throw new IllegalStateException("Unexpected value: " + user);
                     }
-                    return new UserDetailsImpl(user.getEmail(), user.getPassword(),role, user.getUserId());
+
+                    return new UserDetailsImpl(user.getEmail(), user.getPassword(), role, user.getUserId());
                 })
-                .orElseThrow(() -> new UsernameNotFoundException(username));
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
     }
+
 }
