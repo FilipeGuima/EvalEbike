@@ -1,5 +1,6 @@
 package be.kdg.evalebike.controllers.mvc;
 
+import be.kdg.evalebike.controllers.mvc.viewmodels.NewUserViewModel;
 import be.kdg.evalebike.controllers.api.dtos.CustomerBikeDTO;
 import be.kdg.evalebike.controllers.api.dtos.CustomerDisplayDto;
 import be.kdg.evalebike.controllers.api.dtos.EbikeCustomerIdDto;
@@ -10,10 +11,14 @@ import be.kdg.evalebike.services.CustomerService;
 import be.kdg.evalebike.services.EBikeService;
 import be.kdg.evalebike.services.EBikeModelService;
 import be.kdg.evalebike.services.TechnicianService;
+import be.kdg.evalebike.services.UserService;
+import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 import java.time.LocalDate;
 import java.util.*;
 
@@ -24,13 +29,15 @@ public class TechnicianController {
     private final EBikeService eBikeService;
     private final CustomerService customerService;
     private final EBikeModelService ebikeModelService;
+    private final UserService userService;
 
     public TechnicianController(TechnicianService technicianService, EBikeService eBikeService,
-                                CustomerService customerService, EBikeModelService ebikeModelService) {
+                                CustomerService customerService, EBikeModelService ebikeModelService, UserService userService) {
         this.technicianService = technicianService;
         this.eBikeService = eBikeService;
         this.customerService = customerService;
         this.ebikeModelService = ebikeModelService;
+        this.userService = userService;
     }
 
     @GetMapping("/customer")
@@ -46,18 +53,26 @@ public class TechnicianController {
                               @RequestParam String lastName,
                               @RequestParam String email,
                               @RequestParam String phone,
-                              @RequestParam String address) {
+                              @RequestParam String address,
+                              RedirectAttributes redirectAttributes
+                              ) {
 
         Customer customer = new Customer();
+
         customer.setFirstName(firstName);
         customer.setLastName(lastName);
         customer.setEmail(email);
         customer.setPhone(phone);
         customer.setAddress(address);
         customer.setAuthorized(true);
+        customer.setPassword(firstName + "_" + "123");
 
-        customerService.createCustomer(customer);
+        customerService.createCustomer(customer,Role.USER);
 
+        redirectAttributes.addFlashAttribute("successMessage",
+                "Customer '" + customer.getFirstName() + " " + customer.getLastName() + "' has been created successfully!" +
+                        " They will appear in this list once an initial test has been recorded."
+);
         return "redirect:/technician/viewCustomer";
     }
 
