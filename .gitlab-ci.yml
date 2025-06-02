@@ -94,18 +94,22 @@ deploy:
     - export IMAGE_TAG="$CI_COMMIT_REF_SLUG"
 
   script:
-    - echo "Building image $IMAGE_NAME:$IMAGE_TAG"
-    - docker build -t "$IMAGE_NAME:$IMAGE_TAG" .
-    - docker push "$IMAGE_NAME:$IMAGE_TAG"
+    # Build and push the spring app image
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+    - docker push $IMAGE_NAME:$IMAGE_TAG
 
+    # Send docker-compose.yml content to remote server using SSH and 'cat'
     - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "cat > /home/student/docker-compose.yml" < docker-compose.yml
 
-    - ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "
-      docker compose -f /home/student/docker-compose.yml pull &&
-      docker compose -f /home/student/docker-compose.yml down &&
-      docker compose -f /home/student/docker-compose.yml up -d
+    # SSH into server and deploy using docker compose
+    - |
+      ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -i ~/.ssh/gitlabrunner student@$EVALEBIKESERVER "
+        export CI_REGISTRY_IMAGE=$IMAGE_NAME;
+        export CI_COMMIT_REF_SLUG=$IMAGE_TAG;
+        docker compose -f /home/student/docker-compose.yml pull;
+        docker compose -f /home/student/docker-compose.yml down;
+        docker compose -f /home/student/docker-compose.yml up -d;
       "
-  
   
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
